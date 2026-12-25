@@ -3,6 +3,7 @@ import { starterPackOffer, type StarterPackPlacement } from "@/lib/content";
 
 export function StarterPackCard({ placement }: { placement: StarterPackPlacement }) {
   const offer = starterPackOffer(placement);
+  if (!offer) return null;
   const external = offer.href.startsWith("https://");
   return (
     <aside className="starter-pack" aria-label={offer.name}>

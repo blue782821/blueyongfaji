@@ -197,7 +197,9 @@ function portalyBuyUrl(value: string | null): string | null {
   return trimmed;
 }
 
+// status 是 "hidden" 時整張卡片不顯示（目前不賣、也不預告）。
 export function starterPackOffer(placement: StarterPackPlacement) {
+  if (starterPack.status === "hidden") return null;
   const buyUrl = portalyBuyUrl(starterPack.portalyUrl);
   const comingSoon = starterPack.status === "coming-soon" || !buyUrl;
   const copy = starterPack.placements[placement];

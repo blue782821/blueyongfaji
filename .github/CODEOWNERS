@@ -12,3 +12,6 @@
 /ZONES.md               @blue782821
 /docs/adr/              @blue782821
 /.github/               @blue782821
+# 版面與 SEO、新手包（售價、購買連結、上架狀態）：2026-12-25 起也要 Blue 核可。
+/src/                   @blue782821
+/data/starter-pack.json @blue782821

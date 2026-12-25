@@ -12,12 +12,12 @@
 | `data/howtos.json` | 做法 |
 | `data/guides.json` | 指南 |
 | `data/tools.json` | 工具 |
-| `data/start-path.json`、`data/starter-pack.json` | 新手路徑、新手包 |
+| `data/start-path.json` | 新手路徑 |
 | `public/` 裡的圖片 | 配圖 |
 
 規則在 `README.md`。欄位缺漏、網址重複、連到不存在的項目，內容檢查會擋下來並告訴你哪一筆。
 
-## 版面與 SEO 區：可以改，但要過整站檢查
+## 版面與 SEO 區：要 Blue 核可，而且要過整站檢查
 
 | 路徑 | 內容 |
 |---|---|
@@ -36,6 +36,7 @@
 | `scripts/`、`test/` | 自動檢查本身 |
 | `package.json`、`package-lock.json`、`.node-version`、`next.config.ts` | 建置指令和套件 |
 | `ZONES.md`、`docs/adr/`、`.github/` | 這份規則、決策紀錄、GitHub 的核可設定 |
+| `data/starter-pack.json` | 新手包的售價、購買連結、上架狀態。改了就等於開賣或改價 |
 
 這一區的改動要 Blue 本人核可才能進 `main`。需要改的時候，把想改的內容和理由寫給 Blue，不要自己推。
 
