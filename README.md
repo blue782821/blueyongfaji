@@ -2,6 +2,8 @@
 
 繁體中文 AI 用法收集站。內容放在 `data/`，新增案例不必改頁面程式。
 
+原始碼在公開 repo `blue782821/blueyongfaji`。推到 `main` 後 Cloudflare 會自動建置發布；`main` 有保護規則，保護區的改動要 Blue 核可（見 `ZONES.md` 和 `.github/CODEOWNERS`）。
+
 改任何東西之前先看 `ZONES.md`：哪些可以自由改、哪些要過檢查、哪些不能碰。
 
 ## 新增案例
