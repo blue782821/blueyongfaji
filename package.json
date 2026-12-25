@@ -11,7 +11,7 @@
     "check:content": "node scripts/content-check.mjs",
     "check:site": "node scripts/site-check.mjs check test/baseline/2026-12-25.json",
     "test": "node --test \"test/*.test.mjs\"",
-    "build": "node scripts/content-check.mjs && npm test && next build && npm run check:site -- out",
+    "build": "node scripts/content-check.mjs && npm test && next build && npm run check:site -- out --expect-origin https://blueyongfaji.com",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

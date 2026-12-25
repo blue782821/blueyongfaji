@@ -27,7 +27,7 @@ export function categoryBySlug(slug: string) {
   return CATEGORIES.find((category) => category.slug === slug);
 }
 
-export const PUBLIC_SITE_URL = "https://yongfa-ji.apps.grok.bot";
+export const PUBLIC_SITE_URL = "https://blueyongfaji.com";
 
 export function siteUrl(): string {
   const fromEnv = process.env.SITE_URL?.trim();

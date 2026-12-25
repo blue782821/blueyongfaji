@@ -43,7 +43,7 @@ test("Cloudflare 給的 workers.dev 網址不給搜尋引擎收錄", async () =>
 
 test("建置就是發布前關卡：內容檢查 → 測試 → 產生靜態檔 → 整站檢查，任何一步沒過就不會發布", async () => {
   const pkg = JSON.parse(await read("package.json"));
-  assert.equal(pkg.scripts.build, "node scripts/content-check.mjs && npm test && next build && npm run check:site -- out");
+  assert.equal(pkg.scripts.build, "node scripts/content-check.mjs && npm test && next build && npm run check:site -- out --expect-origin https://blueyongfaji.com");
   assert.match(await read("next.config.ts"), /output: "export"/);
 });
 
