@@ -62,3 +62,9 @@ test("整站檢查可以直接讀輸出資料夾：網址對應方式跟 Cloudfl
   await writeFile(join(dir, "..", "outside-secret.html"), "不該被讀到");
   assert.equal((await get("http://x/..%2foutside-secret")).status, 404);
 });
+
+test("每一頁都帶 Cloudflare Web Analytics，沒有其他追蹤碼", async () => {
+  const layout = await read("src/app/layout.tsx");
+  assert.match(layout, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
+  assert.doesNotMatch(layout, /googletagmanager|google-analytics|facebook\.net|hotjar|clarity\.ms/);
+});

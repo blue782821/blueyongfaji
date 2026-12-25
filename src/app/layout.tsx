@@ -75,6 +75,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+        {/* Cloudflare Web Analytics：不用 cookie、不記錄個人。token 是公開的網站識別碼，不是金鑰。 */}
+        <script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "0a584738519948538c2f4b59a43d91bc"}'
+        />
       </body>
     </html>
   );
