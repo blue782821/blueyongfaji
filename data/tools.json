@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "chatgpt",
+    "name": "ChatGPT",
+    "officialUrl": "https://chatgpt.com",
+    "description": "OpenAI 的對話式 AI 助理，可以寫作、整理資料、分析檔案、產生圖片，部分方案提供可操作網頁的代理功能與深度研究。",
+    "pricing": "有免費版；Go 每月 8 美元、Plus 每月 20 美元、Pro 每月 100 美元起（依 2026-12-22 官方價格頁，美元計價）",
+    "pricingCheckedDate": "2026-12-22",
+    "pricingSource": "https://chatgpt.com/pricing",
+    "category": "AI 助理",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  },
+  {
+    "slug": "claude",
+    "name": "Claude",
+    "officialUrl": "https://claude.com",
+    "description": "Anthropic 的 AI 助理，擅長長文件閱讀、寫作與程式開發；Claude Code 可在終端機或編輯器中協助開發，Claude Cowork 則面向非技術使用者處理檔案與任務。",
+    "pricing": "有免費版；Pro 每月 20 美元（年繳折合每月 17 美元）、Max 每月 100 美元、Ultra 每月 200 美元（依 2026-12-22 官方價格頁，美元計價）",
+    "pricingCheckedDate": "2026-12-22",
+    "pricingSource": "https://claude.com/pricing",
+    "category": "AI 助理",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  },
+  {
+    "slug": "gemini",
+    "name": "Gemini",
+    "officialUrl": "https://gemini.google.com",
+    "description": "Google 的 AI 助理，和 Gmail、Google 文件、試算表、雲端硬碟等 Google 服務整合，也能處理圖片、語音等多種內容。",
+    "pricing": "有免費版；Google AI Plus 每月 4.99 美元、Google AI Pro 每月 19.99 美元、Google AI Ultra 每月 99.99 美元起（依 2026-12-22 官方方案頁，美元計價）",
+    "pricingCheckedDate": "2026-12-22",
+    "pricingSource": "https://gemini.google/subscriptions/",
+    "category": "AI 助理",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  },
+  {
+    "slug": "notebooklm",
+    "name": "NotebookLM（Gemini Notebook）",
+    "officialUrl": "https://notebooklm.google",
+    "description": "Google 的 AI 研究與筆記工具，回答以你上傳的資料為依據，可以產生摘要、學習字卡、測驗，以及可聆聽的語音摘要（Audio Overviews）。",
+    "pricing": "可免費使用；更高的用量包含在 Google AI 付費方案中（Plus、Pro、Ultra）",
+    "pricingCheckedDate": "2026-12-22",
+    "pricingSource": "https://notebooklm.google/",
+    "category": "學習與研究",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  },
+  {
+    "slug": "perplexity",
+    "name": "Perplexity",
+    "officialUrl": "https://www.perplexity.ai",
+    "description": "以搜尋為核心的 AI 問答工具，回答會附上來源連結，適合做資料查證與研究整理。",
+    "pricing": "有免費版；Pro 約每月 20 美元（官方價格頁擷取逾時，此價格取自第三方整理，2026-12 查核，實際以官網為準）",
+    "pricingCheckedDate": "2026-12-22",
+    "pricingSource": "https://www.perplexity.ai/pro",
+    "category": "AI 搜尋",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  },
+  {
+    "slug": "cursor",
+    "name": "Cursor",
+    "officialUrl": "https://cursor.com",
+    "description": "AI 程式編輯器，可以在專案中和 AI 對話、修改多個檔案、執行代理任務，適合日常開發。",
+    "pricing": "2026-12 查到 cursor.com/pricing 會轉址到 grok.com/pricing，列出 Free、Plus（每月 8 美元）、Premium（每月 30 美元）、Super（每月 100 美元）、Ultra（每月 200 美元）。方案可能正在變動，請以官網為準",
+    "pricingCheckedDate": "2026-12-22",
+    "pricingSource": "https://cursor.com/pricing",
+    "category": "程式開發",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  },
+  {
+    "slug": "n8n",
+    "name": "n8n",
+    "officialUrl": "https://n8n.io",
+    "description": "視覺化的工作流程自動化工具，可以串接各種服務並加入 AI 節點與代理，支援雲端版與自行架設，常用來打造自動寄信、整理資料等流程。",
+    "pricing": "雲端版 Starter 每月 20 歐元、Pro 每月 50 歐元（年繳）；另可自行架設（依 2026-12-22 官方價格頁）",
+    "pricingCheckedDate": "2026-12-22",
+    "pricingSource": "https://n8n.io/pricing/",
+    "category": "自動化流程",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  },
+  {
+    "slug": "github-copilot",
+    "name": "GitHub Copilot",
+    "officialUrl": "https://github.com/features/copilot",
+    "description": "GitHub 的 AI 程式開發助手，整合在多種編輯器和 GitHub 網站中，可補全程式碼、進行對話，付費方案還能指派任務並建立 Pull Request。",
+    "pricing": "有免費版；Pro 每月 10 美元、Pro+ 每月 39 美元、Max 每月 100 美元（依 2026-12-22 官方方案頁，美元計價）",
+    "pricingCheckedDate": "2026-12-22",
+    "pricingSource": "https://github.com/features/copilot/plans",
+    "category": "程式開發",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  },
+  {
+    "slug": "gamma",
+    "name": "Gamma",
+    "officialUrl": "https://gamma.app",
+    "description": "AI 簡報與內容製作工具，可以從一段提示詞、大綱或文件產生簡報，也能製作文件、網頁和社群貼文，並可匯出成 PDF、PowerPoint 等格式。",
+    "pricing": "有免費版：可用 AI 生成與 AI Agent、基本圖片模型，單次提示最多生成 10 張投影片，AI 點數用完不會自動補充（免費版可透過推薦朋友獲得點數）；另有 Plus、Pro、Ultra、Business 等付費方案（依 2026-12-24 Gamma 官方說明中心）",
+    "pricingCheckedDate": "2026-12-24",
+    "pricingSource": "https://help.gamma.app/en/articles/8077107-how-can-i-upgrade-my-gamma-subscription",
+    "category": "內容創作",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  },
+  {
+    "slug": "elevenlabs",
+    "name": "ElevenLabs",
+    "officialUrl": "https://elevenlabs.io",
+    "description": "AI 語音平台，可以把文字轉成自然的語音，也提供語音轉文字、音效、聲音設計等功能；旗下的 ElevenReader 可以把 PDF、文件、電子書和文章朗讀出來。",
+    "pricing": "有免費版，每月 10,000 點（credits）；Starter 每月 6 美元（首月 1 美元）、Creator 每月 22 美元、Pro 每月 99 美元（月繳價，依 2026-12-24 官方價格頁，美元計價）。免費版不含商用授權，商用授權從 Starter 方案開始",
+    "pricingCheckedDate": "2026-12-24",
+    "pricingSource": "https://elevenlabs.io/pricing",
+    "category": "內容創作",
+    "isAffiliate": false,
+    "affiliateUrl": null
+  }
+]

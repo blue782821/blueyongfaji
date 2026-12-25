@@ -1,0 +1,14 @@
+# 保護區：這些路徑的改動要 Blue 核可才能進 main。分區說明見 ZONES.md。
+/worker/                @blue782821
+/wrangler.jsonc         @blue782821
+/public/_headers        @blue782821
+/public/_redirects      @blue782821
+/scripts/               @blue782821
+/test/                  @blue782821
+/package.json           @blue782821
+/package-lock.json      @blue782821
+/.node-version          @blue782821
+/next.config.ts         @blue782821
+/ZONES.md               @blue782821
+/docs/adr/              @blue782821
+/.github/               @blue782821

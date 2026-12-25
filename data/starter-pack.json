@@ -1,0 +1,29 @@
+{
+  "id": "l1-starter-pack",
+  "name": "Blue的AI用法集 L1 新手 AI 實戰入門數位包",
+  "price": "NT$590",
+  "portalyUrl": null,
+  "status": "coming-soon",
+  "comingSoonLabel": "即將上架・NT$590 一次買斷",
+  "newsletterCta": "訂閱電子報，上架時通知我",
+  "buyCta": "前往 Portaly 購買",
+  "newsletterHref": "/newsletter",
+  "placements": {
+    "start": {
+      "heading": "想要一份整理好、可以照著練的新手工具箱？",
+      "body": "「Blue的AI用法集 L1 新手 AI 實戰入門數位包」整理了 30 個複製貼上就能用的提示詞、5 套步驟懶人包和 30 天練習打卡表，附 PDF 與 Notion 匯入版。NT$590 一次買斷，不用寫程式。"
+    },
+    "why-use-ai": {
+      "heading": "看完這篇，想開始動手試試看？",
+      "body": "如果你想要一份不用東拼西湊的新手練習，可以留意「Blue的AI用法集 L1 新手 AI 實戰入門數位包」：從選工具、30 個提示詞模板，到 30 天每天 5–10 分鐘的練習。NT$590 一次買斷。"
+    },
+    "choose-first-ai": {
+      "heading": "選好第一個 AI 之後呢？",
+      "body": "「Blue的AI用法集 L1 新手 AI 實戰入門數位包」接著帶你完成帳號隱私設定，並提供工作、生活、學習、理財整理共 30 個提示詞模板，以及新手常見問題的除錯清單。PDF＋Notion 匯入版，NT$590 一次買斷。"
+    },
+    "newsletter": {
+      "body": "電子報訂閱完全免費。如果你想直接拿到完整的新手工具箱，我們也準備了「Blue的AI用法集 L1 新手 AI 實戰入門數位包」（NT$590，一次買斷，即將在 Portaly 上架），訂閱上方免費電子報就能在開放購買第一時間收到通知。",
+      "liveBody": "電子報訂閱完全免費。如果你想直接拿到完整的新手工具箱，可以購買「Blue的AI用法集 L1 新手 AI 實戰入門數位包」（NT$590，一次買斷）。"
+    }
+  }
+}

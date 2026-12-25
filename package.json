@@ -1,0 +1,31 @@
+{
+  "name": "yongfa-ji",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blue的AI用法集：繁體中文 AI 用法與工具目錄",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "check:content": "node scripts/content-check.mjs",
+    "check:site": "node scripts/site-check.mjs check test/baseline/2026-12-25.json",
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node scripts/content-check.mjs && npm test && next build && npm run check:site -- out",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "next": "^15.5.31",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.8.3"
+  }
+}

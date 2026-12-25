@@ -1,0 +1,16 @@
+// Cloudflare 的發布設定。網站是 out/ 裡的靜態檔；只有 /api/* 會跑 worker/ 裡的小程式（訂閱表單）。
+{
+  "name": "yongfa-ji",
+  "compatibility_date": "2026-12-01",
+  "main": "./worker/index.mjs",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // 訂閱名單的資料庫（Cloudflare D1）。這個 id 只是編號，不是密碼。
+  "d1_databases": [
+    { "binding": "DB", "database_name": "yongfa-ji-subscribers", "database_id": "ef35ebc0-45de-4be3-966b-80481ed88a26" }
+  ]
+}

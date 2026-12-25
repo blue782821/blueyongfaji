@@ -1,0 +1,519 @@
+[
+  {
+    "slug": "why-use-ai",
+    "type": "guide",
+    "level": "L1",
+    "order": 1,
+    "title": "為什麼要使用 AI？未來 AI 會如何改變我們的生活？",
+    "seoTitle": "為什麼要使用 AI？新手入門：AI 如何改變生活與工作｜Blue的AI用法集",
+    "description": "給完全沒用過 AI 的新手：用白話說明一般人現在就能從 AI 得到什麼、生活和工作會怎麼改變、常見迷思，以及一個 3 分鐘就能試的第一個問題。",
+    "audience": "完全不懂 AI、還在考慮要不要開始用的人",
+    "readingTimeMinutes": 6,
+    "publishedDate": "2026-12-23",
+    "summary": "AI 不是工程師的專利。只要會打字、會貼上文字或檔案，就能請它幫你讀、寫、整理、學習和規劃。這篇帶你了解為什麼現在值得開始，以及怎麼在 3 分鐘內試第一次。",
+    "sections": [
+      {
+        "id": "intro",
+        "heading": "你不需要懂 AI，也能開始用 AI",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "如果你聽過 ChatGPT、Claude、Gemini 這些名字，卻一直覺得「那是工程師或年輕人在用的」，這篇就是寫給你的。"
+          },
+          {
+            "type": "paragraph",
+            "text": "現在的 AI 對話工具，用法很像傳訊息給一位很會整理資料的助理：你用平常講話的方式提出問題或要求，它就回你一段文字。你不需要寫程式，也不需要安裝複雜的軟體，打開網頁或手機 App 就能開始。"
+          }
+        ]
+      },
+      {
+        "id": "why-now",
+        "heading": "為什麼一般人現在就用得到 AI？",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "很多人每天都在做一些「不難、但很花時間」的事：讀一封很長的信、把會議內容整理成待辦、想這週要煮什麼、看一份看不懂的帳單。這些事情 AI 都能幫忙，而且你只要把內容交給它，再說清楚你要什麼。"
+          },
+          {
+            "type": "paragraph",
+            "text": "AI 的價值不在於「取代你」，而在於先幫你做出一份草稿或整理好的版本，讓你把時間留給判斷和決定。"
+          },
+          {
+            "type": "list",
+            "items": [
+              "讀：把長文章、合約或報告貼給它，請它用三句話講重點，或解釋看不懂的段落。",
+              "寫：請它幫你起草一封信、一段訊息或一份通知，你再修改成自己的語氣。",
+              "整理：把雜亂的筆記、會議紀錄或帳單交給它，請它整理成表格或清單。",
+              "學習：遇到不懂的觀念，請它「用國中生也聽得懂的方式」解釋，再請它出幾題考你。",
+              "規劃：說明你的條件和限制，請它排出旅遊行程、讀書計畫或一週菜單。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "examples",
+        "heading": "真實的例子：一般人怎麼用 AI",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Blue的AI用法集整理的都是網路上公開分享的真實用法，每一篇都附有原始來源。以下幾個例子，都是打開對話、貼上文字或檔案就能完成的："
+          },
+          {
+            "type": "caseLinks",
+            "items": [
+              {
+                "caseId": "meeting-notes-to-action-items-prompt",
+                "href": "/cases/meeting-notes-to-action-items-prompt",
+                "text": "把雜亂的會議紀錄貼給 AI，整理成標出負責人和期限的待辦清單。"
+              },
+              {
+                "caseId": "chatgpt-household-meal-planning",
+                "href": "/cases/chatgpt-household-meal-planning",
+                "text": "告訴 AI 家裡的人數、飲食限制和冰箱裡的食材，排出一週晚餐和購物清單。"
+              },
+              {
+                "caseId": "notebooklm-lecture-to-study-guide",
+                "href": "/cases/notebooklm-lecture-to-study-guide",
+                "text": "把課堂錄音上傳到 NotebookLM，整理成摘要、關鍵詞和練習題。"
+              },
+              {
+                "caseId": "claude-cowork-find-hidden-subscriptions",
+                "href": "/cases/claude-cowork-find-hidden-subscriptions",
+                "text": "上傳信用卡帳單，請 AI 找出還在定期扣款的訂閱服務。"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "這些例子的共同點是：AI 負責整理和起草，最後確認的還是使用者自己。"
+          }
+        ]
+      },
+      {
+        "id": "future",
+        "heading": "未來幾年，AI 會怎麼改變生活和工作？",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "沒有人能準確預測未來，但從現在各家 AI 工具已經提供的功能，可以看出幾個方向："
+          },
+          {
+            "type": "list",
+            "items": [
+              "從「回答問題」走向「幫忙做事」：不少工具已經能搜尋網路、讀取你上傳的檔案、產生文件或表格。付費方案也開始提供交辦任務、排程執行等功能，例如 Claude 的 Pro 方案列出了「交辦與排程任務」。",
+              "AI 會出現在你本來就在用的地方：例如 Google 的付費 AI 方案把 Gemini 放進 Gmail、Google 文件等應用程式，整理信件或寫文件時不必另外開一個工具。",
+              "會用 AI 的人，多了一個幫手：重複的整理、初稿和查資料可以先交給 AI，人負責確認內容是否正確、是否符合需求。"
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "這些改變不會一夜之間發生，也不代表每件事都要交給 AI。比較實際的做法，是先從一件你每天都會遇到的小事開始，看看它能幫你省下多少力氣。"
+          }
+        ]
+      },
+      {
+        "id": "myths",
+        "heading": "新手常見迷思",
+        "blocks": [
+          {
+            "type": "faq",
+            "items": [
+              {
+                "question": "不會寫程式能不能用？",
+                "answer": "可以。對話式 AI 就是用一般的文字溝通，你怎麼跟同事說明一件事，就可以怎麼跟 AI 說。寫程式的 AI 工具屬於之後想深入時才需要了解的範圍。"
+              },
+              {
+                "question": "一定要花錢嗎？",
+                "answer": "不一定。Claude、ChatGPT 和 Gemini 都有免費方案可以使用，只是用量或部分功能有限制。先用免費版試試看，確定對你有幫助，再考慮是否升級。"
+              },
+              {
+                "question": "AI 說的都是對的嗎？",
+                "answer": "不是。AI 有時會寫出看起來很合理、但其實錯誤的內容。涉及金錢、健康、法律或要寄給別人的內容，一定要自己再確認一次，重要的資訊最好對照原始來源。"
+              },
+              {
+                "question": "要把私人資料都給 AI 嗎？",
+                "answer": "不用。練習時可以先拿不敏感的內容，上傳文件前也可以先遮掉完整卡號、身分證字號等資料。"
+              },
+              {
+                "question": "我年紀大了或很少用電腦，學得會嗎？",
+                "answer": "如果你會傳訊息、會複製貼上，就能開始。第一次只要問一個你真的想知道的問題就好。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mid-cta",
+        "heading": null,
+        "blocks": [
+          {
+            "type": "newsletterCta",
+            "position": "mid",
+            "heading": "不想一次讀完？讓Blue的AI用法集每週幫你挑",
+            "body": "訂閱免費的「Blue的AI用法集電子報」，每週精選 1–2 個新手就能上手的真實 AI 用法，附上步驟和可以直接複製的提示詞。不賣焦慮，也不講艱深術語。",
+            "buttonLabel": "免費訂閱Blue的AI用法集電子報",
+            "href": "/newsletter",
+            "note": "留下電子郵件即可加入名單。"
+          }
+        ]
+      },
+      {
+        "id": "first-try",
+        "heading": "今天就試一個問題（3 分鐘）",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "找一個你常用的 AI 對話工具，註冊或登入後，把下面這段文字複製貼上，並把括號裡的內容換成你自己的狀況："
+          },
+          {
+            "type": "prompt",
+            "text": "我是第一次使用 AI 的新手。請用簡單、白話的方式回答我。\n\n我最近有一件想處理的事：[例如：整理這週的待辦事項／規劃週末兩天的行程／看懂一份通知]。\n\n我的狀況是：[簡單描述背景]。\n\n請先給我一個簡單的做法，分成 3 到 5 個步驟。如果有哪裡需要我補充資訊，請先問我。"
+          },
+          {
+            "type": "paragraph",
+            "text": "看完回答後，試著再追問一句，例如「第二步可以再詳細一點嗎？」或「可以改成表格嗎？」。你會發現，跟 AI 對話就像聊天，可以一步一步修正。"
+          }
+        ]
+      },
+      {
+        "id": "next",
+        "heading": "下一步：選出你的第一個 AI",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "知道 AI 能幫你做什麼之後，下一個問題通常是：「這麼多 AI，我要先用哪一個？」"
+          },
+          {
+            "type": "internalLinks",
+            "items": [
+              {
+                "href": "/guides/choose-first-ai",
+                "text": "眾多 AI 之中要先選哪一個？Claude、ChatGPT、Gemini 優缺點完整比較"
+              },
+              {
+                "href": "/start",
+                "text": "回到「如何開始」新手路徑"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "end-cta",
+        "heading": null,
+        "blocks": [
+          {
+            "type": "newsletterCta",
+            "position": "end",
+            "heading": "每週收到一個新手也能做到的 AI 用法",
+            "body": "加入免費的「Blue的AI用法集電子報」，我們會把網路上的真實 AI 用法整理成簡單步驟，每個都附上原始來源。你只要挑一個有興趣的試試看就好。",
+            "buttonLabel": "免費訂閱Blue的AI用法集電子報",
+            "href": "/newsletter",
+            "note": "留下電子郵件即可加入名單。"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Claude 方案與價格（Anthropic 官方）",
+        "url": "https://claude.com/pricing",
+        "usedFor": "Claude Pro 方案包含交辦與排程任務；各方案有免費版"
+      },
+      {
+        "name": "ChatGPT 方案與價格（OpenAI 官方）",
+        "url": "https://chatgpt.com/zh-Hant/pricing/",
+        "usedFor": "ChatGPT 有免費版"
+      },
+      {
+        "name": "Google AI 方案（Google 台灣官方）",
+        "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+        "usedFor": "Gemini 有免費方案；付費方案包含 Gmail、Google 文件等應用程式內的 Gemini"
+      }
+    ],
+    "sourcesCheckedDate": "2026-12-23"
+  },
+  {
+    "slug": "choose-first-ai",
+    "type": "guide",
+    "level": "L1",
+    "order": 2,
+    "title": "眾多 AI 之中要先選哪一個？Claude、ChatGPT、Gemini 優缺點完整比較",
+    "seoTitle": "Claude、ChatGPT、Gemini 比較：新手第一個 AI 怎麼選？｜Blue的AI用法集",
+    "description": "給新手的 Claude、ChatGPT、Gemini 比較：免費方案、付費起價、各自的優點與限制、適合誰，附 30 秒選擇指南和第一個可以貼上的提示詞。資料依 2026-12-23 官方頁面整理。",
+    "audience": "知道 AI 有用，但還不知道要先選哪一個工具的新手",
+    "readingTimeMinutes": 7,
+    "publishedDate": "2026-12-23",
+    "factsCheckedDate": "2026-12-23",
+    "summary": "新手不需要同時學會三個 AI。先挑一個免費方案開始，用熟了再說。這篇比較 Claude、ChatGPT、Gemini 的免費與付費方案、優點和限制，幫你 30 秒選出第一個 AI。",
+    "sections": [
+      {
+        "id": "intro",
+        "heading": "先選一個就好",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "打開網路搜尋「AI」，你會看到一堆名字：Claude、ChatGPT、Gemini，還有更多。新手最容易卡住的地方，就是一直比較、一直猶豫，結果一個都還沒開始用。"
+          },
+          {
+            "type": "paragraph",
+            "text": "其實，這三個都是用文字對話的 AI 助理，基本用法很像：你打字提問或貼上內容，它回你答案。先挑一個，把基本的提問方式練熟，之後想換或想多試一個，都很容易。"
+          },
+          {
+            "type": "paragraph",
+            "text": "以下的方案與價格，是 2026 年 12 月 23 日從各家官方頁面查到的資料。AI 的方案和價格變動很快，實際內容請以官方頁面為準。"
+          }
+        ]
+      },
+      {
+        "id": "comparison",
+        "heading": "Claude、ChatGPT、Gemini 比較表",
+        "blocks": [
+          {
+            "type": "table",
+            "columns": [
+              "項目",
+              "Claude（Anthropic）",
+              "ChatGPT（OpenAI）",
+              "Gemini（Google）"
+            ],
+            "rows": [
+              [
+                "免費方案",
+                "有，$0。每 5 小時和每週有用量限制；可用網頁、桌面和手機版對話，能搜尋網路、建立檔案、使用記憶功能。",
+                "有，US$0。可與 GPT-6 進行不限次數的文字對話（受防濫用機制規範）；上傳檔案、圖像生成、語音、深度研究、記憶有限。",
+                "有，每月 NT$0（需有 Google 帳戶）。包含 Gemini 應用程式、生成及編輯圖像、Deep Research、Gemini Live、Canvas，以及 15 GB 雲端儲存空間。"
+              ],
+              [
+                "付費方案起價",
+                "Pro：月繳每月 $20；年繳每月 $17（一次付 $200）。",
+                "最低付費方案為 Go，每月 US$8（官方註明此方案可能會顯示廣告）；Plus 每月 US$20。",
+                "最低付費方案為 Google AI Plus，每月 NT$165（享有免費方案的 2 倍用量）。"
+              ],
+              [
+                "主要優點",
+                "免費版就能搜尋網路、建立檔案、跨對話記憶；免費版也提供文件、簡報、試算表等功能。",
+                "免費版文字對話不限次數；提供學習模式；功能選擇多，從語音到圖像都有。",
+                "免費版就包含 Deep Research、Gemini Live 和圖像生成；和 Google 帳戶、Gmail、雲端硬碟在同一個生態系。"
+              ],
+              [
+                "限制與注意事項",
+                "免費版用量有限；Claude Code 等功能要 Pro 以上才有。官方價格以 $ 標示，未註明幣別，且不含稅。",
+                "免費版上傳檔案和部分功能有限制；Go 方案可能顯示廣告。",
+                "部分功能只在特定國家或方案提供；付費方案價格依地區不同。"
+              ],
+              [
+                "適合誰",
+                "常需要閱讀、整理長篇文字或文件，想要一個能記住對話內容的助理的人。",
+                "想先找一個大家普遍認識、免費就能多聊幾句的工具，之後再慢慢探索其他功能的人。",
+                "平常就用 Google 帳戶、Gmail 或 Google 文件，希望 AI 和這些服務在一起的人。"
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "「適合誰」是Blue的AI用法集依各家官方功能整理的建議，不是官方說法。三個工具都能處理寫作、整理和問答，選哪個開始都可以。"
+          }
+        ]
+      },
+      {
+        "id": "claude",
+        "heading": "Claude：適合讀資料、整理文字的助理",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Claude 是 Anthropic 公司推出的 AI 助理。官方免費方案說明，免費版可以在網頁、桌面和手機上對話，能搜尋網路、建立檔案、執行程式、跨對話記住內容，並連接你的應用程式和工具。"
+          },
+          {
+            "type": "list",
+            "items": [
+              "優點：免費版功能不少，也有記憶功能；適合把長篇資料交給它整理或摘要。",
+              "限制：免費版每 5 小時和每週都有用量限制，對話越長、檔案越大，越快達到上限。",
+              "要付費嗎：新手可以先用免費版。Pro 方案月繳每月 $20，年繳每月 $17，包含更多用量，以及 Claude Code 等功能。"
+            ]
+          },
+          {
+            "type": "sourceLink",
+            "text": "Claude 官方方案與價格",
+            "href": "https://claude.com/pricing"
+          }
+        ]
+      },
+      {
+        "id": "chatgpt",
+        "heading": "ChatGPT：最多人聽過的 AI 對話工具",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "ChatGPT 是 OpenAI 推出的 AI 助理。官方說明免費版可以與 GPT-6 進行不限次數的文字對話，但上傳檔案、圖像生成、語音對話、深度研究和記憶的用量有限。"
+          },
+          {
+            "type": "list",
+            "items": [
+              "優點：免費就能大量用文字對話；有學習模式，適合請它一步一步教你。",
+              "限制：免費版上傳檔案有限制，如果你常常要上傳文件，可能會碰到上限。",
+              "要付費嗎：最低的付費方案是 Go，每月 US$8，但官方註明這個方案可能會顯示廣告。Plus 每月 US$20，提供進階推理模型等更多功能。"
+            ]
+          },
+          {
+            "type": "sourceLink",
+            "text": "ChatGPT 官方方案與價格",
+            "href": "https://chatgpt.com/zh-Hant/pricing/"
+          }
+        ]
+      },
+      {
+        "id": "mid-cta",
+        "heading": null,
+        "blocks": [
+          {
+            "type": "newsletterCta",
+            "position": "mid",
+            "heading": "選好工具之後，下一步做什麼？",
+            "body": "訂閱免費的「Blue的AI用法集電子報」，每週精選 1–2 個新手就能上手的真實 AI 用法，附上步驟和可以直接複製的提示詞。不管你選哪一個 AI 都能用。",
+            "buttonLabel": "免費訂閱Blue的AI用法集電子報",
+            "href": "/newsletter",
+            "note": "留下電子郵件即可加入名單。"
+          }
+        ]
+      },
+      {
+        "id": "gemini",
+        "heading": "Gemini：和 Google 服務在一起的 AI",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Gemini 是 Google 推出的 AI 助理。台灣官方方案頁列出，免費方案每月 NT$0，需有 Google 帳戶，包含 Gemini 應用程式、生成及編輯圖像、Deep Research、Gemini Live、Canvas，以及 Gmail、雲端硬碟和相簿共用的 15 GB 儲存空間。"
+          },
+          {
+            "type": "list",
+            "items": [
+              "優點：如果你已經有 Google 帳戶，不用另外申請新帳號；免費版就有 Deep Research，可以請它幫你整理研究報告。",
+              "限制：部分功能只在特定國家或特定方案提供，實際可用功能以你的帳戶畫面為準。",
+              "要付費嗎：最低的付費方案是 Google AI Plus，台灣價格每月 NT$165。Google AI Pro 每月 NT$650，包含 Gmail、Google 文件等應用程式內的 Gemini。"
+            ]
+          },
+          {
+            "type": "sourceLink",
+            "text": "Google AI 官方方案（台灣）",
+            "href": "https://gemini.google/tw/subscriptions/?hl=zh-TW"
+          }
+        ]
+      },
+      {
+        "id": "decision",
+        "heading": "30 秒選出你的第一個 AI",
+        "blocks": [
+          {
+            "type": "list",
+            "items": [
+              "你已經有 Google 帳戶，平常常用 Gmail 或 Google 文件 → 先試 Gemini。",
+              "你常常要讀長文章、整理文件或筆記 → 先試 Claude。",
+              "你想先找一個大家都在講、免費就能多聊的工具 → 先試 ChatGPT。",
+              "身邊朋友或同事在用某一個，可以問他們怎麼用 → 就先用同一個，有人可以問比較容易上手。",
+              "還是選不出來 → 隨便挑一個免費的開始。用了一週後，再用同一個問題問問另一個，比較哪個回答比較合你的意。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "first-prompt",
+        "heading": "第一個可以貼上的提示詞",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "不管你選哪一個，都可以貼上這段，當作第一次練習："
+          },
+          {
+            "type": "prompt",
+            "text": "我是 AI 新手。請用簡單的白話回答，不要使用專業術語。\n\n請幫我把下面這件事整理成一份清楚的清單：\n[貼上你的內容，例如：這週要做的事、一段很長的通知、或一份會議筆記]\n\n請分成「重要且急迫」、「重要但不急」、「可以晚點處理」三類。如果內容不清楚，請先問我。"
+          },
+          {
+            "type": "paragraph",
+            "text": "如果手邊沒有內容可以貼，也可以直接問：「請用三個生活中的例子，告訴我你可以怎麼幫我。」"
+          }
+        ]
+      },
+      {
+        "id": "next",
+        "heading": "下一步：試做你的第一個簡單用法",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "選好 AI 之後，挑一個下面的入門案例，照著步驟做一次。這三個都只要貼上文字或上傳檔案就能完成："
+          },
+          {
+            "type": "caseLinks",
+            "items": [
+              {
+                "caseId": "meeting-notes-to-action-items-prompt",
+                "href": "/cases/meeting-notes-to-action-items-prompt",
+                "text": "把雜亂的會議紀錄變成待辦清單"
+              },
+              {
+                "caseId": "chatgpt-household-meal-planning",
+                "href": "/cases/chatgpt-household-meal-planning",
+                "text": "規劃一週家庭晚餐和購物清單"
+              },
+              {
+                "caseId": "perplexity-deep-research-everyday-workflow",
+                "href": "/cases/perplexity-deep-research-everyday-workflow",
+                "text": "用 AI 查資料，並學會確認來源"
+              }
+            ]
+          },
+          {
+            "type": "internalLinks",
+            "items": [
+              {
+                "href": "/start",
+                "text": "回到「如何開始」新手路徑"
+              },
+              {
+                "href": "/guides/why-use-ai",
+                "text": "還沒讀第一篇？為什麼要使用 AI？"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "end-cta",
+        "heading": null,
+        "blocks": [
+          {
+            "type": "newsletterCta",
+            "position": "end",
+            "heading": "不用自己每天找，讓Blue的AI用法集幫你整理",
+            "body": "加入免費的「Blue的AI用法集電子報」，每週收到 1–2 個新手就能上手的真實 AI 用法，每個都附上原始來源。選好你的第一個 AI 後，就從這裡開始練習。",
+            "buttonLabel": "免費訂閱Blue的AI用法集電子報",
+            "href": "/newsletter",
+            "note": "留下電子郵件即可加入名單。"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Claude 方案與價格（Anthropic 官方）",
+        "url": "https://claude.com/pricing",
+        "checkedDate": "2026-12-23"
+      },
+      {
+        "name": "ChatGPT 方案與價格・繁體中文（OpenAI 官方）",
+        "url": "https://chatgpt.com/zh-Hant/pricing/",
+        "checkedDate": "2026-12-23"
+      },
+      {
+        "name": "Google AI 方案・台灣（Google 官方）",
+        "url": "https://gemini.google/tw/subscriptions/?hl=zh-TW",
+        "checkedDate": "2026-12-23"
+      },
+      {
+        "name": "Google AI 方案・美元價格（Google 官方）",
+        "url": "https://gemini.google/subscriptions/",
+        "checkedDate": "2026-12-23"
+      }
+    ]
+  }
+]

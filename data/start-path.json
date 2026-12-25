@@ -1,0 +1,106 @@
+{
+  "id": "start",
+  "path": "/start",
+  "level": "L1",
+  "title": "如何開始：新手的第一步",
+  "subtitle": "完全沒用過 AI 也沒關係。照這三個步驟，從了解 AI、選好工具，到完成第一個簡單用法。",
+  "placement": [
+    "首頁最上方（主要區塊）",
+    "/start 頁面"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "title": "先讀這兩篇入門指南",
+      "description": "花幾分鐘了解 AI 能幫你做什麼，再選出你的第一個 AI。",
+      "links": [
+        {
+          "order": 1,
+          "href": "/guides/why-use-ai",
+          "label": "為什麼要使用 AI？未來 AI 會如何改變我們的生活？",
+          "level": "L1"
+        },
+        {
+          "order": 2,
+          "href": "/guides/choose-first-ai",
+          "label": "眾多 AI 之中要先選哪一個？Claude、ChatGPT、Gemini 優缺點完整比較",
+          "level": "L1"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "title": "免費訂閱「Blue的AI用法集電子報」",
+      "description": "每週精選 1–2 個新手就能上手的真實 AI 用法，不賣焦慮、不講艱深術語。",
+      "buttonLabel": "免費訂閱Blue的AI用法集電子報",
+      "href": "/newsletter",
+      "formTarget": "/newsletter",
+      "statusNote": "截至 2026-12-23，線上 /newsletter 頁面寫明「目前只收集名單，尚未寄出任何信件」。開始寄送前，建議確認文案不會讓讀者以為已經會定期收到信。"
+    },
+    {
+      "step": 3,
+      "title": "實際試做你的第一個 L1 簡單用法",
+      "description": "挑一個案例，照著步驟做一次。這三個都只要貼上文字或上傳檔案就能完成。",
+      "links": [
+        {
+          "order": 1,
+          "href": "/cases/meeting-notes-to-action-items-prompt",
+          "caseId": "meeting-notes-to-action-items-prompt",
+          "pitch": "把一段雜亂的會議紀錄或筆記貼給 AI，3 分鐘內就能看到它整理出誰要做什麼、什麼時候完成。",
+          "level": "L1"
+        },
+        {
+          "order": 2,
+          "href": "/cases/chatgpt-household-meal-planning",
+          "caseId": "chatgpt-household-meal-planning",
+          "pitch": "告訴 AI 家裡有幾個人、冰箱有什麼，就能排出一週晚餐和購物清單，馬上感受到 AI 幫生活省事。",
+          "level": "L1"
+        },
+        {
+          "order": 3,
+          "href": "/cases/perplexity-deep-research-everyday-workflow",
+          "caseId": "perplexity-deep-research-everyday-workflow",
+          "pitch": "用一個聚焦問題請 AI 幫你查資料，再學會點開來源確認，適合第一次想認真用 AI 做功課或比較商品的人。",
+          "level": "L1"
+        }
+      ]
+    }
+  ],
+  "levelFilter": {
+    "heading": "依程度瀏覽",
+    "defaultLevel": "L1",
+    "options": [
+      {
+        "level": "L1",
+        "label": "L1 入門新手",
+        "description": "還沒用過或剛開始用 AI，想先知道 AI 能幫自己做什麼。"
+      },
+      {
+        "level": "L2",
+        "label": "L2 進階實作",
+        "description": "用過 AI 對話，想讓 AI 幫你動手做東西或把一件重複的事自動化。"
+      },
+      {
+        "level": "L3",
+        "label": "L3 老手協作",
+        "description": "已經熟悉 AI，想讓多個 AI 或代理分工、定時自動工作，並由自己審核。"
+      },
+      {
+        "level": "all",
+        "label": "全部",
+        "description": "顯示所有程度的內容"
+      }
+    ]
+  },
+  "tieringRule": {
+    "summary": "依操作門檻與寫法切角決定層級，而不是只看主題或工具名稱。",
+    "rules": [
+      "L1：讀者完全不懂 AI 也能照做；打開網頁對話、貼上文字或檔案就能完成，不需要寫程式或終端機。",
+      "L2：讀者已用過基本 AI；內容涉及 Vibe Coding（Claude Code、Cursor、Codex）或單一自動化工作流（如 n8n）。",
+      "L3：內容涉及同時串接多種 AI 或代理互相協作、多步驟自主排程，或人工審核佇列。",
+      "同一工具可能屬於不同層級：例如用 Claude 網頁版整理文字是 L1，用 Claude Code 寫程式是 L2。",
+      "最新消息分級：重大且跨層級的新聞，拆成新手版（這件事對一般人有什麼影響、怎麼開始用）與進階版（功能細節、操作方式、整合做法），各自標上對應層級。",
+      "每篇內容標示一個主要層級；若同時適合其他層級，可另加次要標籤，但列表與篩選以主要層級為準。"
+    ]
+  }
+}

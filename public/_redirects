@@ -1,0 +1,7 @@
+# 舊網址轉址（原本在 next.config.ts）。Cloudflare 規定固定網址要排在有 :參數 的前面。
+/howtos /how-to 302
+/howto /how-to 302
+/rss.xml /feed.xml 302
+/howtos/:slug /how-to/:slug 302
+/howto/:slug /how-to/:slug 302
+/categories/:slug /category/:slug 302

@@ -1,0 +1,940 @@
+[
+  {
+    "id": "claude-code-decisions-log-and-lint-rules",
+    "level": "L2",
+    "title": "Claude Code 長期專案不失控：用「決策紀錄」和 lint 規則守住架構",
+    "summary": "一位開發者用 Claude Code 花 6 週、提交 1,350 次，做出橫跨 4 個平台的 App。他認為關鍵不在提示詞，而在決策紀錄、把規則寫成 lint，以及先量測再修正。",
+    "category": "程式開發",
+    "tools": [
+      "Claude Code"
+    ],
+    "difficulty": "進階",
+    "timeSaved": null,
+    "problem": "專案越做越大、時間拉長後，AI 容易忘記先前的決定，甚至把刻意的設計當成錯誤「修正」掉，造成反覆回歸。",
+    "steps": [
+      "建立決策紀錄檔，每個產品或架構決定都編號記錄；決定改變時只追加附日期的修正，不覆寫原本內容，保留當初的理由。",
+      "在 CLAUDE.md 加一條規則：動到資料模型、同步或帳號相關程式前，先讀決策紀錄。",
+      "CLAUDE.md 保持精簡，寫清楚規則和原因；一再被違反的規則改寫成 lint 自訂規則，讓工具自動擋下。",
+      "遇到效能問題先做基準量測（例如用分析工具錄下實際瓶頸），再動手修，修完用數字驗證。",
+      "大型重構拆成小步驟，每步一個 commit、從簡短說明開始，並放在獨立的 worktree 進行。"
+    ],
+    "promptExample": "這是一個大型改動。請先寫一份提案：列出會牽涉的檔案與行數、哪些東西要搬到哪裡，以及一份「需要我決定的問題」清單。等我回答後再開始實作。",
+    "tips": [
+      "測試範圍要配合改動大小：平常只跑快速的單元測試和相關的 UI 測試，完整測試留到正式發布前再跑。",
+      "多個 agent 同時跑大型測試可能把電腦拖垮，原文作者因此加了鎖定檔，避免同時執行。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/Impressive_Agency420",
+    "sourceUrl": "https://www.reddit.com/r/ClaudeAI/comments/1yhyeex/6_weeks_1350_commits_4_platforms_with_claude_code/",
+    "sourceDate": "2026-12-11",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "Claude Code",
+      "CLAUDE.md",
+      "決策紀錄",
+      "程式開發流程",
+      "重構"
+    ]
+  },
+  {
+    "id": "claude-code-session-handoff-memory",
+    "level": "L2",
+    "title": "跨多次對話的 Claude Code 工作流：用 /session-start 和 /handoff 接續進度",
+    "summary": "一位每天使用 Claude Code 的開發者，整理出一套開工與收工流程，讓 AI 每次都能知道上次做到哪、已經決定了什麼，以及還有哪些待辦。",
+    "category": "程式開發",
+    "tools": [
+      "Claude Code"
+    ],
+    "difficulty": "進階",
+    "timeSaved": null,
+    "problem": "工作橫跨很多天或很多個對話時，每次都要重新向 AI 解釋背景，AI 也可能重新討論甚至推翻已經做過的決定。",
+    "steps": [
+      "準備一份簡短的交接內容，記錄最近完成的事、目前正在做的事、已經做過的決定，以及待辦清單。",
+      "開工時執行 /session-start，讓 Claude 先讀交接內容，並拿 git、未合併的 PR 和執行中的工作比對，指出紀錄和現況不一致的地方。",
+      "收工前執行 /handoff，把這次的進度、決定和待辦寫回交接內容。",
+      "把舊的對話紀錄歸檔，避免佔用上下文。",
+      "另外維護一份「經驗教訓」檔，收集 Claude 反覆遇到的 bug、工具怪癖和錯誤，每次開工都載入。"
+    ],
+    "promptExample": "請閱讀交接紀錄，整理出：上次完成了什麼、目前進行中的工作、已經決定的事項、待辦清單。接著比對 git 狀態和未合併的 PR，列出紀錄與實際狀況不一致的地方。",
+    "tips": [
+      "作者把這套流程開源在 GitHub（truongfelix/workflow），可以套用到新專案或既有專案。",
+      "作者在留言中提到，問題清單如果不定期整理會無限變長，需要像交接紀錄一樣歸檔。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/Bill-Negative",
+    "sourceUrl": "https://www.reddit.com/r/ClaudeCode/comments/1x2os3k/ive_used_claude_code_every_day_for_a_year_this_is/",
+    "sourceDate": "2026-10-10",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "Claude Code",
+      "上下文管理",
+      "交接紀錄",
+      "開發效率"
+    ]
+  },
+  {
+    "id": "claude-code-overnight-charter-approval-queue",
+    "level": "L3",
+    "title": "讓 Claude Code 安全地整夜工作：章程、待核准清單與排程備援",
+    "summary": "一套讓 AI 在無人看管時持續推進工作的模式：事先寫好權限章程，需要核准的動作先放進佇列，並用獨立排程確保流程不會悄悄停擺。",
+    "category": "程式開發",
+    "tools": [
+      "Claude Code"
+    ],
+    "difficulty": "高手",
+    "timeSaved": null,
+    "problem": "讓 AI 長時間自動工作時，常見問題包括卡在等待核准、自行做出無法復原的動作，或某一輪失敗後就停住不動。",
+    "steps": [
+      "建立唯讀的 CHARTER.md，寫明目標、成功指標、期限、預算，以及「可以做」、「需要核准」、「絕對不能做」三類動作。",
+      "建立 APPROVALS.md 作為不阻塞的佇列：遇到公開、付費、破壞性或不可逆的動作時，先準備好並記下需要的決定，然後改做其他允許的任務。",
+      "用 LOG.md 記錄每個自主決定和對應的回復方法，並在 REPORT.md 寫一份簡短報告，數字必須是實測或明確標示「未知」。",
+      "做一個單輪執行的 skill：讀取狀態、挑選下一個允許的任務、檢查權限、執行、驗證、更新紀錄，再透過 /loop 或排程重複執行。",
+      "另外設定獨立的 cron 或外部監控，發現流程停止時重新啟動或發出通知。"
+    ],
+    "promptExample": "請依照 CHARTER.md 執行一輪工作：讀取目前狀態，選出下一個允許的任務並確認權限；若任務需要核准，完整準備後記入 APPROVALS.md 並改做其他任務。完成後驗證結果，更新 LOG.md 與 REPORT.md。",
+    "tips": [
+      "原文強調，Markdown 裡的規則只是軟性約束，真正的界線要靠 Claude Code 的權限設定和 hooks 來強制執行。",
+      "每一輪開始時就先安排好下一次喚醒或復原的方式，避免單輪失敗讓整個流程停擺。",
+      "這個來源是 r/ClaudeWorkflows 上由 u/workflowextractor 整理的工作流摘要，原文註明原始來源為 r/ClaudeAI。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/workflowextractor",
+    "sourceUrl": "https://www.reddit.com/r/ClaudeWorkflows/comments/1ylqasi/workflow_run_claude_code_overnight_safely_charter/",
+    "sourceDate": "2026-12-15",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "Claude Code",
+      "自動化",
+      "權限控管",
+      "排程",
+      "AI agent"
+    ]
+  },
+  {
+    "id": "n8n-ai-lead-followup-telegram-approval",
+    "level": "L3",
+    "title": "n8n 打造 AI 潛在客戶跟進流程：回覆時間從 9 小時縮短到 20 秒",
+    "summary": "用 n8n 串接 Gemini 和 Claude，自動評分新進名單、挑出合適物件並草擬個人化信件，再由業務在 Telegram 一鍵核准後寄出。",
+    "category": "自動化流程",
+    "tools": [
+      "n8n",
+      "Gemini",
+      "Claude",
+      "Telegram",
+      "Gmail",
+      "Google Sheets"
+    ],
+    "difficulty": "進階",
+    "timeSaved": null,
+    "problem": "房仲常在夜間收到表單詢問，隔天早上才回覆時，客戶可能已經找上其他業務。",
+    "steps": [
+      "客戶填寫表單後，透過 webhook 把資料送進 n8n。",
+      "用 Gemini 替名單評分（熱門、普通或垃圾訊息），先過濾掉無效詢問。",
+      "從 Google Sheet 的物件清單中，挑出 3 筆符合需求的物件。",
+      "讓 Claude 根據這些物件，寫一封個人化的回覆信。",
+      "把草稿送到 Telegram 給業務一鍵核准，核准後由 Gmail 寄出，並把這筆名單記錄到以試算表做成的 CRM。"
+    ],
+    "tips": [
+      "原文指出，業務不完全信任全自動寄出的 AI 信件，保留一鍵核准能讓人掌握最後決定。",
+      "標題說回覆從 9 小時變成 20 秒，指的是客戶等待回覆的時間，不是人工節省的工時。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/Comfortable-Ad-1199",
+    "sourceUrl": "https://www.reddit.com/r/n8n_ai_agents/comments/1yljr3s/built_an_ai_lead_followup_agent_in_n8n_replies_in/",
+    "sourceDate": "2026-12-15",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "n8n",
+      "Gemini",
+      "Claude",
+      "業務自動化",
+      "人工審核"
+    ]
+  },
+  {
+    "id": "n8n-invoice-extraction-validate-approve",
+    "level": "L2",
+    "title": "n8n 發票自動整理：讓 AI 讀取、用程式檢查、由人工核准",
+    "summary": "把供應商發票從信箱自動收進來，AI 只負責擷取欄位，金額和統編交給程式驗證，最後在 Telegram 按核准才算數。",
+    "category": "自動化流程",
+    "tools": [
+      "n8n",
+      "OpenAI GPT-4o mini",
+      "Gmail",
+      "Google Sheets",
+      "Telegram"
+    ],
+    "difficulty": "高手",
+    "timeSaved": null,
+    "problem": "手動整理供應商發票費時，而直接相信 AI 讀出的金額又有出錯風險，還可能重複記錄同一張發票。",
+    "steps": [
+      "用 Gmail 觸發或需驗證的 webhook 收進附件，拆成一個檔案一筆資料，並以檔案內容的雜湊值判斷是否重複。",
+      "PDF 先抽出文字，圖片則交給模型的視覺輸入；再請模型依嚴格的 JSON 格式輸出廠商、發票號碼、日期、未稅金額、稅額、總額等欄位。",
+      "用 Code 節點驗證：稅額是否等於未稅金額乘以稅率、加總是否等於總額、統編檢查碼、必填欄位、是否重複，以及信心分數是否足夠。",
+      "通過驗證的寫入「發票」工作表並標為待核准，同時在 Telegram 附上核准／拒絕按鈕；沒通過的寫入「待檢查」工作表並說明原因。",
+      "每月排程彙總各廠商金額與稅額，透過 Telegram 通知，並為會計師建立 Gmail 草稿，不自動寄出。"
+    ],
+    "tips": [
+      "沒有文字層的掃描 PDF 抽不出內容，作者會直接送到待檢查，而不是讓模型硬猜。",
+      "另外建立錯誤處理流程，出錯時先寫入 DeadLetter 紀錄再通知，就算 Telegram 故障也不會遺失資料。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/ilanflows",
+    "sourceUrl": "https://www.reddit.com/r/n8n/comments/1xcmq3u/invoice_extraction_in_n8n_let_the_llm_read_let/",
+    "sourceDate": "2026-10-22",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "n8n",
+      "發票自動化",
+      "資料驗證",
+      "人工審核",
+      "記帳"
+    ]
+  },
+  {
+    "id": "notebooklm-lecture-to-study-guide",
+    "level": "L1",
+    "title": "用 NotebookLM 把 3 小時課堂錄音變成 15 分鐘讀完的讀書指南",
+    "summary": "大學生分享的讀書流程：錄下課堂、交給 NotebookLM 轉成文字，再用一個提示詞產出摘要、關鍵詞、考題和易懂解釋，之後只讀這份指南。",
+    "category": "學習與研究",
+    "tools": [
+      "NotebookLM"
+    ],
+    "difficulty": "入門",
+    "timeSaved": "原作者自述讀書時間減少約 70%（個人經驗）",
+    "problem": "課堂錄音動輒數小時，考前重聽很花時間，也很難抓到重點。",
+    "steps": [
+      "上課時用手機錄音，或下載線上課程的錄影。",
+      "把錄音上傳到 NotebookLM，讓它轉成文字。",
+      "輸入提示詞，請它產出一頁摘要、關鍵詞與定義、10 題可能的考題與答案，以及用淺白方式解釋難懂的地方。",
+      "之後只讀這份指南複習，不重看整段影片。",
+      "利用產出的考題自我測驗，確認真正理解，而不只是看過摘要。"
+    ],
+    "promptExample": "請扮演一位頂尖學生，根據這份課堂內容製作：1）一頁摘要 2）關鍵詞與定義 3）10 題可能出現的考題與答案 4）把難懂的部分用國中生也聽得懂的方式解釋。",
+    "tips": [
+      "原作者強調，重點不只是摘要，而是讓 AI 出題考你。",
+      "作者提到這套方法用在兩門課，讀書時間減少約七成，這是個人經驗，效果因人而異。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/Rainbowborn",
+    "sourceUrl": "https://www.reddit.com/r/CollegeWithAI/comments/1ymcdl2/i_built_a_system_that_turns_3hour_lectures_into/",
+    "sourceDate": "2026-12-16",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "NotebookLM",
+      "讀書方法",
+      "課堂錄音",
+      "自我測驗",
+      "學生"
+    ]
+  },
+  {
+    "id": "notebooklm-chapter-by-chapter-notes",
+    "level": "L1",
+    "title": "NotebookLM 讀書筆記法：按章節上傳，把 80 頁教材濃縮成 20 頁重點",
+    "summary": "把厚重教材先拆成單章再上傳，用固定提示詞產生完整筆記，再延伸做成影片摘要、字卡和測驗。",
+    "category": "學習與研究",
+    "tools": [
+      "NotebookLM"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "整本數百頁的教材一次丟給 AI，產出的筆記品質不佳，也很難涵蓋細節。",
+    "steps": [
+      "用 PDF 分割工具（原作者使用 iLovePDF）把整份教材拆成一章一個檔案；簡報檔先轉成 PDF。",
+      "一次只上傳一個章節到 NotebookLM。",
+      "用固定提示詞，請它產生包含關鍵詞、概念、原理和實例的完整筆記，並以標題與小標題分層。",
+      "從筆記延伸產生影片摘要、學習字卡、測驗和報告。",
+      "複習時先看影片摘要掌握全貌，再深入閱讀筆記。"
+    ],
+    "promptExample": "請根據提供的資料，製作一份完整、清楚、有條理的筆記。請包含所有關鍵詞、概念、細節與實際例子，涵蓋定義、詳細說明、原理與相關範例，並用標題和小標題分層整理，力求清楚、精確、有深度。",
+    "tips": [
+      "原作者提醒，不要把整本書一次上傳給 NotebookLM，他早期就是這樣得到很差的結果。",
+      "作者在文中也推廣自己使用的瀏覽器擴充功能，使用前可以自行評估是否需要。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/Winter_General_4324",
+    "sourceUrl": "https://www.reddit.com/r/notebooklm/comments/1vkg1hy/how_this_workflow_helps_me_to_turn_80_pages_of/",
+    "sourceDate": "2026-08-10",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "NotebookLM",
+      "讀書筆記",
+      "考前複習",
+      "學習字卡"
+    ]
+  },
+  {
+    "id": "meeting-notes-to-action-items-prompt",
+    "level": "L1",
+    "title": "一個提示詞把雜亂會議紀錄變成待辦清單：自動標出負責人和期限",
+    "summary": "把流水帳式的會議紀錄貼給 AI，請它只抽出具體任務，整理成包含負責人和建議期限的表格。",
+    "category": "工作效率",
+    "tools": [
+      "ChatGPT"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "會議紀錄又長又亂，事後很難確認誰要做什麼、什麼時候完成，容易出現「我以為是你負責」的狀況。",
+    "steps": [
+      "準備好會議紀錄文字，可以是逐字稿，也可以是隨手記下的重點。",
+      "先設定 AI 的角色：擅長整理會議摘要與抽取待辦事項。",
+      "要求它只列出具體任務，並為每項標出負責人和可推論的期限。",
+      "規定負責人不明時依部門或角色推論，仍無法判斷就寫「未指派」；期限無法推論就寫「待定」。",
+      "要求以 Markdown 表格輸出，欄位為待辦事項、負責人、建議期限，再人工確認一次。"
+    ],
+    "promptExample": "你是擅長整理會議紀錄的助理。請分析以下會議紀錄，只抽出具體的待辦事項與下一步，不要列入一般討論或背景資訊。每項任務請標出負責人（可由上下文推論；無法判斷寫「未指派」）和建議期限（可由「下週前」等說法推論；無法判斷寫「待定」）。請用 Markdown 表格輸出，欄位為：待辦事項｜負責人｜建議期限。\n\n會議紀錄：\n[貼上會議紀錄]",
+    "tips": [
+      "AI 推論出來的負責人和期限可能不正確，發出前請再確認。",
+      "原文作者使用 ChatGPT 類工具；同樣的提示詞也能用在其他對話式 AI。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/promptoptimizr",
+    "sourceUrl": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1s8us93/i_turn_messy_meeting_notes_into_actual_tasks_with/",
+    "sourceDate": "2026-03-31",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "ChatGPT",
+      "會議紀錄",
+      "待辦清單",
+      "提示詞",
+      "工作效率"
+    ]
+  },
+  {
+    "id": "claude-cowork-find-hidden-subscriptions",
+    "level": "L1",
+    "title": "用 Claude Cowork 找出信用卡帳單裡的隱藏訂閱",
+    "summary": "上傳信用卡帳單，讓 Claude 找出目前仍在扣款的訂閱服務，再整理到 Google 試算表，方便決定要不要取消。",
+    "category": "生活應用",
+    "tools": [
+      "Claude Cowork",
+      "Google Sheets"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "各種訂閱服務分散扣款，很容易忘記自己每月到底付了哪些費用。",
+    "steps": [
+      "從銀行或發卡機構下載一段期間的信用卡帳單（PDF 或 CSV）。",
+      "上傳到 Claude Cowork，請它列出所有看起來是定期扣款的項目。",
+      "請它標出每筆訂閱的名稱、金額、扣款頻率，以及是否可能重複或已經不用。",
+      "把整理好的清單輸出成表格，或請它整理成可貼到 Google 試算表的格式。",
+      "逐項確認後，再自行決定要保留或取消哪些訂閱。"
+    ],
+    "promptExample": "這是我最近三個月的信用卡帳單。請找出所有定期扣款的訂閱或會員費，列出名稱、每次金額、扣款頻率、最近一次扣款日期，並標出可能重複或不常用的項目。最後整理成可貼到 Google 試算表的表格。",
+    "tips": [
+      "上傳前可以先遮掉完整卡號等敏感資訊。",
+      "原文同一篇也提到用 Cowork 做簡報、當個人助理、改寫內容等用法，這裡只整理訂閱整理這個做法。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/huntern_",
+    "sourceUrl": "https://www.reddit.com/r/ChatGPT/comments/1quvh11/5_actually_useful_workflows_for_the_new_claude/",
+    "sourceDate": "2026-02-03",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "Claude Cowork",
+      "訂閱管理",
+      "信用卡帳單",
+      "理財",
+      "Google 試算表"
+    ]
+  },
+  {
+    "id": "chatgpt-household-meal-planning",
+    "level": "L1",
+    "title": "用 ChatGPT 規劃一週家庭晚餐：先給條件，再一起排出菜單和購物清單",
+    "summary": "一個家庭把每週菜單交給 ChatGPT 規劃。作者分享有效的做法：先說明限制、冰箱裡有什麼、可用時間和每天的行程，並在同一個對話裡產生購物清單。",
+    "category": "生活應用",
+    "tools": [
+      "ChatGPT",
+      "Google Calendar"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "每週煩惱吃什麼、買什麼很花心力，AI 如果不知道家裡的實際狀況，常會建議購買家裡已經有的東西，或排出不切實際的菜色。",
+    "steps": [
+      "提問前先說明條件：誰要吃、有哪些不能吃、有多少時間、家裡有什麼食材。",
+      "先告訴它冰箱裡有什麼，避免它叫你去買已經有的東西。",
+      "加上時間限制，例如「我只有 30 分鐘，烤箱已經預熱」，讓它推薦真的做得完的菜。",
+      "說明每天的行程，例如哪天要用慢燉鍋、哪天外出，必要時連接 Google 行事曆讓它先看行程。",
+      "在同一個對話裡請它根據菜單合併產生購物清單，檢查重複項目後再出門採買。"
+    ],
+    "promptExample": "我們家有 [人數] 人，[飲食限制]。冰箱裡有：[食材清單]。請幫我規劃週一到週五的晚餐，每餐準備時間不超過 [分鐘]。另外，[某天] 中午前要準備好慢燉鍋，[某天] 晚上我們不在家。排好後，請在同一個回覆裡把需要購買的食材合併成購物清單，並依超市分區排列。",
+    "tips": [
+      "作者指出，AI 不太擅長安排一整週的節奏，例如連續幾天都是厚重的菜，或剩菜落在外出的那天，需要來回修改。",
+      "把規劃當成來回討論：先拿草稿，刪掉不喜歡的幾道，再調整，通常比從零開始快。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/kev_PantryPersona",
+    "sourceUrl": "https://www.reddit.com/r/ChatGPT/comments/1vocj69/we_run_our_household_kitchen_through_chatgpt/",
+    "sourceDate": "2026-08-14",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "ChatGPT",
+      "菜單規劃",
+      "購物清單",
+      "家庭生活",
+      "提示詞"
+    ]
+  },
+  {
+    "id": "chatgpt-grocery-order-from-history",
+    "level": "L2",
+    "title": "讓 ChatGPT 依購買紀錄準備兩週份的超市訂單",
+    "summary": "一位不喜歡買菜的使用者，讓 ChatGPT 登入超市會員帳號、參考過去的訂單準備購物清單，自己確認品項和價格後，由它安排外送並結帳。",
+    "category": "生活應用",
+    "tools": [
+      "ChatGPT"
+    ],
+    "difficulty": "進階",
+    "timeSaved": "原作者自述兩週份的採買在 10 分鐘內完成",
+    "problem": "採買日常用品耗時，也常忘記東西或買了不需要的商品。",
+    "steps": [
+      "在 ChatGPT 中使用可操作網頁的代理功能，登入自己的超市外送帳號（原文使用 Walmart+）。",
+      "請它查看過去的訂單紀錄，了解你平常購買的品項。",
+      "請它根據紀錄準備一份購物清單，並提出可省錢的規格或搭配建議。",
+      "自己檢查清單和總價，確認後再讓它安排外送並結帳。",
+      "收到貨後核對品項，之後可以把這套流程重複使用。"
+    ],
+    "tips": [
+      "讓 AI 操作購物帳號涉及登入資訊和付款，務必在最後付款前親自確認，並留意帳號安全。",
+      "這需要能操作瀏覽器的 AI 代理功能，可用範圍依方案和地區而不同。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/UnfoldedHeart",
+    "sourceUrl": "https://www.reddit.com/r/ChatGPT/comments/1yjzei9/ever_have_chatgpt_grocery_shop_for_you_its_awesome/",
+    "sourceDate": "2026-12-13",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "ChatGPT",
+      "AI 代理",
+      "線上採買",
+      "生活應用"
+    ]
+  },
+  {
+    "id": "chatgpt-compare-medical-bills-dispute",
+    "level": "L1",
+    "title": "用 ChatGPT 比對醫療帳單與看診紀錄，找出錯誤並草擬申訴信",
+    "summary": "作者在預付估價之外又收到兩張帳單，於是請 ChatGPT 對照帳單、看診紀錄和保險給付說明，找出可疑收費並草擬申訴信，一週內兩張帳單都被取消。",
+    "category": "生活應用",
+    "tools": [
+      "ChatGPT"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "醫療帳單上的代碼難以理解，一般人很難判斷是否重複收費或編碼錯誤。",
+    "steps": [
+      "準備好逐項列出的醫療帳單、看診紀錄，以及保險公司的給付說明（EOB）。",
+      "把這些文件一起提供給 ChatGPT，請它解讀所有收費代碼，包括機構或收入代碼。",
+      "請它把收費和實際記錄的診療內容、就診類型與保險給付範圍相比對，標出不一致、重複或可疑的項目。",
+      "請它草擬一封申訴信，要求進行編碼或合規審查、提供書面說明並更正錯誤。",
+      "自己核對草稿內容後再寄出，必要時請醫院或保險公司確認。"
+    ],
+    "promptExample": "請檢查我附上的醫療帳單、看診紀錄和保險給付說明，找出可能的收費錯誤。請解讀所有收費代碼（包括機構或收入代碼），並將收費與記錄的診療內容、就診類型和保險給付範圍相比對。請標出不一致、重複收費或可疑的編碼。我的疑慮是：[填入你的說明]。請草擬一封可寄出的申訴信，要求進行編碼或合規審查、提供書面說明，並更正任何錯誤。",
+    "tips": [
+      "作者提醒，AI 可能誤解收費代碼，草稿寄出前一定要自己確認。",
+      "這是作者的個人經驗，不代表每次都會有同樣結果；原文作者也揭露這是他自己影片中的案例。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/LukeKnowsAI",
+    "sourceUrl": "https://www.reddit.com/r/ChatGPTPromptGenius/comments/1wm9how/my_chatgpt_workflow_for_comparing_medical_bills/",
+    "sourceDate": "2026-09-21",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "ChatGPT",
+      "醫療帳單",
+      "申訴信",
+      "提示詞",
+      "生活應用"
+    ]
+  },
+  {
+    "id": "personal-agent-night-shift-todo-notion",
+    "level": "L3",
+    "title": "個人 AI 代理的夜間工作流：整理待辦、補上脈絡，睡醒就有成果報告",
+    "summary": "一位使用者把每天的待辦交給個人 AI 代理：下班後同步到 Notion、夜間補齊各溝通管道的背景資料，睡前分配任務，隔天早上收到完成報告再檢查。",
+    "category": "工作效率",
+    "tools": [
+      "個人 AI 代理",
+      "Apple 備忘錄",
+      "Notion"
+    ],
+    "difficulty": "進階",
+    "timeSaved": null,
+    "problem": "待辦事項分散、缺乏背景資料，每天要花時間整理和追蹤，很多準備工作其實可以交給 AI。",
+    "steps": [
+      "照原本習慣，把待辦事項寫在 Apple 備忘錄。",
+      "設定代理每天下班後讀取備忘錄，把待辦同步到 Notion 資料庫。",
+      "讓代理每晚搜尋各個溝通管道，找出和待辦相關的背景資料，補進 Notion。",
+      "睡前自己打開 Notion，決定每項任務由自己處理還是交給代理。",
+      "代理在夜間處理分配給它的任務，早上提供完成報告，再由自己檢查。"
+    ],
+    "tips": [
+      "原文提到代理完成的任務包括網站檢查、網頁製作或修改、廣告合規檢查和策略建議。",
+      "作者表示仍在調整提供給代理的背景資料，這類流程需要持續修正。"
+    ],
+    "sourcePlatform": "X",
+    "sourceAuthor": "@RobPerry_",
+    "sourceUrl": "https://x.com/RobPerry_/status/2111862323430178954",
+    "sourceDate": "2026-10-18",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "AI 代理",
+      "Notion",
+      "待辦管理",
+      "自動化流程",
+      "工作效率"
+    ]
+  },
+  {
+    "id": "ai-health-records-timeline-questions",
+    "level": "L1",
+    "title": "用 AI 分析健康紀錄與手錶數據：畫出時間軸、找出可能原因，準備看診問題",
+    "summary": "一位使用者讓連接健康紀錄和 Apple Watch 的 ChatGPT 把數據畫成時間軸，結果發現舊藥曾長期影響心率。他分享了一個任何人都能改用的提問方式。",
+    "category": "生活應用",
+    "tools": [
+      "ChatGPT",
+      "Grok Bot"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "身體出現變化時，很難從零散的病歷、用藥紀錄和穿戴裝置數據中看出原因。",
+    "steps": [
+      "確認使用的 AI 能讀取你授權連接的健康紀錄和穿戴裝置數據。",
+      "描述你想了解的症狀或變化，並列出那段時間前後的所有改變，例如藥物、診斷、症狀和生活習慣。",
+      "請它把數據隨時間畫出來，並標出每個事件發生的時間點。",
+      "請它針對你的狀況排出可能原因，並說明支持和反對的依據，同時指出你沒問到但值得注意的地方。",
+      "請它列出 5 個最關鍵、可以拿去問醫師的問題。"
+    ],
+    "promptExample": "請根據我已連接的健康紀錄和穿戴裝置數據，幫我了解[你的症狀或變化]。那段時間前後的改變包括：[藥物、診斷、症狀、生活習慣]。\n1. 把數據隨時間畫出來，並標出每個事件。\n2. 針對我的狀況排出可能原因，並說明支持和反對的依據。\n3. 告訴我有哪些我沒問到但值得注意的地方。\n4. 列出 5 個最適合問醫師的問題。\n請區分證據和推測，不要只說我想聽的話。",
+    "tips": [
+      "AI 的分析只能當作和醫師討論的準備，不能取代專業醫療診斷。",
+      "健康資料很敏感，連接前先了解該服務如何使用和保存資料。"
+    ],
+    "sourcePlatform": "X",
+    "sourceAuthor": "@kevinace",
+    "sourceUrl": "https://x.com/kevinace/status/2115171682746839224",
+    "sourceDate": "2026-10-27",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "ChatGPT",
+      "健康紀錄",
+      "Apple Watch",
+      "提示詞",
+      "看診準備"
+    ]
+  },
+  {
+    "id": "ai-daily-briefing-routine-claude-projects",
+    "level": "L3",
+    "title": "每月 50 美元的 AI 日常排程：清晨自動整理信箱、業績和帳務，再給一份簡報",
+    "summary": "一位同時有正職、副業又經營社群的使用者，用 Claude 專案保存長期資料，讓 AI 代理在清晨自動整理信箱、追蹤停滯的業務、檢查帳戶，最後給他一份簡短簡報。",
+    "category": "自動化流程",
+    "tools": [
+      "Claude",
+      "Grok Bot"
+    ],
+    "difficulty": "進階",
+    "timeSaved": null,
+    "problem": "身兼多職時，每天光是檢查信箱、業務進度、帳戶和社群數據就耗掉不少時間。",
+    "steps": [
+      "在 Claude 裡為生活和收入相關的領域各建一個專案，例如個人財務、健康和業務開發，用來保存深度研究和長期背景。",
+      "把每天重複的準備工作交給 AI 代理，並設定排程：早上 5 點整理信箱並檢查停滯的業務案。",
+      "早上 7 點檢查個人和公司帳戶，7:30 產出一份簡報，說明完成了什麼、哪些在等他決定、哪些卡住了。",
+      "所有要寫出或寄出的內容都只做成草稿，由本人大幅修改後再自行發布。",
+      "每週安排一次整理，精簡代理數量和用量；剛開始時只設一個 Claude 專案，並交出一項重複的準備工作。"
+    ],
+    "tips": [
+      "作者強調不要讓機器人代為發文或回覆，也不要相信沒有自己核對過的數字。",
+      "作者提到的追蹤者成長是他的個人數據，和這套排程之間的因果關係無法確認。"
+    ],
+    "sourcePlatform": "X",
+    "sourceAuthor": "@ericnordhoff",
+    "sourceUrl": "https://x.com/ericnordhoff/status/2134302749781377433",
+    "sourceDate": "2026-12-19",
+    "publishedDate": "2026-12-22",
+    "tags": [
+      "Claude 專案",
+      "AI 代理",
+      "每日簡報",
+      "排程",
+      "自動化"
+    ]
+  },
+  {
+    "id": "claude-code-video-use-free-editing",
+    "level": "L2",
+    "title": "用 Claude Code 搭配開源工具自動剪片：10 分鐘把毛片變可上傳的 YouTube 影片",
+    "summary": "一位不懂剪輯的一人創業者，用 OBS 錄影、開源工具 video-use、本地 OpenAI Whisper 與 Claude Code 串起剪片流程，10 分鐘內自動剪掉贅字、空白與重錄片段。",
+    "category": "內容創作",
+    "tools": [
+      "Claude Code",
+      "OpenAI Whisper",
+      "OBS Studio"
+    ],
+    "difficulty": "進階",
+    "timeSaved": "毛片到上架縮短至 10 分鐘內（原作者經驗）",
+    "problem": "想經營 YouTube 但不會 Premiere 或剪映，錄影時只要口吃、停頓或重講，事後在時間軸上逐段修剪既耗時又容易讓人放棄更新。",
+    "steps": [
+      "用免費開源的 OBS Studio（或 Canvid）一次錄完毛片並匯出 MP4，錄影時不必追求零失誤，口吃、停頓和重講都先保留。",
+      "在電腦建立專用剪片資料夾，啟動 Claude Code，請它讀取開源專案 github.com/browser-use/video-use 並設定好工作環境（只需做一次）。",
+      "預設流程會要求 ElevenLabs API 金鑰；若想免月費或本地執行，接著指示 Claude Code 改用 OpenAI Whisper 處理逐字稿與字詞級時間戳。",
+      "把毛片放進資料夾，請 Claude Code 呼叫 video-use 分析逐字稿，以字詞邊界透過 ffmpeg 剪掉贅字、無意義空白與重錄片段（工具會自動檢視節奏並最多迭代修正 3 次）。",
+      "再補做一次「口吃清理」：請 Claude Code 找出逐字稿裡異常拉長（超過 1 秒）或講錯重念的段落，列出清單讓你確認後再裁切。",
+      "最後可順手請 Claude Code 產出字幕檔、章節時間軸與 YouTube 影片說明，再拖進 YouTube Studio 上架。"
+    ],
+    "promptExample": "請用 video-use 分析這支 video.mp4，找出並剪掉贅字、多餘的沉默與重錄片段；如果畫面有操作但沒有講話且沒有必要保留的空白，也一起修掉。接著另外列出所有我口吃、拉長音或講錯重念的地方，等我確認後再做第二次裁切。",
+    "tips": [
+      "第一次設定好資料夾和環境後，之後每次剪片只需丟進新的 MP4 檔案並下達剪輯指令。",
+      "若改用 OpenAI Whisper API 而非本機跑模型，原作者提到費用約每分鐘 0.006 美元；本機執行則需留意電腦硬體效能。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "r/ClaudeAI 社群用戶",
+    "sourceUrl": "https://www.reddit.com/r/ClaudeAI/comments/1u357ff/i_use_claude_code_open_source_tools_to_edit_my/",
+    "sourceDate": "2026-06-11",
+    "publishedDate": "2026-12-23",
+    "tags": [
+      "Claude Code",
+      "影片剪輯",
+      "YouTube",
+      "OpenAI Whisper",
+      "開源工具"
+    ]
+  },
+  {
+    "id": "perplexity-deep-research-everyday-workflow",
+    "level": "L1",
+    "title": "非技術背景也能用的 Perplexity Deep Research：四步驟查資料、驗來源，省下 4 小時",
+    "summary": "一位非工程師用戶分享他每週用 Perplexity Deep Research 做客戶提案、買升降桌與學新知識的四步驟流程：先問單一聚焦問題、掃架構、點來源查核，再追問一兩題。",
+    "category": "學習與研究",
+    "tools": [
+      "Perplexity"
+    ],
+    "difficulty": "入門",
+    "timeSaved": "單次客戶提案研究省下約 4 小時（原作者經驗）",
+    "problem": "面對陌生領域、採購比較或客戶簡報研究時，自己開十幾個分頁慢慢查太耗時；但直接全信 AI 報告又怕遇到幻覺或過時資訊。",
+    "steps": [
+      "先收斂出「一個明確且聚焦的問題」，交給 Perplexity Deep Research 執行（例如：替客戶簡報研究永續包材選項、比較升降桌，或搞懂熱泵基本原理）。",
+      "報告產出後先別逐字細讀，先快速掃過段落架構，確認研究方向有沒有跑偏。",
+      "隨機點開報告引用的幾個原始來源連結，實際核對內容，確認沒有捏造或斷章取義。",
+      "針對最在意的條件追問 1 到 2 個縮小範圍的問題，最後把整理好的重點存檔或轉成簡報素材。"
+    ],
+    "promptExample": "我正在準備一份客戶簡報，請幫我研究目前常見的永續包材選項，依材質類型、成本區間、適用場景與常見限制整理成清楚架構，並附上可查證的原始來源連結。",
+    "tips": [
+      "不需要一次把所有問題塞進同一個提示詞，先看大方向對不對，再用追問把範圍收窄，結果會準確很多。",
+      "即使是日常小決策（例如挑家具），若覺得報告太詳細，也可以先存檔當作未來比價參考。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/RobertR7",
+    "sourceUrl": "https://www.reddit.com/r/perplexity_ai/comments/1qda7m4/how_to_use_deep_research_as_a_nontechnical_user/",
+    "sourceDate": "2026-01-15",
+    "publishedDate": "2026-12-23",
+    "tags": [
+      "Perplexity",
+      "Deep Research",
+      "資料查證",
+      "研究流程",
+      "採購比較"
+    ]
+  },
+  {
+    "id": "cursor-plan-before-coding-habit",
+    "level": "L2",
+    "title": "改變 Cursor 體驗的一個小習慣：先叫它講清楚計畫，再動手寫程式",
+    "summary": "不少開發者用 Cursor 時常遇到「AI 一口氣改出一大堆程式、結果方向全錯」。只要多加一句請它先用白話說明計畫，花 10 秒檢查假設，就能省下 20 分鐘收拾殘局。",
+    "category": "程式開發",
+    "tools": [
+      "Cursor"
+    ],
+    "difficulty": "入門",
+    "timeSaved": "每次任務省下約 20 分鐘除錯與重工（原作者經驗）",
+    "problem": "直接把需求丟給 Cursor 寫程式時，它常立刻產出大片修改；半懂不懂就按下接受後，往往要花更久時間拆解錯誤假設或不想要的捷徑。",
+    "steps": [
+      "提出開發或修改任務時，不要直接叫 Cursor 改檔案，先要求它用白話列出預計的做法與會動到的範圍。",
+      "花約 10 秒讀完這份計畫，專門檢查有沒有錯誤假設、偷吃步或不符合專案慣例的地方。",
+      "在還沒寫任何一行程式前，先把計畫修正到你認可的版本。",
+      "確認方向無誤後，再請 Cursor 照計畫實作（或直接使用內建 Plan Mode 規劃後再執行）。"
+    ],
+    "promptExample": "先不要寫任何程式碼。請先用白話說明你打算怎麼實作這個功能、會修改哪些檔案、有哪些前提假設或潛在風險。等我確認計畫後再開始動手。",
+    "tips": [
+      "改計畫永遠比改已經寫完的一大片程式碼快得多，而且也能讓你真正理解專案裡進了什麼程式。",
+      "在較複雜的任務中，也可以在確認計畫後要求先寫測試案例，再開始實作主程式。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "r/cursor 社群用戶",
+    "sourceUrl": "https://www.reddit.com/r/cursor/comments/1uy2fco/small_thing_that_changed_how_i_use_cursor/",
+    "sourceDate": "2026-07-16",
+    "publishedDate": "2026-12-23",
+    "tags": [
+      "Cursor",
+      "Plan Mode",
+      "程式開發流程",
+      "提示詞習慣",
+      "減少重工"
+    ]
+  },
+  {
+    "id": "claude-5-patterns-for-beginners",
+    "level": "L1",
+    "title": "非技術新手用 Claude 立刻變好用的 5 個提問習慣：給範例、列禁詞、先想再寫",
+    "summary": "剛開始用 Claude 寫信或整理資料，常覺得回出來的內容太官腔、不像自己。只要改用 5 個零門檻提問習慣，不需懂任何技術，就能讓輸出品質明顯升級。",
+    "category": "工作效率",
+    "tools": [
+      "Claude"
+    ],
+    "difficulty": "入門",
+    "timeSaved": "減少來回修改 AI 草稿的時間，每次寫作省下約 15–30 分鐘",
+    "problem": "新手直接對 Claude 下「幫我寫一封友善的信」或「找一份研究報告」時，模型常套用空泛商業套話、語氣不像本人，甚至在沒有參考資料時編造出處。",
+    "steps": [
+      "請它先列目標再動筆：不要直接叫它寫完整篇，先說「動筆前先列出這份內容要做到哪 4 件事，再開始寫」。",
+      "貼範例取代形容詞：不要只寫「語氣親切自然」，直接貼 2–3 段你自己寫過的文字，請它照這個語氣寫。",
+      "明確列出不要用的詞：把你討厭的 AI 套話（例如「在現今快節奏的世界裡」、「解鎖」、「徹底革新」）列出來，要求避開。",
+      "善用 Claude Projects 記住背景：把你的職業、對象與常用格式存進專案說明，不用每次開新對話都重講。",
+      "附上原始資料並請它挑毛病：要摘要或引用時直接貼上原文，並補一句「請站在反對立場指出這個計畫半年內可能失敗的原因」。"
+    ],
+    "promptExample": "動筆前先列出這封信要做到哪 4 件事，再開始寫。請參考以下 2 段我平常寫的文字語氣：[貼上自己的範例]。請避開空泛套話（例如「在現今快速變化的時代」、「解鎖」、「全面升級」）。寫完後，再幫我站在收件人角度挑出 2 個可能會讓對方猶豫的地方。",
+    "tips": [
+      "告訴 AI「不要做什麼」（負面清單），通常比堆砌形容詞更能修正 AI 味。",
+      "多數「AI 亂編資料」其實是沒有提供原始文本；把資料貼進去並要求「只根據這份資料回答」最有效。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "r/ClaudeAI 社群用戶",
+    "sourceUrl": "https://www.reddit.com/r/ClaudeAI/comments/1tg52af/5_claude_patterns_that_helped_nontechnical_users/",
+    "sourceDate": "2026-05-18",
+    "publishedDate": "2026-12-24",
+    "tags": [
+      "Claude",
+      "新手入門",
+      "提示詞技巧",
+      "寫作語氣",
+      "防幻覺"
+    ]
+  },
+  {
+    "id": "ai-30-day-content-calendar-prompt",
+    "level": "L1",
+    "title": "一個提示詞排出 30 天社群內容排程：5 分鐘生出主題、開頭鉤子與發佈表",
+    "summary": "每個月花 2–3 小時煩惱要發什麼文？把這份結構化提示詞加上一段品牌介紹貼給 AI，5 分鐘內就能產出 30 天不重複的內容排程表，直接複製貼到 Google Sheets 使用。",
+    "category": "內容創作",
+    "tools": [
+      "ChatGPT",
+      "Google Sheets"
+    ],
+    "difficulty": "入門",
+    "timeSaved": "每月排程從 2–3 小時縮短到約 5 分鐘（原作者經驗）",
+    "problem": "經營自媒體或小型品牌時，每次從零想選題、分配平台與寫第一句開頭都很耗神，容易做到一半斷更或主題重複。",
+    "steps": [
+      "複製下方的內容策略師提示詞，貼到 ChatGPT（或 Claude、Gemini）的對話框作為第一則訊息。",
+      "用一小段白話介紹你的事業：你做什麼、服務誰、想經營哪些平台（例如 IG、Facebook、Threads、YouTube）。",
+      "請 AI 依欄位規則產出 30 天表格，包含天數、日期、平台、內容類型、具體主題、10 字內開頭鉤子與格式。",
+      "如果使用的工具未直連試算表，請它輸出成表格格式，整段複製貼進 Google Sheets，再把狀態欄設為「已規劃」開始執行。"
+    ],
+    "promptExample": "你是一位內容策略師。接下來我會用一段話介紹我的事業，請幫我規劃一份 30 天內容排程表，用表格輸出以下欄位：Day（1-30）、日期（從今天開始）、平台（輪流分配我指定的平台）、內容類型（輪流分配：教學、故事、成果證明、互動、幕後花絮）、具體主題、開頭鉤子（15 字內抓住注意力）、格式（短文、長文、短影音、投票）、狀態（全部填「已規劃」）。規則：主題不可重複；主題要具體不能空泛（不要寫「如何寫信」，要寫「上週幫我約到 3 位客戶的 3 行開發信」）；單一平台最多不超過 8 篇。準備好後請等我輸入事業介紹。",
+    "tips": [
+      "事業介紹越具體（客群痛點、真實案例、產品特色），AI 產出的主題就越不會流於口號。",
+      "產出後先人工刪掉或替換 2–3 篇不符合當月檔期的貼文，比從空白表格發想快得多。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "r/ChatGPT u/Maleficent_Cold3076",
+    "sourceUrl": "https://www.reddit.com/r/ChatGPT/comments/1sgqd9a/the_exact_system_prompt_i_use_to_generate_a_30day/",
+    "sourceDate": "2026-04-09",
+    "publishedDate": "2026-12-24",
+    "tags": [
+      "ChatGPT",
+      "內容排程",
+      "社群經營",
+      "Google Sheets",
+      "提示詞模板"
+    ]
+  },
+  {
+    "id": "gemini-long-journal-self-reflection",
+    "level": "L1",
+    "title": "用 Gemini 一次讀完 5 年日記 PDF：四階段提問找出自己的盲點與重複模式",
+    "summary": "把存在 Google Drive 的多年日記或長篇筆記匯出成 PDF 上傳給 Gemini，先確認它真的讀完上百頁，再用四階段問題整理個人優勢、盲點與行動建議。",
+    "category": "生活應用",
+    "tools": [
+      "Gemini",
+      "Google Drive"
+    ],
+    "difficulty": "入門",
+    "timeSaved": "把原本難以人工重讀的 175 頁多年紀錄，在約 2 小時對話內整理成清晰模式與建議（原作者經驗）",
+    "problem": "寫了好幾年的數位日記、工作週記或讀書筆記越積越厚，單靠自己很難回頭翻完並看出跨年度的重複行為模式。",
+    "steps": [
+      "把 Google Drive 裡的長期日記或筆記整理匯出成一份 PDF，上傳到 Gemini（或 Google AI Studio）。",
+      "第一階段（驗證讀取）：先問「你這份檔案總共看到幾頁？」確認 AI 真的完整讀進全篇，而不是只看前幾頁。",
+      "第二階段（模式診斷）：請它以客觀觀察者角度分析你的優勢、重複出現的卡關點，以及「有哪些可能是我自己沒察覺的盲點」。",
+      "第三階段（補充脈絡）：視需要補上履歷或職涯時間軸，讓它對照內心想法與外在經歷。",
+      "第四階段（具體建議）：針對你最想改善的 1–2 個問題（例如職涯選擇或壓力來源），請它用你熟悉的語言提出具體可行的小步驟。"
+    ],
+    "promptExample": "我上傳了一份這幾年的個人筆記 PDF。第一步請先告訴我你總共看到幾頁，並簡述檔案內容結構，確認你有完整讀取。確認後，請幫我分析：1. 我反覆出現的 3 個優勢與 3 個卡關模式；2. 我自己可能沒注意到的盲點；3. 針對這些模式，給我 3 個下週就能開始執行的具體小調整。",
+    "tips": [
+      "上傳長文件時，「你看到幾頁？」是最關鍵的檢查步驟，可以立刻發現 AI 是否只截取前幾頁。",
+      "隱私提醒：日記常含敏感個資，建議先移除真實姓名、身分證字號或財務帳號，並確認你接受該平台的隱私與資料設定後再上傳。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "r/GoogleGeminiAI 社群用戶",
+    "sourceUrl": "https://www.reddit.com/r/GoogleGeminiAI/comments/1qqq664/gemini_is_my_new_favourite_for_now/",
+    "sourceDate": "2026-01-29",
+    "publishedDate": "2026-12-24",
+    "tags": [
+      "Gemini",
+      "長文件分析",
+      "日記回顧",
+      "自我反思",
+      "PDF"
+    ]
+  },
+  {
+    "id": "gamma-own-notes-client-deck-layout",
+    "level": "L1",
+    "title": "用自己的研究和筆記做客戶簡報，只把排版交給 Gamma",
+    "summary": "一位上班族用自己做的研究和筆記準備客戶簡報，把版面設計交給 Gamma，寄出審閱前逐項檢查內容。主管認為 AI 做的簡報會被看出來，他則認為內容和數字都是自己的，問題應該在內容是否正確。",
+    "category": "內容創作",
+    "tools": [
+      "Gamma"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "準備客戶簡報時，排版和設計很花時間；但使用 AI 排版後，可能被主管或客戶認為是「AI 感很重」的成品。",
+    "steps": [
+      "先自己完成研究和筆記，確認內容、數字和結論都是自己整理過的。",
+      "把整理好的內容交給 Gamma，讓它處理版面和投影片結構。",
+      "逐頁檢查 Gamma 產生的文字、數字和圖表，修正 AI 改寫後不精確的地方。",
+      "寄出前再完整看一次，確認簡報傳達的是自己的內容，而不是 AI 自行補上的說法。"
+    ],
+    "promptExample": "請把以下筆記整理成客戶簡報。保留我寫的數字和結論，不要加入筆記中沒有的資料。每頁只放一個重點，文字精簡。\n\n筆記：\n[貼上你的研究和筆記]",
+    "tips": [
+      "原文作者提到，如果改用 PowerPoint 範本手動調整設計，可能要多花 2 小時；這是作者自己的估計。",
+      "Gamma 免費版匯出的檔案會帶有 Gamma 標誌，介意的話要留意；正式場合可先確認對方是否在意。",
+      "這個提示詞是 Blue的AI用法集依案例情境撰寫的新手版，不是原文作者提供的提示詞。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "r/GammaApp u/owenonmain",
+    "sourceUrl": "https://www.reddit.com/r/GammaApp/comments/1yrxqze/are_aigenerated_presentations_like_gamma_good/",
+    "sourceDate": "2026-12-24",
+    "publishedDate": "2026-12-24",
+    "tags": [
+      "Gamma",
+      "簡報",
+      "客戶提案",
+      "AI 排版",
+      "內容檢查"
+    ]
+  },
+  {
+    "id": "elevenreader-listen-pdfs-while-reading",
+    "level": "L1",
+    "title": "用 ElevenReader 把課本、PDF 和文章讀出來：邊看邊聽，做家事時也能聽書",
+    "summary": "一位法律系學生分享，用 ElevenLabs 的朗讀 App ElevenReader 聽休閒書籍、法律系課本、期刊文章和案例筆記。唸書時一邊看課本一邊聽，平常做家事時也能聽那些沒有有聲書版本的書。",
+    "category": "學習與研究",
+    "tools": [
+      "ElevenLabs"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "很多喜歡的書沒有有聲書版本，長篇 PDF、期刊文章和課本也只能用眼睛讀，通勤或做家事時很難利用時間。",
+    "steps": [
+      "準備想聽的檔案，例如 PDF、文件或電子書（ElevenReader 官方說明支援 PDF、DOCX、EPUB、Markdown、TXT）。",
+      "在 ElevenReader 上傳檔案，或加入想聽的書。",
+      "挑一個自己喜歡的朗讀聲音。",
+      "按下播放，可以只聽，也可以像原文作者一樣一邊看一邊聽。"
+    ],
+    "promptExample": null,
+    "tips": [
+      "原文作者提到 ElevenReader 偶爾會卡住，也會出現奇怪的隨機聲音；使用時可以把這點當作參考。",
+      "上傳有版權的書籍或課堂資料前，請確認使用方式符合相關規定。",
+      "ElevenReader 是 ElevenLabs 推出的朗讀 App，官方網站為 https://elevenreader.io/ 。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "r/ElevenLabs u/AliDeAssassin（留言）",
+    "sourceUrl": "https://www.reddit.com/r/ElevenLabs/comments/1wtetqi/elevenreader_megathread_use_cases_testimonials/pcvy2pi/",
+    "sourceDate": "2026-09-30",
+    "publishedDate": "2026-12-24",
+    "tags": [
+      "ElevenLabs",
+      "ElevenReader",
+      "文字轉語音",
+      "聽書",
+      "學習"
+    ]
+  },
+  {
+    "id": "claude-4-part-email-reply-prompt",
+    "level": "L1",
+    "title": "用四段式提示詞請 Claude 回覆客訴與難回的信：30 秒告別罐頭道歉文",
+    "summary": "許多新手請 AI 代回客訴或敏感信件時，常得到像客服機器人的官腔道歉文。這篇整理自 Reddit r/ClaudeAI 的實戰做法，用『身分、任務、完整脈絡、格式與禁詞』四段式提示詞，把新員工第一天就需要知道的背景交給 Claude，產出有誠意且直接講清楚後續處理的回信。",
+    "category": "工作效率",
+    "tools": [
+      "Claude"
+    ],
+    "difficulty": "入門",
+    "timeSaved": "每封信多花 30 秒補脈絡，省去反覆重寫罐頭回覆的時間",
+    "problem": "直接把客訴信貼給 AI 並說『幫我回這封信』，通常會換來『造成不便深感抱歉、我們重視您的意見』等空洞官腔，不只沒解決問題，反而更惹怒對方。",
+    "steps": [
+      "先寫清楚你是誰：例如經營什麼小店、擔任什麼角色，讓 AI 知道說話立場。",
+      "明確交代任務：說明要回覆哪一封信，並附上對方的原始訊息。",
+      "補上大家最常漏掉的『實際脈絡』：寫清楚到底發生什麼事、原因為何、你願意提供什麼補償或下一步，以及對方的關係（例如老客戶）。",
+      "指定格式與語氣限制：限制字數（例如 120 字以內）、指定溫暖真誠的口吻、明確禁止官腔套話，並寫好署名。",
+      "若第一版不夠自然，不要重開新對話，直接在同一個對話裡告訴 Claude 哪裡要改，讓它延續脈絡微調。"
+    ],
+    "promptExample": "【你是誰】我經營一間小型烘焙坊，店名是 Sam's Oven。\n【任務】請幫我回覆下面這封客人的客訴信：\n（貼上對方來信）\n【實際脈絡】蛋糕遲到是因為外送車半路拋錨，加上新來的助手把她女兒的名字拼錯了。我願意全額退款，並多送一盒免費杯子蛋糕致歉。她是我們的老顧客。\n【格式與語氣】120 字以內，溫暖真誠、像真人老闆親自回信，不要出現『造成不便深感抱歉』『我們非常重視您的意見』這類企業官腔，最後署名 Sam。",
+    "tips": [
+      "第一版不滿意時不要重開新對話，直接指出『哪一句太官腔、哪個資訊要放前面』讓 Claude 修改。",
+      "就算再趕時間，也不要省略『實際脈絡』這一段——那是讓回信從罐頭文變真人的關鍵。",
+      "寄出前仍要親自核對金額、日期與承諾的補償方案，確保與實際做法一致。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "r/ClaudeAI",
+    "sourceUrl": "https://www.reddit.com/r/ClaudeAI/comments/1yq32t1/the_4part_prompt_that_fixed_my_reply_to_this/",
+    "sourceDate": "2026-12-21",
+    "publishedDate": "2026-12-25",
+    "tags": [
+      "Claude",
+      "Email",
+      "客訴回覆",
+      "提示詞",
+      "新手入門"
+    ]
+  },
+  {
+    "id": "chatgpt-5-step-resume-tailoring-prompt",
+    "level": "L1",
+    "title": "用 ChatGPT 五步驟拆解職缺需求、改寫客製化履歷：從找出落差到精修表達",
+    "summary": "投遞不同職缺時，直接把整份履歷丟給 AI『幫我改好一點』常會改得浮誇又失真。這篇整理自 Reddit r/ChatGPT 的五步驟提示詞流程，先拆解職缺條件、盤點現有履歷、比對落差，再依據真實經歷改寫並做最後潤飾。",
+    "category": "工作效率",
+    "tools": [
+      "ChatGPT"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "海投同一份履歷很難打中不同職缺的重點，但每投一間就自己從頭重寫又太耗時；如果只叫 AI『幫我優化履歷』，又容易被塞進自己根本沒做過的假經歷。",
+    "steps": [
+      "準備兩段文字：自己目前的履歷內容，以及目標職缺的職缺說明（JD），先貼進對話中。",
+      "第一步（拆解職缺）：請 ChatGPT 條列這份職缺最看重的關鍵技能、經驗與資格條件。",
+      "第二步（盤點現有履歷）：請它條列你目前履歷中已經呈現出的技能、經驗與資格。",
+      "第三步（比對落差）：請它對照前兩步清單，找出履歷沒講清楚或缺少呼應的地方，並提出具體的補充或調整建議。",
+      "第四步（客製化改寫）：根據第三步建議，在『不捏造任何經歷』的前提下改寫履歷，把相關經驗往前放、寫得更具體。",
+      "第五步（最終精修）：請它從清晰度、精簡度與說服力重新檢查改寫後的版本，給出最後修改建議，再由你自己逐條核對後使用。"
+    ],
+    "promptExample": "我準備應徵一個職缺，以下先提供我的【現有履歷】和【職缺說明】，請一步一步陪我完成，不要捏造我沒有的經歷。\n\n步驟 1：分析【職缺說明】，條列出這個職位最核心的技能、經驗與資格條件。\n步驟 2：閱讀我的【現有履歷】，條列出目前已經有展現的技能、經驗與資格。\n步驟 3：比對步驟 1 和步驟 2，指出我履歷中沒有呼應到職缺需求的落差，並給我具體的調整或補充建議。\n步驟 4：根據步驟 3 的建議，只使用我真實擁有的經歷，改寫成更貼合這份職缺的履歷版本。\n步驟 5：重新檢查改寫後的履歷，從清晰度、精簡度與說服力提出最後的潤飾建議。\n\n【職缺說明】：（貼上職缺內容）\n【現有履歷】：（貼上目前履歷）",
+    "tips": [
+      "絕對不要照單全收 AI 幫你補進去的經歷或數據，面試時一定會被追問；所有改寫都必須基於真實做過的事。",
+      "上傳或貼上履歷前，可以先移除身分證字號、詳細住址與私人電話等敏感個資。",
+      "可以把五個步驟分開輪流貼，每一步確認方向正確再往下走，效果通常比一次全部生成更穩。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "r/ChatGPT",
+    "sourceUrl": "https://www.reddit.com/r/ChatGPT/comments/1rig39o/resume_optimization_for_job_applications_prompt/",
+    "sourceDate": "2026-02-01",
+    "publishedDate": "2026-12-25",
+    "tags": [
+      "ChatGPT",
+      "履歷優化",
+      "求職",
+      "提示詞",
+      "工作效率"
+    ]
+  }
+]
