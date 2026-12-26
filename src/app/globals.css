@@ -24,8 +24,8 @@
   --max: 1160px;
   --r: 14px;
   --shadow: 0 1px 0 rgba(23, 33, 31, 0.04), 0 8px 24px -16px rgba(14, 59, 54, 0.25);
-  --sans: var(--font-sans), "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", sans-serif;
-  --serif: var(--font-serif), "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", serif;
+  --sans: "Noto Sans TC Variable", "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", sans-serif;
+  --serif: "Noto Serif TC Variable", "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", serif;
 }
 
 * { box-sizing: border-box; }

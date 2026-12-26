@@ -68,3 +68,10 @@ test("每一頁都帶 Cloudflare Web Analytics，沒有其他追蹤碼", async (
   assert.match(layout, /static\.cloudflareinsights\.com\/beacon\.min\.js/);
   assert.doesNotMatch(layout, /googletagmanager|google-analytics|facebook\.net|hotjar|clarity\.ms/);
 });
+
+test("字型跟著套件打包，建置時不向 Google 下載（下載失敗會讓整個建置失敗）", async () => {
+  const layout = await read("src/app/layout.tsx");
+  assert.doesNotMatch(layout, /next\/font\/google/);
+  assert.match(layout, /@fontsource-variable\/noto-sans-tc/);
+  assert.match(layout, /@fontsource-variable\/noto-serif-tc/);
+});
