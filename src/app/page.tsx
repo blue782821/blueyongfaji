@@ -73,10 +73,10 @@ export default function HomePage() {
           source="home"
           variant="home"
           heading="每週 1 封 Blue 精選 AI 用法"
-          body="寫給非工程師的白話整理，不推銷、開寄前通知"
+          body="寫給非工程師的白話整理，不推銷、隨時可以退訂"
           buttonLabel="免費訂閱"
           placeholder="你的 Email"
-          note="目前先收集名單，正式開寄前會通知。"
+          note="送出後請到信箱按確認。之後每週一封，隨時可以退訂。"
         />
 
         <section className="section" id="library">

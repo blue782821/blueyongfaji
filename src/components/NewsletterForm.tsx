@@ -18,7 +18,7 @@ export function NewsletterForm({
   source,
   variant = "panel",
   heading = "每週精選 AI 用法",
-  body = "留下電子郵件。目前只收集名單，不會寄信。",
+  body = "留下電子郵件，每週收到新手也能照著做的 AI 用法。",
   buttonLabel,
   note,
   placeholder = "你的電子郵件",
@@ -57,7 +57,7 @@ export function NewsletterForm({
         return;
       }
       setStatus("ok");
-      setMessage("已記下你的信箱。目前不會寄出任何信件。");
+      setMessage("還差一步：請到信箱打開確認信，按下確認才算訂閱成功。沒看到的話，請找一下垃圾信匣。");
       setEmail("");
     } catch {
       setStatus("err");
@@ -84,14 +84,14 @@ export function NewsletterForm({
           aria-label="電子郵件"
         />
         <button className="btn" type="submit">
-          {buttonLabel ?? "加入名單"}
+          {buttonLabel ?? "免費訂閱"}
         </button>
       </div>
     </form>
   );
   const privacyNote = (
     <p className="note">
-      {note ?? "目前先收集名單，正式開寄前會通知。"} 詳見 <a href="/privacy">隱私說明</a>。
+      {note ?? "送出後請到信箱按確認。之後每週一封，隨時可以退訂。"} 詳見 <a href="/privacy">隱私說明</a>。
     </p>
   );
   const feedback = message ? <p className={status === "err" ? "err" : "ok"}>{message}</p> : null;
@@ -100,7 +100,7 @@ export function NewsletterForm({
     return (
       <section className="nl-band" aria-labelledby={headingId}>
         <div>
-          <p className="kicker">電子報名單</p>
+          <p className="kicker">電子報</p>
           <h2 id={headingId}>{heading}</h2>
           <p className="muted">{body}</p>
         </div>
@@ -155,7 +155,7 @@ export function NewsletterForm({
 
   return (
     <section className={variant === "card" ? "nl-card" : "panel"} aria-labelledby={headingId}>
-      <p className="kicker">電子報名單</p>
+      <p className="kicker">電子報</p>
       <h2 id={headingId}>{heading}</h2>
       <p className="muted">{body}</p>
       {form}

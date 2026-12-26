@@ -94,7 +94,7 @@ export default async function HowToPage({ params }: Props) {
             ))}
           </div>
         </section>
-        <NewsletterForm source={`howto:${item.slug}`} variant="band" note="目前先收集名單，正式開寄前會通知。" />
+        <NewsletterForm source={`howto:${item.slug}`} variant="band" note="送出後請到信箱按確認。之後每週一封，隨時可以退訂。" />
       </div>
     </>
   );
