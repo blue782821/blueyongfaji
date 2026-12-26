@@ -36,7 +36,7 @@ body:has(.hc) .site-footer .slot { display: none; }
 body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 
 /* 招牌：紅色對焦框 */
-.hc-focus::after, .hc-monitor::after, .hc-cover::after, .hc .library-cases .case-card::after {
+.hc-focus::after, .hc-monitor::after, .hc-cover::after, .hc .library-cases .case-card::after, .hc-cursor {
   --k: var(--hc-red);
   --s: 26px;
   --w: 5px;
@@ -51,6 +51,12 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
     linear-gradient(var(--k) 0 0) 100% 100% / var(--s) var(--w), linear-gradient(var(--k) 0 0) 100% 100% / var(--w) var(--s);
   background-repeat: no-repeat;
 }
+/* 跟著滑鼠的對焦框（src/lib/focus-cursor.ts）。它啟動時，卡片自己的對焦框就不重複出現。 */
+.hc-cursor { --s: 14px; --w: 4px; position: fixed; inset: 0 auto auto 0; width: 0; height: 0; z-index: 15; opacity: 0; transition: opacity 0.15s; }
+.hc-cursor.on { opacity: 1; }
+.hc-cursor.locked { --s: 22px; --w: 5px; }
+.hc-cursor.on-blue { --k: #fff; }
+.hc.hc-aim .hc-monitor::after, .hc.hc-aim .hc-cover::after, .hc.hc-aim .library-cases .case-card::after { display: none; }
 .hc-monitor::after, .hc-cover::after, .hc .library-cases .case-card::after { opacity: 0; transition: opacity 0.18s, inset 0.18s; }
 
 /* 第一個畫面 */

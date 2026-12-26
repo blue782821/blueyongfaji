@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import Link from "next/link";
+import { FocusCursor } from "@/components/FocusCursor";
 import { GuideHomeTitle, HOME_COPY } from "@/components/GuideCard";
 import { HomeLibrary } from "@/components/HomeLibrary";
 import { CategoryIcon } from "@/components/Icons";
@@ -214,6 +215,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <FocusCursor />
     </div>
   );
 }
