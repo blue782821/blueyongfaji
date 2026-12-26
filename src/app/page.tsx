@@ -7,6 +7,7 @@ import { NewsletterForm } from "@/components/NewsletterForm";
 import { SearchBox } from "@/components/SearchBox";
 import { SponsorSlot } from "@/components/SponsorSlot";
 import { StartPath } from "@/components/StartPath";
+import { PrototypeHome } from "@/components/prototype-home";
 import { categoryCounts, guides, howtos, latestCases, tools } from "@/lib/content";
 import { pageMetadata, websiteJsonLd } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
@@ -19,6 +20,7 @@ export const metadata = pageMetadata({
 });
 
 export default function HomePage() {
+  if (process.env.NODE_ENV !== "production") return <PrototypeHome />;
   const latest = latestCases();
   const flagships = [...guides].sort((a, b) => a.order - b.order);
   return (
