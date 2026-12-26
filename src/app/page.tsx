@@ -10,7 +10,7 @@ import { StartPath } from "@/components/StartPath";
 import { cases, categoryCounts, getCase, guides, howtos, latestCases, startPath, tools } from "@/lib/content";
 import { pageMetadata, websiteJsonLd } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
-import { isWideMark, toolMark } from "@/lib/visual";
+import { isWideMark, toolMark, toolStyle } from "@/lib/visual";
 import "./home.css";
 
 // 只含首頁大標題用到的字，所以檔案很小。大標題加了新的字，要重新產生這個字型檔，不然那個字會用內文字型顯示。
@@ -204,7 +204,7 @@ export default function HomePage() {
                   const mark = toolMark(tool.slug, tool.name);
                   return (
                     <Link href={`/tools/${tool.slug}`} key={tool.slug}>
-                      <span className={isWideMark(mark) ? "wide" : undefined} aria-hidden="true">
+                      <span className={isWideMark(mark) ? "wide" : undefined} style={toolStyle(tool.name)} aria-hidden="true">
                         {mark}
                       </span>
                       <h3>{tool.name}</h3>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { casesUsingTool, tools } from "@/lib/content";
 import { breadcrumbJsonLd, collectionJsonLd, pageMetadata } from "@/lib/seo";
-import { isWideMark, toolMark } from "@/lib/visual";
+import { isWideMark, toolMark, toolStyle } from "@/lib/visual";
 
 export const metadata = pageMetadata({
   title: "AI 工具目錄",
@@ -37,7 +37,7 @@ export default function ToolsPage() {
             const mark = toolMark(tool.slug, tool.name);
             return (
               <Link className="tool" href={`/tools/${tool.slug}`} key={tool.slug}>
-                <span className={`mono${isWideMark(mark) ? " wide" : ""}`} aria-hidden="true">
+                <span className={`mono${isWideMark(mark) ? " wide" : ""}`} style={toolStyle(tool.name)} aria-hidden="true">
                   {mark}
                 </span>
                 <h2>{tool.name}</h2>

@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { OutboundLink } from "@/components/OutboundLink";
 import { casesUsingTool, getTool, toolHref, tools } from "@/lib/content";
 import { breadcrumbJsonLd, collectionJsonLd, pageMetadata } from "@/lib/seo";
-import { isWideMark, toolMark } from "@/lib/visual";
+import { isWideMark, toolMark, toolStyle } from "@/lib/visual";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -50,7 +50,7 @@ export default async function ToolPage({ params }: Props) {
       />
       <div className="page-hero">
         <div className="wrap tool-hero">
-          <span className={`mono-tile${isWideMark(mark) ? " wide" : ""}`} aria-hidden="true">
+          <span className={`mono-tile${isWideMark(mark) ? " wide" : ""}`} style={toolStyle(tool.name)} aria-hidden="true">
             {mark}
           </span>
           <div>

@@ -220,9 +220,8 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 .hc .level-badge.l2 .level-mark { background: #5fe08d; }
 .hc .level-badge.l3 .level-mark { background: #ff8a6b; }
 .hc .case-foot { margin-top: auto; }
-.hc .chip { background: #edf0f8; font-size: 14px; border-radius: 6px; color: var(--hc-ink); }
+.hc .chip { font-size: 14px; border-radius: 6px; color: var(--hc-ink); }
 .hc .chip::before { display: none; }
-.hc .chip-mark { background: var(--hc-ink); color: #fff; }
 .hc .case-go { color: var(--hc-ink); font-size: 22px; font-weight: 900; }
 
 /* 電子報 */
@@ -265,10 +264,10 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 .hc-howto a:hover span { transform: translateX(6px); }
 .hc-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
 .hc-tools a { display: flex; align-items: center; gap: 12px; min-height: 58px; text-decoration: none; border-top: 1.5px solid var(--hc-rule); }
-.hc-tools span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; background: var(--hc-ink); color: #fff; border-radius: 9px; font: 900 18px/1 var(--hc-d); }
+.hc-tools span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; background: var(--tool, var(--hc-ink)); color: var(--tool-ink, #fff); border-radius: 9px; font: 900 18px/1 var(--hc-d); }
 .hc-tools span.wide { font-size: 14px; }
 .hc-tools h3 { font-size: 16px; line-height: 1.35; }
-.hc-tools a:hover span { background: var(--hc-blue); }
+.hc-tools a:hover h3 { text-decoration: underline; text-underline-offset: 5px; }
 
 @media (max-width: 1100px) {
   .hc-gate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
