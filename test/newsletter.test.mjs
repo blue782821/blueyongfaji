@@ -1,12 +1,19 @@
-import { test } from "node:test";
+import { afterEach, mock, test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import worker from "../worker/index.mjs";
+import { handleConfirm } from "../worker/confirm.mjs";
 import { handleNewsletter } from "../worker/newsletter.mjs";
 import { memoryD1 } from "./helpers/d1.mjs";
 
 const SITE = "https://site.example";
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
 const TEN_MINUTES = 10 * 60 * 1000;
+
+const linkIn = (email) => email.text.match(/https:\S+token=[0-9a-f]{64}/)[0];
+
+afterEach(() => mock.restoreAll());
 
 function subscribeRequest(body, { ip = "203.0.113.5", headers = {}, method = "POST" } = {}) {
   return new Request(`${SITE}/api/newsletter`, {
@@ -16,12 +23,37 @@ function subscribeRequest(body, { ip = "203.0.113.5", headers = {}, method = "PO
   });
 }
 
+// 假的 Resend：記下每次呼叫，不會真的寄信。fail(方法, 路徑開頭) 可以讓某種呼叫失敗。
+function fakeResend() {
+  const calls = [];
+  const failing = [];
+  return {
+    calls,
+    emails: () => calls.filter((call) => call.path === "/emails").map((call) => call.body),
+    fail: (method, prefix) => failing.push([method, prefix]),
+    recover: () => failing.splice(0),
+    fetch: async (url, { method, headers, body }) => {
+      const path = decodeURIComponent(new URL(url).pathname);
+      const failed = failing.some(([m, prefix]) => m === method && path.startsWith(prefix));
+      if (!failed) calls.push({ method, path, headers, body: body && JSON.parse(body) });
+      return Response.json({}, { status: failed ? 429 : 200 });
+    },
+  };
+}
+
 function setup() {
   const DB = memoryD1();
-  const env = { DB, ASSETS: { fetch: async () => new Response("靜態頁", { status: 200 }) } };
+  const resend = fakeResend();
+  mock.method(globalThis, "fetch", resend.fetch);
+  const env = { DB, SITE_ORIGIN: SITE, NEWSLETTER_FROM: "Blue <hello@site.example>", RESEND_API_KEY: "test-key", RESEND_SEGMENT_ID: "segment-1", ASSETS: { fetch: async () => new Response("靜態頁", { status: 200 }) } };
   let clock = 1_000_000;
   return {
     env,
+    resend,
+    // 像讀者一樣打開信裡的連結：method 是 GET（打開）或 POST（按下按鈕）
+    open: (url, method = "GET") => worker.fetch(new Request(url, { method }), env),
+    confirmAt: (url) => handleConfirm(new Request(url, { method: "POST" }), env, { now: () => clock }),
+    confirmations: () => DB.rows("select * from confirmations"),
     post: (body, options) => worker.fetch(subscribeRequest(body, options), env),
     // 可以調時間的版本：直接呼叫處理函式，時鐘由測試控制
     postAt: (body, options) => handleNewsletter(subscribeRequest(body, options), env, { now: () => clock }),
@@ -187,4 +219,162 @@ test("訂閱表單的輸入框有給螢幕閱讀器念的名稱，並送到本�
   const form = await readFile(new URL("../src/components/NewsletterForm.tsx", import.meta.url), "utf8");
   assert.match(form, /type="email"[\s\S]*?aria-label="電子郵件"/);
   assert.match(form, /fetch\("\/api\/newsletter"/);
+});
+
+test("訂閱後寄出一封確認信，這時還沒加進電子報名單", async () => {
+  const { post, resend } = setup();
+  await post({ email: "Reader@example.com", source: "home" });
+  assert.equal(resend.calls.length, 1);
+  const [email] = resend.emails();
+  assert.deepEqual(email.to, ["reader@example.com"]);
+  assert.equal(email.from, "Blue <hello@site.example>");
+  assert.match(email.subject, /確認訂閱/);
+  assert.ok(email.html.includes(linkIn(email)));
+  // Resend 規定一定要帶 User-Agent，沒有會被拒絕
+  assert.ok(resend.calls[0].headers["user-agent"]);
+  assert.equal(resend.calls[0].headers.authorization, "Bearer test-key");
+});
+
+test("機器人和格式不對的信箱，不會寄出任何信", async () => {
+  const { post, resend } = setup();
+  await post({ email: "bot@example.com", website: "http://spam.example" });
+  await post({ email: "not-an-email" });
+  assert.equal(resend.calls.length, 0);
+});
+
+test("只打開確認連結不算確認（信箱的防毒系統會自動打開連結）", async () => {
+  const { post, open, resend, confirmations } = setup();
+  await post({ email: "reader@example.com" });
+  const response = await open(linkIn(resend.emails()[0]));
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /<form method="post"/);
+  assert.equal(resend.calls.length, 1);
+  assert.equal(confirmations()[0].confirmed_at, null);
+});
+
+test("按下確認：加進電子報名單、寄出歡迎信", async () => {
+  const { post, open, resend, confirmations } = setup();
+  await post({ email: "reader+a@example.com" });
+  const response = await open(linkIn(resend.emails()[0]), "POST");
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /訂閱成功/);
+  assert.ok(confirmations()[0].confirmed_at > 0);
+  assert.deepEqual(resend.calls.slice(1, 4).map(({ method, path }) => `${method} ${path}`), [
+    "POST /contacts",
+    "PATCH /contacts/reader+a@example.com",
+    "POST /contacts/reader+a@example.com/segments/segment-1",
+  ]);
+  assert.equal(resend.calls[2].body.unsubscribed, false);
+  const welcome = resend.emails()[1];
+  assert.match(welcome.subject, /訂閱成功/);
+  assert.equal(welcome.headers["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
+});
+
+test("重複按確認：不會再寄一封歡迎信", async () => {
+  const { post, open, resend } = setup();
+  await post({ email: "reader@example.com" });
+  const link = linkIn(resend.emails()[0]);
+  await open(link, "POST");
+  const before = resend.calls.length;
+  assert.equal((await open(link, "POST")).status, 200);
+  assert.equal(resend.calls.length, before);
+});
+
+test("加進名單失敗：不會記成已確認，讀者再按一次就能完成", async (t) => {
+  const { post, open, resend, confirmations } = setup();
+  t.mock.method(console, "error", () => {});
+  await post({ email: "reader@example.com" });
+  const link = linkIn(resend.emails()[0]);
+  resend.fail("POST", "/contacts/");
+  assert.equal((await open(link, "POST")).status, 503);
+  assert.equal(confirmations()[0].confirmed_at, null);
+  resend.recover();
+  assert.equal((await open(link, "POST")).status, 200);
+  assert.equal(resend.emails().length, 2);
+});
+
+test("歡迎信寄失敗：訂閱仍然算成功", async (t) => {
+  const { post, open, resend, confirmations } = setup();
+  t.mock.method(console, "error", () => {});
+  await post({ email: "reader@example.com" });
+  const link = linkIn(resend.emails()[0]);
+  resend.fail("POST", "/emails");
+  assert.equal((await open(link, "POST")).status, 200);
+  assert.ok(confirmations()[0].confirmed_at > 0);
+});
+
+test("確認連結滿 7 天失效", async () => {
+  const { postAt, confirmAt, wait, resend } = setup();
+  await postAt({ email: "reader@example.com" });
+  const link = linkIn(resend.emails()[0]);
+  wait(7 * DAY);
+  assert.equal((await confirmAt(link)).status, 400);
+  assert.equal(resend.calls.length, 1);
+});
+
+test("亂猜或缺少代碼的連結不能用", async () => {
+  const { open, resend } = setup();
+  for (const query of ["", "?token=abc", `?token=${"0".repeat(64)}`]) {
+    assert.equal((await open(`${SITE}/api/newsletter/confirm${query}`, "POST")).status, 400);
+    assert.equal((await open(`${SITE}/api/newsletter/unsubscribe${query}`, "POST")).status, 400);
+  }
+  assert.equal(resend.calls.length, 0);
+});
+
+test("同一個信箱一小時內只寄一封確認信，滿一小時可以再寄", async () => {
+  const { postAt, wait, resend } = setup();
+  await postAt({ email: "reader@example.com" });
+  wait(HOUR - 1);
+  assert.equal((await postAt({ email: "reader@example.com" })).status, 200);
+  assert.equal(resend.emails().length, 1);
+  wait(1);
+  await postAt({ email: "reader@example.com" });
+  assert.equal(resend.emails().length, 2);
+  assert.notEqual(linkIn(resend.emails()[0]), linkIn(resend.emails()[1]));
+});
+
+test("確認信寄失敗：告訴讀者，而且可以馬上重試；信箱已經存下來", async (t) => {
+  const { post, resend, subscribers } = setup();
+  t.mock.method(console, "error", () => {});
+  resend.fail("POST", "/emails");
+  assert.equal((await post({ email: "reader@example.com" })).status, 500);
+  assert.equal(subscribers().length, 1);
+  resend.recover();
+  assert.equal((await post({ email: "reader@example.com" })).status, 200);
+  assert.equal(resend.emails().length, 1);
+});
+
+test("還沒設定寄信密鑰：信箱存下來，但不會騙讀者說確認信寄了", async (t) => {
+  const { env, post, resend, subscribers } = setup();
+  t.mock.method(console, "error", () => {});
+  delete env.RESEND_API_KEY;
+  assert.equal((await post({ email: "reader@example.com" })).status, 500);
+  assert.equal(subscribers().length, 1);
+  assert.equal(resend.calls.length, 0);
+});
+
+test("歡迎信的退訂連結：打開不算，按下才退訂；之後可以重新訂閱", async () => {
+  const { postAt, open, confirmAt, wait, resend } = setup();
+  await postAt({ email: "reader@example.com" });
+  await confirmAt(linkIn(resend.emails()[0]));
+  const unsubscribe = linkIn(resend.emails()[1]);
+  assert.match(unsubscribe, /\/api\/newsletter\/unsubscribe\?/);
+  const before = resend.calls.length;
+  const opened = await (await open(unsubscribe)).text();
+  assert.ok(!opened.includes("<script>"));
+  assert.equal(resend.calls.length, before);
+  assert.equal((await open(unsubscribe, "POST")).status, 200);
+  assert.deepEqual(resend.calls.at(-1).body, { unsubscribed: true });
+
+  wait(HOUR);
+  await postAt({ email: "reader@example.com" });
+  assert.equal((await confirmAt(linkIn(resend.emails()[2]))).status, 200);
+  assert.ok(resend.calls.some((call) => call.method === "PATCH" && call.body.unsubscribed === false));
+});
+
+test("資料庫裡沒有可以直接用的連結代碼", async () => {
+  const { env, post, resend } = setup();
+  await post({ email: "reader@example.com" });
+  const token = linkIn(resend.emails()[0]).split("token=")[1];
+  assert.ok(!JSON.stringify(env.DB.rows("select * from confirmations")).includes(token));
 });

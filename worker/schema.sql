@@ -12,3 +12,15 @@ create table if not exists rate_limits (
   count integer not null,
   reset_at integer not null
 );
+
+-- 確認信的狀態，一個信箱一列。連結裡的代碼只存雜湊值，資料庫外流也拼不回可用的連結。
+create table if not exists confirmations (
+  email text primary key,
+  token_hash text not null unique,   -- 最近一封確認信的代碼
+  sent_at integer not null,          -- 最近一次寄確認信的時間（毫秒）
+  expires_at integer not null,       -- 確認連結的期限（毫秒）
+  used_at integer,                   -- 這個代碼按過確認的時間；重新寄確認信時清空
+  confirmed_at integer,              -- 最近一次完成確認的時間；沒有值代表還沒確認過
+  unsubscribe_hash text              -- 歡迎信裡退訂連結的代碼
+);
+create index if not exists confirmations_unsubscribe on confirmations (unsubscribe_hash);
