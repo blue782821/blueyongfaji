@@ -1,4 +1,4 @@
-// 確認信和歡迎信的內容。每封都有純文字版和 HTML 版，兩邊的字要一致。
+// 確認信、歡迎信和站長通知的內容。每封都有純文字版和 HTML 版，兩邊的字要一致。
 const escapeHtml = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -130,5 +130,18 @@ ${unsubscribeUrl}
         p(`Blue<br>${link(page("/"), "blueyongfaji.com")}`),
       `不想再收到信，可以隨時${link(unsubscribeUrl, "退訂", `color:${MUTED}`)}。`,
     ),
+  };
+}
+
+// 給站長自己看的通知。total 是累計按過確認的人數，之後退訂的也算在內（退訂狀態只有 Resend 知道）。
+export function newSubscriberEmail({ total, lastToday }) {
+  const count = `電子報有新的人確認訂閱，累計 ${total} 位（包含之後退訂的人）。`;
+  const where = "目前實際的名單，請到 Resend 後台的 Audience 看。";
+  const limit = "今天的通知已經到上限，今天不再通知。訂閱功能照常運作。";
+  const lines = lastToday ? [count, where, limit] : [count, where];
+  return {
+    subject: `電子報新訂閱：累計 ${total} 位`,
+    text: `${lines.join("\n\n")}\n`,
+    html: layout(lines.map((line) => p(line)).join(""), "這是網站自動寄給站長的通知。"),
   };
 }

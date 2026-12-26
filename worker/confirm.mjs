@@ -3,6 +3,7 @@
 // 原因：有些信箱的防毒系統會先自動打開信裡的連結，如果一打開就算，沒人按也會變成訂閱或退訂。
 // 確認頁會用 JavaScript 自動送出，讀者不用再按一次；退訂頁一定要讀者自己按。
 import { welcomeEmail } from "./emails.mjs";
+import { notifyOwner } from "./notify.mjs";
 import { resendClient } from "./resend.mjs";
 import { sha256Hex, sendingReady } from "./shared.mjs";
 
@@ -52,22 +53,25 @@ export async function handleConfirm(request, env, { now = Date.now, fetch: fetch
     if (!sendingReady(env)) throw new Error("寄信服務還沒設定");
 
     const resend = resendClient(env, fetchApi);
+    const time = now();
     // 先加進名單再記成已確認：中途失敗的話，讀者再按一次就能接著完成。
     await resend.subscribe(row.email);
     await env.DB
       .prepare("update confirmations set used_at = ?1, confirmed_at = ?1, unsubscribe_hash = token_hash where token_hash = ?2")
-      .bind(now(), link.hash)
+      .bind(time, link.hash)
       .run();
 
     // 歡迎信寄失敗不影響訂閱：名單已經加好了。
+    let welcomed = true;
     try {
       const unsubscribeUrl = `${env.SITE_ORIGIN}/api/newsletter/unsubscribe?token=${link.token}`;
       await resend.sendEmail({ to: row.email, ...welcomeEmail({ siteOrigin: env.SITE_ORIGIN, unsubscribeUrl }) }, `welcome/${link.hash}`);
     } catch (error) {
       console.error("newsletter welcome", error);
-      return page(200, "訂閱成功", "之後每週會收到一封 AI 用法精選。");
+      welcomed = false;
     }
-    return done();
+    await notifyOwner(env, resend, { time, key: link.hash });
+    return welcomed ? done() : page(200, "訂閱成功", "之後每週會收到一封 AI 用法精選。");
   } catch (error) {
     console.error("newsletter confirm", error);
     return tryLater();
