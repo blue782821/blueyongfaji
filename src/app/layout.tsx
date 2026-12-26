@@ -7,6 +7,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, siteUrl } from "@/lib/site";
 import "@fontsource-variable/noto-sans-tc";
 import "@fontsource-variable/noto-serif-tc";
 import "./globals.css";
+import "./theme.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),

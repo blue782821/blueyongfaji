@@ -1,0 +1,240 @@
+/* 全站外觀：跟首頁（home.css）同一套。接在 globals.css 後面載入，只換顏色、字體、框線和按鈕，不動內容和欄位。
+   分類色和等級色跟首頁一樣，都是亮色，所以只拿來當底色，上面的字一律用墨色。 */
+:root {
+  --paper: #ffffff;
+  --paper-2: #edf0f8;
+  --ink: #0f1220;
+  --muted: #4c5470;
+  --line: #d6dbea;
+  --line-strong: #0f1220;
+  --forest: #0f1220;
+  --forest-2: #1f4dff;
+  --jade: #1f4dff;
+  --jade-soft: #e3eaff;
+  --coral: #1f4dff;
+  --coral-ink: #1f4dff;
+  --coral-soft: #e3eaff;
+  --prompt: #0f1220;
+  --prompt-ink: #ffffff;
+  --red: #ff3b2f;
+  --yellow: #ffcf1a;
+  --c-productivity: #ffcf1a;
+  --c-coding: #7fd0ff;
+  --c-creative: #ff9fcb;
+  --c-automation: #ff8a6b;
+  --c-learning: #5fe08d;
+  --c-life: #ffffff;
+  --r: 14px;
+  --shadow: none;
+  --serif: var(--sans);
+  --edge: 2.5px solid var(--ink);
+  --dots: radial-gradient(#c9d0e4 1.3px, transparent 1.5px) 0 0 / 22px 22px;
+}
+h1, h2, h3 { font-weight: 900; letter-spacing: 0; text-wrap: balance; }
+h3 { text-wrap: pretty; }
+:focus-visible { outline: 4px solid var(--red); outline-offset: 3px; }
+
+/* 頁首、頁尾 */
+.site-header { background: #fff; color: var(--ink); border-bottom: 2px solid var(--ink); }
+.brand-mark { width: 46px; height: 42px; background: url("/home/camera.svg") center / contain no-repeat; box-shadow: none; }
+.brand-mark::before, .brand-mark::after, .brand-b { display: none; }
+.brand strong { font-weight: 900; font-size: 20px; letter-spacing: 0; }
+.header-inner { padding: 10px 0; }
+.nav a { color: var(--ink); font-size: 16px; font-weight: 700; padding: 9px 13px; border-radius: 8px; }
+.nav a:hover, .nav a.current { background: var(--ink); color: #fff; font-weight: 700; }
+.site-footer { color: #fff; margin-top: 4rem; }
+.site-footer .slot { background: #fff; }
+.footer-links a, .footer-links a:hover { color: #fff; }
+
+/* 按鈕、輸入框 */
+.btn, .btn.dark, .starter-pack-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 48px;
+  background: #1f4dff;
+  color: #fff;
+  border: var(--edge);
+  border-radius: 12px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn:hover, .btn.dark:hover, .starter-pack-btn:hover { background: #1f4dff; color: #fff; transform: translateY(2px); box-shadow: 0 2px 0 var(--ink); }
+input[type="email"], input[type="text"], input[type="search"], input[type="password"] { min-height: 48px; border: var(--edge); border-radius: 12px; }
+.search { padding: 5px; border: var(--edge); border-radius: 12px; box-shadow: none; }
+.search:focus-within { box-shadow: 0 0 0 4px #b9c8ff; }
+.search input { min-height: 44px; border: 0; }
+.search .btn { min-height: 44px; background: var(--ink); border: 0; border-radius: 7px; box-shadow: none; }
+.search .btn:hover { background: #1f4dff; transform: none; box-shadow: none; }
+.ok, .err { font-weight: 700; color: var(--ink); background: #d9f8e4; border-radius: 8px; padding: 10px 14px; }
+.err { background: #ffe1de; }
+
+/* 頁面最上面的大標題區：一般頁是亮藍色，案例和分類頁用自己的分類色 */
+.page-hero, .case-hero { background: #1f4dff; color: #fff; border-bottom: var(--edge); }
+.page-hero::after, .case-hero::after { display: none; }
+.page-hero h1, .case-hero h1 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.28; }
+.page-hero .lede, .page-hero .breadcrumbs, .page-hero .breadcrumbs a, .page-hero .meta { color: #fff; }
+.page-hero .lede, .case-hero .lede { margin: 0; line-height: 1.75; }
+.case-hero, .page-hero:is(.productivity, .coding, .creative, .automation, .learning, .life) { background: var(--cc); color: var(--ink); }
+.case-hero.life, .page-hero.life { background: var(--dots), #fff; }
+.case-hero :is(h1, .lede, .breadcrumbs, .breadcrumbs a, .meta),
+.page-hero:is(.productivity, .coding, .creative, .automation, .learning, .life) :is(h1, .lede, .breadcrumbs, .breadcrumbs a, .meta) { color: var(--ink); }
+.case-hero .meta { font-size: 1rem; }
+.page-hero .mono-tile { background: #fff; color: var(--ink); border: var(--edge); box-shadow: none; }
+
+.page-hero .meta, .case-hero .meta { margin: 0 0 0.7rem; }
+
+/* 等級、分類標籤 */
+.level-badge, .page-hero .level-badge, .case-hero .level-badge { background: none; color: inherit; padding: 0; font-size: 0.9rem; }
+.level-badge .level-mark, .level-badge.l1 .level-mark { min-width: 0; height: auto; padding: 1px 8px; font-size: 0.88rem; font-weight: 900; line-height: 1.6; color: var(--ink); background: #7fd0ff; border-radius: 6px; }
+.level-badge.l2 .level-mark { background: #5fe08d; }
+.level-badge.l3 .level-mark { background: #ff8a6b; }
+.level-badge.l1, .level-badge.l2, .level-badge.l3 { color: inherit; background: none; }
+.case-hero .level-mark, .case-hero .level-badge.l1 .level-mark, .case-hero .level-badge.l2 .level-mark, .case-hero .level-badge.l3 .level-mark { background: var(--ink); color: #fff; }
+.cat-pill, .cat-pill:hover { background: var(--cc); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px; font-size: 0.88rem; }
+.case-hero .cat-pill, .page-hero .cat-pill { background: #fff; }
+.kicker { color: var(--ink); font-weight: 900; letter-spacing: 0; font-size: 0.95rem; }
+
+/* 區塊標題 */
+.section-head, .section > h2 { border-bottom: 0; padding-bottom: 0; }
+.section-head h2, .section > h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.section-head h2::before, .section > h2::before { display: none; }
+
+/* 案例清單、工具清單：跟首頁用法庫一樣用墨色線分隔，滑過出現紅色對焦框 */
+.cases, .tools { gap: 0 2.6rem; }
+.case-card, .tool { background: none; border: 0; border-top: var(--edge); border-radius: 0; box-shadow: none; padding: 1.2rem 0 1.9rem; overflow: visible; position: relative; }
+.case-card::before { display: none; }
+.case-card:hover, .tool:hover { transform: none; box-shadow: none; border-color: var(--ink); }
+.case-card::after, .tool::after {
+  --s: 20px;
+  --w: 4px;
+  --k: var(--red);
+  content: "";
+  position: absolute;
+  inset: -2px -16px 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s, inset 0.18s;
+  background:
+    linear-gradient(var(--k) 0 0) 0 0 / var(--s) var(--w), linear-gradient(var(--k) 0 0) 0 0 / var(--w) var(--s),
+    linear-gradient(var(--k) 0 0) 100% 0 / var(--s) var(--w), linear-gradient(var(--k) 0 0) 100% 0 / var(--w) var(--s),
+    linear-gradient(var(--k) 0 0) 0 100% / var(--s) var(--w), linear-gradient(var(--k) 0 0) 0 100% / var(--w) var(--s),
+    linear-gradient(var(--k) 0 0) 100% 100% / var(--s) var(--w), linear-gradient(var(--k) 0 0) 100% 100% / var(--w) var(--s);
+  background-repeat: no-repeat;
+}
+.case-card:hover::after, .tool:hover::after { opacity: 1; inset: 6px -12px; }
+.case-card h3 { font-size: 1.2rem; }
+.case-card h3 a:hover { color: var(--ink); }
+.case-card p.desc { color: var(--muted); }
+.chip, .chip:hover { color: var(--ink); font-size: 0.88rem; }
+a.chip { min-height: 44px; padding-inline: 0.9rem; border: 1.5px solid var(--ink); background: #fff; font-weight: 700; }
+a.chip:hover { background: var(--jade-soft); border-color: var(--ink); }
+.tool .mono, .tool:nth-child(3n + 2) .mono, .tool:nth-child(3n) .mono { background: var(--ink); border-radius: 9px; }
+.tool:hover .mono { background: #1f4dff; }
+.level-filter { gap: 10px; }
+.level-btn { min-height: 48px; padding: 0 20px; font-weight: 900; border: var(--edge); border-radius: 10px; }
+.level-btn:hover { background: var(--jade-soft); }
+.level-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.level-btn.l1[aria-pressed="true"] { background: #7fd0ff; color: var(--ink); border-color: var(--ink); }
+.level-btn.l2[aria-pressed="true"] { background: #5fe08d; color: var(--ink); border-color: var(--ink); }
+.level-btn.l3[aria-pressed="true"] { background: #ff8a6b; color: var(--ink); border-color: var(--ink); }
+
+/* 分類格：跟首頁一樣拼成一整塊 */
+.cat-tile.productivity { --cc: var(--c-productivity); }
+.cat-tile.coding { --cc: var(--c-coding); }
+.cat-tile.creative { --cc: var(--c-creative); }
+.cat-tile.automation { --cc: var(--c-automation); }
+.cat-tile.learning { --cc: var(--c-learning); }
+.cat-tile.life { --cc: var(--c-life); }
+.cats { gap: 2.5px; background: var(--ink); border: var(--edge); border-radius: 18px; overflow: hidden; }
+.cat-tile, .cat-tile:hover { background: var(--cc); border: 0; border-radius: 0; box-shadow: none; transform: none; }
+.cat-ico, .cat-tile:hover .cat-ico { width: 3.4rem; height: 3.4rem; background: none; color: var(--ink); margin-bottom: 0.8rem; }
+.cat-ico .i { width: 3.2rem; height: 3.2rem; stroke-width: 1.7; transition: transform 0.2s; }
+.cat-tile:hover .cat-ico .i { transform: scale(1.12) rotate(-4deg); }
+.cat-tile .count { color: var(--ink); font-size: 0.95rem; }
+
+/* 做法清單 */
+.howto { background: none; border: 0; border-radius: 0; padding: 0; }
+.howto a, .howto.single a:nth-last-child(-n + 2) { border-bottom: 0; border-top: var(--edge); padding: 1.15rem 0; }
+.howto.single a:last-child { border-bottom: var(--edge); }
+.howto a::before { color: var(--ink); }
+.howto h2, .howto h3 { font-size: 1.15rem; }
+.howto a:hover h2, .howto a:hover h3 { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+
+/* 文章：白底直接讀，不包卡片 */
+.article-card, .case-body, .panel { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.case-layout { margin-top: 2.6rem; }
+.case-layout, .article-layout { gap: clamp(2rem, 5vw, 4.5rem); }
+.page { padding-top: 2.6rem; }
+.case-body > section:first-child h2, .article-card > h2:first-child { margin-top: 0; }
+.case-body h2, .article-card h2 { font-size: 1.6rem; }
+.case-body h2 .i { color: var(--ink); width: 1.6rem; height: 1.6rem; }
+.problem { background: var(--paper-2); border-left: 0; border-radius: 12px; padding: 1.1rem 1.3rem; }
+ol.steps li::before { background: var(--cc, var(--yellow)); color: var(--ink); border: var(--edge); }
+ol.steps li::after { background: var(--ink); }
+.prompt-box { border-radius: 16px; }
+.prompt-box::before { display: none; }
+.prompt-box h2 .i { color: var(--yellow); }
+.prompt-box pre { background: #1c2136; border: 0; color: #fff; }
+.btn.copy, .btn.copy:hover { min-height: 44px; background: var(--yellow); color: var(--ink); border: 0; border-radius: 9px; box-shadow: none; }
+ul.notes li { background: #fff3c4; border: 0; }
+ul.notes li::before { background: var(--ink); color: var(--yellow); }
+.source-box, .aside-tools, .toc, .guide-tool-card { background: #fff; border: var(--edge); border-radius: 14px; box-shadow: none; }
+.source-box h2, .aside-tools h2, .toc h2 { margin-top: 0; font-size: 1.2rem; font-weight: 900; }
+.toc a { display: block; padding: 0.3rem 0; }
+.toc a:hover { color: var(--ink); text-decoration: underline; }
+.guide-table th, .guide-table td, .table th, .table td { border-color: var(--ink); }
+.guide-table th { background: var(--yellow); font-weight: 900; }
+
+/* 電子報 */
+.nl-aside { background: var(--yellow); border: var(--edge); border-radius: 14px; }
+.nl-inline { background: var(--jade-soft); border: 0; border-radius: 16px; }
+.nl-aside h2, .nl-inline h2 { margin-top: 0; }
+.nl-aside .muted, .nl-aside .note { color: var(--ink); }
+.nl-aside .note a { color: var(--ink); }
+.nl-home { background: #1f4dff; color: #fff; border: var(--edge); border-radius: 18px; margin-top: 0; }
+.nl-home .muted, .nl-home .note, .nl-home .note a { color: #fff; }
+.nl-home-form, .nl-band-form { background: none; padding: 0; }
+.nl-band { background: #1f4dff; border: var(--edge); border-radius: 18px; }
+.nl-band::after { display: none; }
+.nl-band .kicker, .nl-band .muted, .nl-band .note, .nl-band-form .note, .nl-band .note a, .nl-band-form .note a { color: #fff; }
+.nl-band input[type="email"], .nl-band-form input[type="email"] { border: var(--edge); }
+.nl-home .btn, .nl-band .btn, .nl-home .btn:hover, .nl-band .btn:hover { background: var(--yellow); color: var(--ink); }
+
+/* 如何開始 */
+.hero-band { background: #1f4dff; border-bottom: var(--edge); padding: 2.6rem 0 3.4rem; }
+.hero-start .breadcrumbs, .hero-start .breadcrumbs a, .hero-start .lede, .blue-note p, .blue-note p + p { color: #fff; }
+.hero-start .kicker { background: var(--yellow); color: var(--ink); border: 0; border-radius: 6px; padding: 3px 12px; }
+.hero-start h1 .hl { background: #fff; color: #1f4dff; border-radius: 0.1em; padding: 0 0.12em; }
+.hero-start h1 .hl::after { display: none; }
+.blue-note { border-left: 0; padding-left: 0; margin-top: 0; }
+.blue-note img { border: 3px solid var(--ink); }
+.start-path a, .start-path a:hover { background: none; border: 2px solid #fff; color: #fff; font-weight: 700; }
+.start-path a:hover { background: var(--ink); }
+.start-path .start-arrow { display: none; }
+.start-num, .start-path.first li:first-child .start-num { background: var(--yellow); color: var(--ink); }
+.guide-card, .guide-card:hover { border: var(--edge); border-radius: 16px; box-shadow: none; }
+.guide-card:hover { background: var(--jade-soft); transform: none; }
+.guide-card .desc { color: var(--muted); }
+.guide-num { color: var(--ink); }
+.must-read { background: var(--red); color: var(--ink); border-radius: 6px; }
+.starter-pack { background: #fff; border: var(--edge); border-radius: 14px; }
+.starter-pack h2 { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .cases, .tools { gap: 0; }
+  .case-hero, .page-hero { padding: 1.6rem 0 1.9rem; }
+  .case-layout, .page { margin-top: 0; padding-top: 1.9rem; }
+  .case-card, .tool { padding: 1.1rem 0 1.5rem; }
+  .cat-tile { padding: 1.1rem 1rem; }
+  .nl-home, .nl-band { padding: 1.5rem 1.3rem; }
+}
+@media (max-width: 640px) {
+  .header-inner { gap: 0; padding: 8px 0 4px; }
+  .nav { display: flex; justify-content: space-between; gap: 0; }
+  .nav a { font-size: 15px; padding: 9px 5px; }
+  .level-filter { display: grid; grid-template-columns: 1fr 1fr; }
+  .level-btn { padding: 0 8px; }
+}
