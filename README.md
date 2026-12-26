@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` 會把整站輸出成靜態檔到 `out/`，推到 GitHub 後由 Cloudflare 自動建置發布（做法和原因見 `docs/adr/0001-static-export-on-cloudflare.md`）。正式網址是 `https://yongfa-ji.apps.grok.bot`。
+`npm run build` 會把整站輸出成靜態檔到 `out/`，推到 GitHub 後由 Cloudflare 自動建置發布（做法和原因見 `docs/adr/0001-static-export-on-cloudflare.md`）。正式網址是 `https://blueyongfaji.com`（舊網址 `https://yongfa-ji.apps.grok.bot` 會自動跳轉過來）。
 
 ## 訂閱表單
 
