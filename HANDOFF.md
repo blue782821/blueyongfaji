@@ -3,7 +3,8 @@
 > **2026-12-25 架構已改（見 `docs/adr/0001-static-export-on-cloudflare.md`）：** 網站現在建置成純靜態檔（`out/`），放在 Cloudflare。唯一的伺服器程式是 `worker/` 裡的訂閱表單（`/api/newsletter`），名單存在 Cloudflare D1 資料庫 `yongfa-ji-subscribers`，不在 repo 裡、也沒有匯出的網址。`src/app/api/`、`src/lib/db.ts`、`src/lib/guard.ts`、`scripts/migrate.mjs`、`migrations/` 已移除（舊版在 git 歷史的 `checks` 分支）。下面提到 PostgreSQL、`DATABASE_URL`、資料表、`/api/*` 的段落描述的是舊站，留作搬資料時參考。訂閱表單要等另一支小程式上線（設定 `NEXT_PUBLIC_NEWSLETTER_ENDPOINT`）才會開。
 
 - 網站名稱：Blue的AI用法集
-- 目前正式網址：https://yongfa-ji.apps.grok.bot
+- 目前正式網址：https://blueyongfaji.com（舊網址 https://yongfa-ji.apps.grok.bot 會自動跳轉過來）
+- 目前的 repo：`blue782821/blueyongfaji`，內容更新送到這裡，不要再送到舊的 `yongfa-ji`
 - 本文件對應的原始碼版本：Origin 儲存庫 `blue782821/yongfa-ji` 的分支 `cursor/yongfa-ji-site-f00c`，commit `73dd7fb1a844d3a1274063f0eb2ba80d5ac01180`（2026-12-25 09:05 台北時間，"Add two L1 productivity cases and restore newsletter A/B copy"）。已確認線上網站包含這個 commit 新增的兩篇案例與兩篇做法頁。
 - 交接日期：2026-12-25
 
@@ -49,7 +50,7 @@ npm run typecheck  # tsc --noEmit
 | --- | --- |
 | `DATABASE_URL` | 正式環境 PostgreSQL 連線字串。沒設定時本機用 PGlite（`.pglite/`）。 |
 | `DATABASE_URL_UNPOOLED` | 選用。`scripts/migrate.mjs` 做資料庫遷移時優先使用的直連字串。 |
-| `SITE_URL` | 選用。覆寫 canonical、sitemap、RSS 使用的網址。沒設定時預設 `https://yongfa-ji.apps.grok.bot`（見 `src/lib/site.ts`）。**搬到自己的網域後，請把 `SITE_URL` 設成新網域**，否則 canonical 仍會指向舊網址。 |
+| `SITE_URL` | 選用。覆寫 canonical、sitemap、RSS 使用的網址。沒設定時預設 `https://blueyongfaji.com`（見 `src/lib/site.ts`）。 |
 | `CURSOR_APP_ID` | 原本 Grok 託管平台注入的識別。有值且沒有 `DATABASE_URL` 時，正式執行會直接報錯，避免資料寫進暫時的本機資料庫。 |
 
 ---

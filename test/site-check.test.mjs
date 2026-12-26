@@ -250,3 +250,36 @@ test("核可清單指到的那一頁連不上：只回報連不上，不說清�
   assert.equal(problems.length, 1, problems.join("\n"));
   assert.match(problems[0], /^\/ 回應 404/);
 });
+
+// 案例頁最後的推薦區：新增文章後會推薦別篇，這是正常的。
+const withRecommendation = (files, card) => ({
+  ...files,
+  "/cases/meeting-notes": files["/cases/meeting-notes"].replace("</main>", `<section><h2>下一步推薦</h2>${card}</section></main>`),
+});
+const runWithRecommendation = (newSite) => {
+  live = newSite;
+  return checkSite({ baseline: buildBaseline(withRecommendation(originalSite(OLD), "<h3>舊的推薦</h3>")), baseUrl, fetch: fakeFetch });
+};
+
+test("案例頁的推薦換成新文章：不算問題", async () => {
+  assert.deepEqual(await runWithRecommendation(withRecommendation(originalSite(baseUrl), "<h3>新的推薦</h3>")), []);
+});
+
+test("案例頁的推薦區變成空的：要抓到", async () => {
+  const problems = await runWithRecommendation(withRecommendation(originalSite(baseUrl), ""));
+  assert.equal(problems.length, 1, problems.join("\n"));
+  assert.match(problems[0], /下一步推薦/);
+});
+
+test("案例頁的推薦區整個不見：要抓到", async () => {
+  const problems = await runWithRecommendation(originalSite(baseUrl));
+  assert.ok(problems.some((p) => /下一步推薦/.test(p)), problems.join("\n"));
+});
+
+test("正文少了一段，就算推薦區剛好有同樣的字也要抓到", async () => {
+  const site = withRecommendation(originalSite(baseUrl), "<h3>貼上逐字稿</h3>");
+  site["/cases/meeting-notes"] = site["/cases/meeting-notes"].replace("<li>貼上逐字稿</li>", "");
+  const problems = await runWithRecommendation(site);
+  assert.equal(problems.length, 1, problems.join("\n"));
+  assert.match(problems[0], /貼上逐字稿/);
+});
