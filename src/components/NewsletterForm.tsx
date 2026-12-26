@@ -4,6 +4,16 @@ import { FormEvent, useState } from "react";
 
 type Variant = "panel" | "card" | "band" | "home" | "inline" | "aside";
 
+// 從帶標記的連結（?utm_source=threads&utm_content=p1）進來時，把標記接在訂閱來源後面，例如「case:xxx|threads-p1」。
+// Cloudflare 的流量統計不記網址參數，所以要靠這裡才分得出訂閱是哪一則貼文帶來的。
+function campaignTag(search: string): string {
+  const params = new URLSearchParams(search);
+  const parts = [params.get("utm_source"), params.get("utm_content")]
+    .map((value) => (value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12))
+    .filter(Boolean);
+  return parts.length > 0 ? `|${parts.join("-")}` : "";
+}
+
 export function NewsletterForm({
   source,
   variant = "panel",
@@ -37,7 +47,7 @@ export function NewsletterForm({
         body: JSON.stringify({
           email,
           website,
-          source,
+          source: `${source}${campaignTag(window.location.search)}`,
         }),
       });
       const data = (await response.json()) as { ok?: boolean; error?: string };
