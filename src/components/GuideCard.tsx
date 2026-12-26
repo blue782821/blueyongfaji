@@ -2,10 +2,22 @@ import Link from "next/link";
 import { LevelBadge } from "@/components/LevelBadge";
 import type { Guide } from "@/lib/content";
 
-const HOME_COPY: Record<string, { title: string; blurb: string }> = {
+export const HOME_COPY: Record<string, { title: string; blurb: string }> = {
   "why-use-ai": { title: "為什麼要用 AI？未來生活會怎麼變", blurb: "先懂為什麼，再試第一次" },
   "choose-first-ai": { title: "Claude、ChatGPT、Gemini 怎麼選？", blurb: "比較三個，挑一個開始" },
 };
+
+// 首頁用的短標題；「怎麼選？」不拆行。
+export function GuideHomeTitle({ guide }: { guide: Guide }) {
+  if (guide.slug === "choose-first-ai") {
+    return (
+      <>
+        Claude、ChatGPT、Gemini <span className="nowrap">怎麼選？</span>
+      </>
+    );
+  }
+  return HOME_COPY[guide.slug]?.title ?? guide.title;
+}
 
 export function GuideCard({
   guide,
@@ -29,13 +41,7 @@ export function GuideCard({
         </span>
         <span className="guide-card-body">
           <strong>
-            {guide.slug === "choose-first-ai" ? (
-              <>
-                Claude、ChatGPT、Gemini <span className="nowrap">怎麼選？</span>
-              </>
-            ) : (
-              home.title
-            )}
+            <GuideHomeTitle guide={guide} />
           </strong>
           <span className="guide-blurb">{home.blurb}</span>
           <span className="guide-time">

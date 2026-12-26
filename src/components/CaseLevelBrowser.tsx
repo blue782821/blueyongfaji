@@ -4,9 +4,9 @@ import { useMemo, useState } from "react";
 import { CaseCard } from "@/components/CaseCard";
 import { type ContentLevel, type UseCase } from "@/lib/content";
 
-type Filter = "all" | ContentLevel;
+export type LevelChoice = "all" | ContentLevel;
 
-const FILTERS: { id: Filter; label: string; short: string }[] = [
+const FILTERS: { id: LevelChoice; label: string; short: string }[] = [
   { id: "L1", label: "L1 入門", short: "打開網頁就能用，不用寫程式。" },
   { id: "L2", label: "L2 進階", short: "開始用 AI 寫程式或做流程。" },
   { id: "L3", label: "L3 老手", short: "讓多個 AI 分工一起做事。" },
@@ -17,12 +17,19 @@ export function CaseLevelBrowser({
   items,
   initial = "L1",
   compact = false,
+  value,
+  onChange,
 }: {
   items: UseCase[];
-  initial?: Filter;
+  initial?: LevelChoice;
   compact?: boolean;
+  /** 要由外層決定目前等級時才傳（首頁的工作證會切換它）。 */
+  value?: LevelChoice;
+  onChange?: (next: LevelChoice) => void;
 }) {
-  const [filter, setFilter] = useState<Filter>(initial);
+  const [own, setOwn] = useState<LevelChoice>(initial);
+  const filter = value ?? own;
+  const setFilter = onChange ?? setOwn;
   const counts = useMemo(() => {
     const next = { all: items.length, L1: 0, L2: 0, L3: 0 };
     for (const item of items) next[item.level] += 1;
