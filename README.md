@@ -32,7 +32,8 @@ npm run dev
 - 程式在 `worker/`：`/api/newsletter` 只收 POST，把信箱寫進 Cloudflare D1 資料庫 `yongfa-ji-subscribers`，並寄出確認信。讀者打開信裡的連結（`/api/newsletter/confirm`）後，才會加進 Resend 的電子報名單，並收到歡迎信。沒有讀出名單的網址，要看名單只能進 Cloudflare 或 Resend 後台。
 - 確認信和歡迎信的內容在 `worker/emails.mjs`。每週的電子報在 Resend 後台用 Broadcasts 寄，退訂由 Resend 處理。
 - 寄件人設在 `wrangler.jsonc`。`RESEND_API_KEY`（要 Full access，因為要新增聯絡人）和 `RESEND_SEGMENT_ID` 在 Cloudflare 後台設成 Secret，不進 repo。少了任何一個，信箱會存下來，但讀者會看到「目前無法寄出確認信」。
-- Resend 免費方案每天能寄 100 封單封信（確認信和歡迎信），也就是一天約 50 位新訂閱者；群發不算在內。
+- 有人確認訂閱時，會寄一封通知到 `wrangler.jsonc` 的 `NEWSLETTER_NOTIFY_TO`，只寫累計人數，不寫讀者的信箱。一天最多 10 封（台北時間）。程式在 `worker/notify.mjs`。
+- Resend 免費方案每天能寄 100 封單封信（確認信、歡迎信和站長通知），也就是一天約 45 位新訂閱者；群發不算在內。
 - 資料表結構在 `worker/schema.sql`。它不會自動套用：改了之後要把 SQL 貼到 Cloudflare 後台 → D1 → `yongfa-ji-subscribers` → Console 執行。
 - 本機 `npm run dev` 沒有這支程式，表單送出會失敗。行為看 `test/newsletter.test.mjs`（用記憶體資料庫，不碰正式名單）。
 - `worker/`、`wrangler.jsonc` 是保護區：改動會直接影響訂閱者的信箱。

@@ -378,3 +378,91 @@ test("資料庫裡沒有可以直接用的連結代碼", async () => {
   const token = linkIn(resend.emails()[0]).split("token=")[1];
   assert.ok(!JSON.stringify(env.DB.rows("select * from confirmations")).includes(token));
 });
+
+// 新訂閱通知：有人按下確認後，寄一封信告訴站長，只說人數
+const OWNER = "owner@site.example";
+
+function setupWithNotice() {
+  const site = setup();
+  site.env.NEWSLETTER_NOTIFY_TO = OWNER;
+  let sent = 0;
+  return {
+    ...site,
+    notices: () => site.resend.emails().filter((email) => email.to[0] === OWNER),
+    // 一位新讀者從送出表單到按下確認；每人用不同 IP，避開表單的限流
+    join: async (email) => {
+      sent += 1;
+      await site.postAt({ email }, { ip: `198.51.100.${sent}` });
+      const link = linkIn(site.resend.emails().findLast((mail) => mail.to[0] === email));
+      return { link, response: await site.confirmAt(link) };
+    },
+  };
+}
+
+test("有人確認訂閱：通知站長累計人數，信裡沒有讀者的信箱", async () => {
+  const { join, notices } = setupWithNotice();
+  await join("first-reader@example.com");
+  await join("second-reader@example.com");
+  assert.equal(notices().length, 2);
+  assert.match(notices()[0].subject, /累計 1 位/);
+  assert.match(notices()[1].subject, /累計 2 位/);
+  assert.ok(!JSON.stringify(notices()).includes("reader@example.com"));
+});
+
+test("只送出表單、還沒確認：不通知站長", async () => {
+  const { postAt, notices } = setupWithNotice();
+  await postAt({ email: "reader@example.com" });
+  assert.equal(notices().length, 0);
+});
+
+test("重複按確認：站長只收到一封通知", async () => {
+  const { join, confirmAt, notices } = setupWithNotice();
+  const { link } = await join("reader@example.com");
+  await confirmAt(link);
+  assert.equal(notices().length, 1);
+});
+
+test("一天最多通知 10 封，台北時間換日後重新計算", async () => {
+  const { join, wait, notices } = setupWithNotice();
+  for (let i = 0; i < 11; i += 1) await join(`reader${i}@example.com`);
+  assert.equal(notices().length, 10);
+  assert.match(notices()[9].text, /今天不再通知/);
+  assert.ok(!notices()[8].text.includes("今天不再通知"));
+  // 測試時鐘從台北時間 1970-01-01 08:16:40 開始，15 小時 43 分 20 秒後是隔天 00:00
+  wait((15 * 3600 + 43 * 60 + 20) * 1000 - 1);
+  await join("before-midnight@example.com");
+  assert.equal(notices().length, 10);
+  wait(1);
+  await join("after-midnight@example.com");
+  assert.equal(notices().length, 11);
+  assert.match(notices()[10].subject, /累計 13 位/);
+});
+
+test("通知寄失敗：讀者照樣訂閱成功，也收到歡迎信", async (t) => {
+  const { env, join, resend, notices } = setupWithNotice();
+  t.mock.method(console, "error", () => {});
+  const send = globalThis.fetch;
+  t.mock.method(globalThis, "fetch", (url, init) =>
+    init.body?.includes(OWNER) ? Promise.reject(new Error("斷線")) : send(url, init));
+  const { response } = await join("reader@example.com");
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /歡迎信正在路上/);
+  assert.match(resend.emails().at(-1).subject, /訂閱成功/);
+  assert.equal(notices().length, 0);
+  assert.ok(env.DB.rows("select confirmed_at from confirmations")[0].confirmed_at > 0);
+});
+
+test("歡迎信寄失敗：還是會通知站長", async (t) => {
+  const { join, notices } = setupWithNotice();
+  t.mock.method(console, "error", () => {});
+  const send = globalThis.fetch;
+  t.mock.method(globalThis, "fetch", (url, init) =>
+    init.headers["idempotency-key"]?.startsWith("welcome/") ? Promise.reject(new Error("斷線")) : send(url, init));
+  await join("reader@example.com");
+  assert.equal(notices().length, 1);
+});
+
+test("正式設定有填通知信箱，而且是網站自己的信箱（repo 是公開的，不放私人信箱）", async () => {
+  const config = await readFile(new URL("../wrangler.jsonc", import.meta.url), "utf8");
+  assert.match(config, /"NEWSLETTER_NOTIFY_TO": "[^"@]+@blueyongfaji\.com"/);
+});

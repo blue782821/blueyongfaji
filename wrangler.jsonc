@@ -12,7 +12,9 @@
   // 電子報用的公開設定。金鑰不放這裡：RESEND_API_KEY 和 RESEND_SEGMENT_ID 在 Cloudflare 後台設成 Secret。
   "vars": {
     "SITE_ORIGIN": "https://blueyongfaji.com",
-    "NEWSLETTER_FROM": "Blue的AI用法集 <hello@blueyongfaji.com>"
+    "NEWSLETTER_FROM": "Blue的AI用法集 <hello@blueyongfaji.com>",
+    // 有人確認訂閱時通知這裡，會轉寄到站長的信箱。這個 repo 是公開的，不要填私人信箱。
+    "NEWSLETTER_NOTIFY_TO": "hello@blueyongfaji.com"
   },
   // 訂閱名單的資料庫（Cloudflare D1）。這個 id 只是編號，不是密碼。
   "d1_databases": [
