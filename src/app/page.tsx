@@ -40,6 +40,7 @@ function featuredCases() {
 
 export default function HomePage() {
   const [onAir, ...next] = featuredCases();
+  const library = latestCases().map(({ id, title, summary, category, tools, level }) => ({ id, title, summary, category, tools, level }));
   const flagships = [...guides].sort((a, b) => a.order - b.order);
   return (
     <div className={`hc ${display.variable}`}>
@@ -148,7 +149,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <HomeLibrary items={latestCases()} />
+      <HomeLibrary items={library} />
 
       <div className="hc-news">
         <div className="hc-wrap">

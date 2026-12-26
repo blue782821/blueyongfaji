@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CaseCard } from "@/components/CaseCard";
-import { type ContentLevel, type UseCase } from "@/lib/content";
+import { CaseCard, type CaseCardItem } from "@/components/CaseCard";
+import { type ContentLevel } from "@/lib/content";
 
 export type LevelChoice = "all" | ContentLevel;
 
@@ -20,7 +20,7 @@ export function CaseLevelBrowser({
   value,
   onChange,
 }: {
-  items: UseCase[];
+  items: CaseCardItem[];
   initial?: LevelChoice;
   compact?: boolean;
   /** 要由外層決定目前等級時才傳（首頁的工作證會切換它）。 */

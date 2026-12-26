@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { CaseCardItem } from "@/components/CaseCard";
 import { CaseLevelBrowser, type LevelChoice } from "@/components/CaseLevelBrowser";
 import { SearchBox } from "@/components/SearchBox";
-import type { ContentLevel, UseCase } from "@/lib/content";
+import type { ContentLevel } from "@/lib/content";
+import { dropPasses } from "@/lib/drop-passes";
 
 const PASSES: { level: ContentLevel; name: string; note: string }[] = [
   { level: "L1", name: "入門", note: "打開網頁就能用，不用寫程式。" },
@@ -12,8 +14,10 @@ const PASSES: { level: ContentLevel; name: string; note: string }[] = [
 ];
 
 // 三張工作證和下面的用法庫共用同一個等級：點工作證會捲到用法庫，並切到那一級。
-export function HomeLibrary({ items }: { items: UseCase[] }) {
+export function HomeLibrary({ items }: { items: CaseCardItem[] }) {
   const [filter, setFilter] = useState<LevelChoice>("L1");
+  const passes = useRef<HTMLDivElement>(null);
+  useEffect(() => dropPasses([...(passes.current?.querySelectorAll<HTMLElement>(".hc-pass") ?? [])]), []);
   return (
     <>
       <section className="hc-road" aria-labelledby="hc-road-title">
@@ -26,7 +30,7 @@ export function HomeLibrary({ items }: { items: UseCase[] }) {
             </h2>
             <p>每篇用法都標了等級。從 L1 開始，熟了再往上換。</p>
           </div>
-          <div className="hc-passes">
+          <div className="hc-passes" ref={passes}>
             <svg className="hc-cable" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
               <path d="M0 96C200 120 220 40 420 58S760 60 1000 8" />
             </svg>

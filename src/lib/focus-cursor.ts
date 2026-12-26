@@ -43,7 +43,7 @@ export function attachFocusCursor(root: HTMLElement, frame: HTMLElement): () => 
     frame.style.transform = `translate(${now.x}px, ${now.y}px)`;
     frame.style.width = `${now.w}px`;
     frame.style.height = `${now.h}px`;
-    // 到位就停，不會一直耗電；工作證這類會動的目標，動完之前由 transitionend 再補一次。
+    // 到位就停，不會一直耗電；工作證這類會動的目標，動完之前由 transitionend、animationend 再補一次。
     if (now.x !== to.x || now.y !== to.y || now.w !== to.w || now.h !== to.h) request();
   };
   const request = () => {
@@ -88,6 +88,7 @@ export function attachFocusCursor(root: HTMLElement, frame: HTMLElement): () => 
   document.documentElement.addEventListener("pointerleave", hide);
   window.addEventListener("scroll", onScroll, { passive: true });
   root.addEventListener("transitionend", onSettled);
+  root.addEventListener("animationend", onSettled);
   return () => {
     hide();
     root.classList.remove("hc-aim");
@@ -96,5 +97,6 @@ export function attachFocusCursor(root: HTMLElement, frame: HTMLElement): () => 
     document.documentElement.removeEventListener("pointerleave", hide);
     window.removeEventListener("scroll", onScroll);
     root.removeEventListener("transitionend", onSettled);
+    root.removeEventListener("animationend", onSettled);
   };
 }

@@ -6,7 +6,10 @@ import { toolSlugForName } from "@/lib/content";
 import { categoryByName } from "@/lib/site";
 import { isWideMark, toolMark } from "@/lib/visual";
 
-export function CaseCard({ item, compact = false }: { item: UseCase; compact?: boolean }) {
+/** 卡片會用到的欄位。清單只傳這些，網頁就不用夾帶每篇的步驟和提示詞。 */
+export type CaseCardItem = Pick<UseCase, "id" | "title" | "summary" | "category" | "tools" | "level">;
+
+export function CaseCard({ item, compact = false }: { item: CaseCardItem; compact?: boolean }) {
   const category = categoryByName(item.category);
   const slug = category?.slug ?? "";
   if (compact) {

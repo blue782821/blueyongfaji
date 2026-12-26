@@ -161,9 +161,9 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 .hc-cable { position: absolute; left: 50%; top: 0; width: 100vw; height: 120px; margin-left: -50vw; }
 .hc-cable path { fill: none; stroke: var(--hc-ink); stroke-width: 12; vector-effect: non-scaling-stroke; }
 .hc-pass { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; background: #fff; border: 3px solid var(--hc-ink); border-radius: 20px; padding: 34px 18px 20px; text-decoration: none; transform-origin: 50% -60px; transition: transform 0.3s; }
-.hc-pass:nth-of-type(1) { transform: rotate(-2deg); top: 14px; }
-.hc-pass:nth-of-type(2) { transform: rotate(1.5deg); top: -8px; }
-.hc-pass:nth-of-type(3) { transform: rotate(-1deg); top: -30px; }
+.hc-pass:nth-of-type(1) { --r: -2deg; transform: rotate(-2deg); top: 14px; }
+.hc-pass:nth-of-type(2) { --r: 1.5deg; transform: rotate(1.5deg); top: -8px; }
+.hc-pass:nth-of-type(3) { --r: -1deg; transform: rotate(-1deg); top: -30px; }
 .hc .hc-pass:hover { transform: rotate(3deg); }
 .hc-pass i { position: absolute; top: -52px; left: 50%; width: 26px; height: 76px; margin-left: -13px; background: var(--hc-blue); border: 3px solid var(--hc-ink); border-radius: 4px 4px 10px 10px; }
 .hc-pass img { grid-column: 1 / -1; width: 100%; border: 3px solid var(--hc-ink); border-radius: 12px; margin-bottom: 14px; }
@@ -171,6 +171,23 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 .hc-pass strong { font: 900 25px/1.2 var(--hc-d); }
 .hc-pass span { line-height: 1.55; }
 .hc-pass em { position: absolute; right: 30px; top: 46px; font: 900 17px var(--hc-d); background: var(--hc-ink); color: #fff; border-radius: 99px; padding: 3px 13px; }
+
+/* 特效 3：工作證掉下來晃幾下（src/lib/drop-passes.ts 決定什麼時候開始） */
+.hc-pass[data-drop="wait"] { opacity: 0; }
+.hc-pass[data-drop="go"] { animation: hc-drop 1.5s cubic-bezier(0.4, 0, 0.4, 1) backwards; }
+@media (min-width: 861px) {
+  .hc-pass[data-drop="go"]:nth-of-type(2) { animation-delay: 0.18s; }
+  .hc-pass[data-drop="go"]:nth-of-type(3) { animation-delay: 0.36s; }
+}
+@keyframes hc-drop {
+  0% { opacity: 0; transform: translateY(-240px) rotate(var(--r)); }
+  14% { opacity: 1; }
+  42% { transform: translateY(0) rotate(calc(var(--r) + 9deg * var(--swing, 1))); }
+  58% { transform: rotate(calc(var(--r) - 6deg * var(--swing, 1))); }
+  73% { transform: rotate(calc(var(--r) + 3.5deg * var(--swing, 1))); }
+  87% { transform: rotate(calc(var(--r) - 1.5deg * var(--swing, 1))); }
+  100% { transform: rotate(var(--r)); }
+}
 
 /* 用法庫 */
 .hc-library { padding: clamp(52px, 6vw, 88px) 0; scroll-margin-top: 60px; }
@@ -274,7 +291,7 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
   .hc-covers { gap: 40px; }
   .hc-passes { grid-template-columns: minmax(0, 1fr); gap: 58px; padding-top: 46px; }
   .hc-cable { display: none; }
-  .hc .hc-pass { top: 0; grid-template-columns: 44% 1fr; gap: 0 16px; padding: 16px; }
+  .hc .hc-pass { --swing: 0.4; top: 0; grid-template-columns: 44% 1fr; gap: 0 16px; padding: 16px; }
   .hc-pass img { grid-column: 1; grid-row: 1 / 4; margin: 0; }
   .hc-pass b { grid-column: 2; grid-row: 1; font-size: 46px; align-self: end; }
   .hc-pass strong { grid-column: 2; }
