@@ -63,8 +63,19 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 @keyframes hc-blink { 60% { opacity: 0.25; } }
 .hc h1 { font-size: clamp(46px, 6.3vw, 88px); line-height: 1.13; letter-spacing: -0.02em; }
 .hc-focus { position: relative; display: inline-block; margin: 0.14em 0 0 -0.1em; padding: 0 0.16em 0.04em; background: var(--hc-blue); color: #fff; border-radius: 0.1em; }
-.hc-focus::after { animation: hc-af 1s 0.3s cubic-bezier(0.2, 1.6, 0.4, 1) backwards; }
+
+/* 開場「開機對焦」：螢幕亮起、標題由糊變清楚、紅框鎖定後反白。約 1.6 秒，播完就是平常的樣子。
+   只用 backwards，起點只存在動畫期間；關掉動畫時內容照常顯示，按鈕全程可以按。 */
+.hc h1 { animation: hc-sharpen 1.05s ease-out backwards; }
+.hc-focus { animation: hc-lock 1.35s backwards; }
+.hc-focus::after { animation: hc-af 0.75s 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) backwards; }
+.hc-monitor img { animation: hc-power 0.6s 0.1s cubic-bezier(0.6, 0, 0.2, 1) backwards; }
+.hc-monitor::before { animation: hc-tally 1.6s steps(1); }
+@keyframes hc-sharpen { 0% { filter: blur(16px); } 50% { filter: blur(1px); } 70% { filter: blur(6px); } 100% { filter: blur(0); } }
+@keyframes hc-lock { 0%, 88% { background-color: transparent; color: var(--hc-ink); } }
 @keyframes hc-af { from { inset: -46px -60px; opacity: 0; } }
+@keyframes hc-power { 0% { clip-path: inset(49.4% 48%); filter: brightness(4) saturate(0); } 45% { clip-path: inset(49.4% 0); filter: brightness(4) saturate(0); } 100% { clip-path: inset(0); filter: none; } }
+@keyframes hc-tally { 0% { background-color: #4c5470; } 38% { background-color: var(--hc-red); } 50% { background-color: #4c5470; } 62%, 100% { background-color: var(--hc-red); } }
 .hc-blue { display: flex; align-items: center; gap: 18px; margin: 34px 0 28px; max-width: 38em; }
 .hc-blue img { flex: none; width: 72px; height: 72px; object-fit: cover; border-radius: 50%; border: 3px solid var(--hc-ink); }
 .hc-blue p { font-size: 17px; line-height: 1.7; }
@@ -90,7 +101,7 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 .hc-onair-bar { display: flex; justify-content: space-between; align-items: center; }
 .hc .hc-onair-bar { margin-bottom: 10px; }
 .hc-onair-bar b { background: var(--hc-red); padding: 3px 12px; border-radius: 6px; font-family: var(--hc-d); font-weight: 900; }
-.hc-monitor { display: block; position: relative; border: 12px solid var(--hc-ink); border-bottom-width: 22px; border-radius: 18px; }
+.hc-monitor { display: block; position: relative; background: var(--hc-ink); border: 12px solid var(--hc-ink); border-bottom-width: 22px; border-radius: 18px; }
 .hc-monitor::before { content: ""; position: absolute; left: 50%; bottom: -16px; width: 34px; height: 9px; margin-left: -17px; border-radius: 5px; background: var(--hc-red); }
 .hc-monitor img { width: 100%; border-radius: 4px; }
 .hc-monitor::after { --k: #fff; inset: 18px; }
