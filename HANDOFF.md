@@ -74,7 +74,7 @@ npm run typecheck  # tsc --noEmit
 
 ### 2.2 圖片
 
-- `public/blue-avatar.jpg`：Blue 個人頭像（風格三電影感人像）
+- `public/blue-avatar.jpg`：Blue 個人頭像（插畫：扛著 L2 廣播攝影機，2026-12-26 Blue 選定）
 - `public/blue-logo-b.png`：`B.` 字標
 - `public/favicon-b.png`、`public/favicon.svg`：favicon
 - `public/og.jpg`：社群分享圖（1200x630）
