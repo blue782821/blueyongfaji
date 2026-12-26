@@ -1,24 +1,12 @@
 import type { Metadata } from "next";
-import { Noto_Sans_TC, Noto_Serif_TC } from "next/font/google";
 import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 import { SponsorSlot } from "@/components/SponsorSlot";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, siteUrl } from "@/lib/site";
+// 字型檔跟著套件一起打包，建置時不向 Google 下載。
+import "@fontsource-variable/noto-sans-tc";
+import "@fontsource-variable/noto-serif-tc";
 import "./globals.css";
-
-const sans = Noto_Sans_TC({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-  variable: "--font-sans",
-});
-
-const serif = Noto_Serif_TC({
-  subsets: ["latin"],
-  weight: ["600", "700", "900"],
-  display: "swap",
-  variable: "--font-serif",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -35,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-Hant" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="zh-Hant">
       <head>
         <link rel="icon" href="/favicon-b.png" type="image/png" />
         <link rel="apple-touch-icon" href="/blue-logo-b.png" />
@@ -46,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content="/og.jpg" />
       </head>
-      <body className={sans.className}>
+      <body>
         <header className="site-header">
           <div className="wrap header-inner">
             <Link className="brand" href="/">

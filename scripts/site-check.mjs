@@ -2,6 +2,7 @@
 // 去對一個正在跑的網站，回報掉了哪些頁面、哪些內容。
 // 新網站多出內容不算問題，少了才算；純數字的變動（例如文章總數）也不算。
 // 只比 <main> 裡的內文，導覽列和頁尾不比。
+// 案例頁最後的「下一步推薦」會隨新文章換成別篇，所以只檢查這一區還在、不是空的，不比推薦了哪一篇。
 //
 // 用法：
 //   產生基準  node scripts/site-check.mjs snapshot <整站備份資料夾> <輸出.json>
@@ -122,6 +123,14 @@ const quoteSome = (items, limit = 5) =>
   items.slice(0, limit).map((text) => `「${text.length > 60 ? `${text.slice(0, 60)}…` : text}」`).join("") +
   (items.length > limit ? ` 等 ${items.length} 項` : "");
 
+const RECOMMEND_HEADING = "下一步推薦";
+
+// 案例頁拆成兩段：推薦區標題（含）以前的內文，和推薦區裡的內文。其他頁沒有推薦區。
+function splitRecommendations(path, texts) {
+  const index = path.startsWith("/cases/") ? texts.lastIndexOf(RECOMMEND_HEADING) : -1;
+  return index < 0 ? { fixed: texts, recommended: [] } : { fixed: texts.slice(0, index + 1), recommended: texts.slice(index + 1) };
+}
+
 function comparePage(expected, html, expectOrigin, isAccepted) {
   const problems = [];
   const report = (message) => problems.push(`${expected.path} ${message}`);
@@ -139,9 +148,12 @@ function comparePage(expected, html, expectOrigin, isAccepted) {
     else if (expectOrigin && originOf(canonical) !== expectOrigin) report(`canonical 沒有指向 ${expectOrigin}：${canonical}`);
   }
 
-  const present = new Set(contentTexts(html).map(comparable));
-  const missing = expected.texts.filter((text) => !present.has(comparable(text)) && !isAccepted(expected.path, text));
+  const before = splitRecommendations(expected.path, expected.texts);
+  const now = splitRecommendations(expected.path, contentTexts(html));
+  const present = new Set(now.fixed.map(comparable));
+  const missing = before.fixed.filter((text) => !present.has(comparable(text)) && !isAccepted(expected.path, text));
   if (missing.length > 0) report(`內文少了 ${missing.length} 段：${quoteSome(missing)}`);
+  if (before.recommended.length > 0 && now.recommended.length === 0) report(`「${RECOMMEND_HEADING}」是空的`);
 
   const links = new Set(linkTargets(html));
   const lostLinks = expected.externalLinks.filter((href) => !links.has(href));
