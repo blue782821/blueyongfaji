@@ -74,7 +74,7 @@
               {
                 "caseId": "notebooklm-lecture-to-study-guide",
                 "href": "/cases/notebooklm-lecture-to-study-guide",
-                "text": "把課堂錄音上傳到 NotebookLM，整理成摘要、關鍵詞和練習題。"
+                "text": "把課堂錄音上傳到 NotebookLM（現名 Gemini Notebook），整理成摘要、關鍵詞和練習題。"
               },
               {
                 "caseId": "claude-cowork-find-hidden-subscriptions",

@@ -1168,5 +1168,55 @@
   "path": "/start",
   "text": "目前先收集名單，正式開寄前會通知。 詳見",
   "reason": "電子報開始寄送（Resend，雙重確認）：「只收集名單、不會寄信」的說明改成確認信和退訂說明"
+ },
+ {
+  "path": "/cases/notebooklm-chapter-by-chapter-notes",
+  "text": "一次只上傳一個章節到 NotebookLM。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
+ },
+ {
+  "path": "/cases/notebooklm-lecture-to-study-guide",
+  "text": "大學生分享的讀書流程：錄下課堂、交給 NotebookLM 轉成文字，再用一個提示詞產出摘要、關鍵詞、考題和易懂解釋，之後只讀這份指南。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
+ },
+ {
+  "path": "/cases/notebooklm-lecture-to-study-guide",
+  "text": "把錄音上傳到 NotebookLM，讓它轉成文字。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
+ },
+ {
+  "path": "/category/learning",
+  "text": "大學生分享的讀書流程：錄下課堂、交給 NotebookLM 轉成文字，再用一個提示詞產出摘要、關鍵詞、考題和易懂解釋，之後只讀這份指南。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
+ },
+ {
+  "path": "/guides/why-use-ai",
+  "text": "把課堂錄音上傳到 NotebookLM，整理成摘要、關鍵詞和練習題。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
+ },
+ {
+  "path": "/how-to",
+  "text": "先把錄音或單章教材交給 NotebookLM，再用固定提示詞產出摘要、考題或分層筆記。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
+ },
+ {
+  "path": "/how-to/notebooklm-lecture-notes",
+  "text": "NotebookLM 適合處理你自己上傳的資料。公開案例裡，有人把長課堂錄音變成短指南，也有人把教材拆成單章再做筆記。共通點是：不要一次塞進過長的內容，並用產出的題目檢查自己是否真的理解。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
+ },
+ {
+  "path": "/how-to/notebooklm-lecture-notes",
+  "text": "大學生分享的讀書流程：錄下課堂、交給 NotebookLM 轉成文字，再用一個提示詞產出摘要、關鍵詞、考題和易懂解釋，之後只讀這份指南。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
+ },
+ {
+  "path": "/new",
+  "text": "大學生分享的讀書流程：錄下課堂、交給 NotebookLM 轉成文字，再用一個提示詞產出摘要、關鍵詞、考題和易懂解釋，之後只讀這份指南。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
+ },
+ {
+  "path": "/tools/notebooklm",
+  "text": "大學生分享的讀書流程：錄下課堂、交給 NotebookLM 轉成文字，再用一個提示詞產出摘要、關鍵詞、考題和易懂解釋，之後只讀這份指南。",
+  "reason": "NotebookLM 在 2026 年 7 月改名 Gemini Notebook，第一次提到的地方補上現名"
  }
 ]
