@@ -22,6 +22,7 @@ import {
 } from "@/lib/content";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_NAME, absoluteUrl, categoryByName, siteUrl } from "@/lib/site";
+import { toolStyle } from "@/lib/visual";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -217,13 +218,13 @@ export default async function CasePage({ params }: Props) {
                     const tool = toolSlug ? getTool(toolSlug) : undefined;
                     if (tool) {
                       return (
-                        <Link className="chip" href={`/tools/${tool.slug}`} key={name}>
+                        <Link className="chip" href={`/tools/${tool.slug}`} key={name} style={toolStyle(name)}>
                           {name}
                         </Link>
                       );
                     }
                     return (
-                      <span className="chip" key={name}>
+                      <span className="chip" key={name} style={toolStyle(name)}>
                         {name}
                       </span>
                     );
