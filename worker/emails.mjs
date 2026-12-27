@@ -3,9 +3,9 @@ const escapeHtml = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const FONT = "font-family:'PingFang TC','Microsoft JhengHei',sans-serif";
-const FOREST = "#0e3b36";
-const CORAL = "#b8402b";
-const MUTED = "#56615d";
+const INK = "#0f1220";
+const BLUE = "#1f4dff";
+const MUTED = "#4f5570";
 
 const table = (rows, attrs = 'width="100%"') =>
   `<table role="presentation" cellpadding="0" cellspacing="0" border="0" ${attrs}>${rows}</table>`;
@@ -13,29 +13,29 @@ const table = (rows, attrs = 'width="100%"') =>
 // 用表格排版，樣式寫在每個標籤上，也不放圖片：Outlook 和 Gmail 會忽略較新的寫法，很多信箱預設會擋圖。
 const layout = (body, footer) => {
   const logo = table(
-    `<tr><td width="40" height="40" align="center" bgcolor="#e2553d" style="width:40px;height:40px;border-radius:8px;background:#e2553d;color:#ffffff;${FONT};font-size:22px;font-weight:bold;line-height:40px">B</td>` +
+    `<tr><td width="40" height="40" align="center" bgcolor="#ffcf1a" style="width:40px;height:40px;border-radius:8px;background:#ffcf1a;color:${INK};${FONT};font-size:22px;font-weight:bold;line-height:40px">B</td>` +
       `<td style="padding-left:14px;color:#ffffff;${FONT};font-size:19px;font-weight:bold">Blue的AI用法集</td></tr>`,
     "",
   );
   const card = table(
-    `<tr><td bgcolor="${FOREST}" style="padding:20px 28px;background:${FOREST};border-bottom:4px solid #e2553d">${logo}</td></tr>` +
-      `<tr><td style="padding:32px 28px 16px;color:#17211f;${FONT};font-size:16px;line-height:1.8">${body}</td></tr>` +
-      `<tr><td bgcolor="#e3f1ed" style="padding:18px 28px;background:#e3f1ed;color:${MUTED};${FONT};font-size:14px;line-height:1.8">${footer}</td></tr>`,
+    `<tr><td bgcolor="${BLUE}" style="padding:20px 28px;background:${BLUE};border-bottom:4px solid ${INK}">${logo}</td></tr>` +
+      `<tr><td style="padding:32px 28px 16px;color:${INK};${FONT};font-size:16px;line-height:1.8">${body}</td></tr>` +
+      `<tr><td bgcolor="#e3f3ff" style="padding:18px 28px;background:#e3f3ff;color:${MUTED};${FONT};font-size:14px;line-height:1.8">${footer}</td></tr>`,
     'width="600" align="center" bgcolor="#ffffff" style="width:100%;max-width:600px;margin:0 auto;background:#ffffff"',
   );
   return (
     `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"></head>` +
-    `<body style="margin:0;padding:0;background:#f6f7f4">${table(`<tr><td align="center" style="padding:20px 12px">${card}</td></tr>`, 'width="100%" bgcolor="#f6f7f4" style="background:#f6f7f4"')}</body></html>`
+    `<body style="margin:0;padding:0;background:#eef2fb">${table(`<tr><td align="center" style="padding:20px 12px">${card}</td></tr>`, 'width="100%" bgcolor="#eef2fb" style="background:#eef2fb"')}</body></html>`
   );
 };
 
 const p = (html, style = "") => `<p style="margin:0 0 24px;${style}">${html}</p>`;
 const heading = (text) =>
-  `<h2 style="margin:0 0 8px;color:${FOREST};font-size:18px;font-weight:bold;line-height:1.5">${text}</h2>`;
-const link = (url, text, style = "color:#1f7a6b") => `<a href="${escapeHtml(url)}" style="${style}">${text}</a>`;
+  `<h2 style="margin:0 0 8px;color:${INK};font-size:18px;font-weight:bold;line-height:1.5">${text}</h2>`;
+const link = (url, text, style = `color:${BLUE}`) => `<a href="${escapeHtml(url)}" style="${style}">${text}</a>`;
 const button = (url, text) =>
   table(
-    `<tr><td align="center" bgcolor="${CORAL}" style="border-radius:8px;background:${CORAL}">${link(url, text, `display:inline-block;padding:13px 32px;color:#ffffff;${FONT};font-size:16px;font-weight:bold;text-decoration:none`)}</td></tr>`,
+    `<tr><td align="center" bgcolor="${BLUE}" style="border-radius:8px;background:${BLUE}">${link(url, text, `display:inline-block;padding:13px 32px;color:#ffffff;${FONT};font-size:16px;font-weight:bold;text-decoration:none`)}</td></tr>`,
     'style="margin:0 0 24px"',
   );
 const steps = (items) =>
@@ -43,13 +43,13 @@ const steps = (items) =>
     items
       .map(
         (html, i) =>
-          `<tr><td width="44" valign="top" style="width:44px;padding:12px 0;border-top:1px solid #e2e6e1;color:${CORAL};${FONT};font-size:22px;font-weight:bold;line-height:29px">${i + 1}</td>` +
-          `<td valign="top" style="padding:12px 0;border-top:1px solid #e2e6e1;color:#17211f;${FONT};font-size:16px;line-height:29px">${html}</td></tr>`,
+          `<tr><td width="44" valign="top" style="width:44px;padding:12px 0;border-top:1px solid #d9deea;color:${BLUE};${FONT};font-size:22px;font-weight:bold;line-height:29px">${i + 1}</td>` +
+          `<td valign="top" style="padding:12px 0;border-top:1px solid #d9deea;color:${INK};${FONT};font-size:16px;line-height:29px">${html}</td></tr>`,
       )
       .join(""),
     'width="100%" style="margin:0 0 16px"',
   );
-const stepLink = (url, text) => link(url, text, "color:#1f7a6b;font-weight:bold");
+const stepLink = (url, text) => link(url, text, `color:${BLUE};font-weight:bold`);
 
 export function confirmationEmail({ confirmUrl }) {
   return {
@@ -115,7 +115,7 @@ ${unsubscribeUrl}
 `,
     html: layout(
       p("你好，我是 Blue。") +
-        `<h1 style="margin:0 0 24px;color:${FOREST};font-size:26px;font-weight:bold;line-height:1.45">你已經訂閱成功了，謝謝你。</h1>` +
+        `<h1 style="margin:0 0 24px;color:${INK};font-size:26px;font-weight:bold;line-height:1.45">你已經訂閱成功了，謝謝你。</h1>` +
         p("我的本業是轉播攝影師，不是工程師。這個網站把大家公開分享的 AI 用法整理成繁體中文步驟，附上可以直接複製的提示詞和原始出處，讓你不用自己翻。") +
         heading("接下來你會收到什麼") +
         p("每週一封信，挑 1–2 個新手就能上手的用法。我會寫清楚為什麼選它、適合誰、要不要付費。") +

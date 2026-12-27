@@ -22,18 +22,21 @@ export const metadata: Metadata = {
   },
 };
 
+// 社群平台會照網址記住舊圖，換圖時把 v 加一；要用完整網址，平台才抓得到。
+const shareImage = `${siteUrl()}/og.jpg?v=2`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-Hant">
       <head>
-        <link rel="icon" href="/favicon-b.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/blue-logo-b.png" />
-        <meta property="og:image" content="/og.jpg" />
+        <link rel="icon" href="/favicon-b.png?v=2" type="image/png" />
+        <link rel="apple-touch-icon" href="/blue-logo-b.png?v=2" />
+        <meta property="og:image" content={shareImage} />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="/og.jpg" />
+        <meta name="twitter:image" content={shareImage} />
       </head>
       <body>
         <header className="site-header">
