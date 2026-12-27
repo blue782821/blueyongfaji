@@ -61,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="footer-links">
                 <Link href="/newsletter">訂閱電子報</Link>
                 <Link href="/about">關於</Link>
+                <Link href="/services">小店拍攝服務</Link>
                 <Link href="/privacy">隱私</Link>
                 <a href="/feed.xml">RSS</a>
               </div>
