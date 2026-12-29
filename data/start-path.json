@@ -35,7 +35,7 @@
       "buttonLabel": "免費訂閱Blue的AI用法集電子報",
       "href": "/newsletter",
       "formTarget": "/newsletter",
-      "statusNote": "截至 2026-12-23，線上 /newsletter 頁面寫明「目前只收集名單，尚未寄出任何信件」。開始寄送前，建議確認文案不會讓讀者以為已經會定期收到信。"
+      "statusNote": "送出表單後會收到確認信，按下確認才會開始每週收到電子報。"
     },
     {
       "step": 3,

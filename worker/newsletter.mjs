@@ -1,4 +1,8 @@
-// 訂閱表單的後端：只做一件事，把信箱存進名單。沒有任何讀出名單的路。
+// 訂閱表單的後端：把信箱存進名單，寄出確認信。沒有任何讀出名單的路。
+// 讀者按了信裡的確認連結（confirm.mjs），才會加進 Resend 的電子報名單。
+import { confirmationEmail } from "./emails.mjs";
+import { resendClient } from "./resend.mjs";
+import { randomToken, sendingReady, sha256Hex } from "./shared.mjs";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_BODY_BYTES = 2000;
@@ -6,17 +10,14 @@ const MAX_EMAIL_LENGTH = 254;
 const MAX_SOURCE_LENGTH = 80;
 const MAX_ATTEMPTS_PER_WINDOW = 8; // 同一來源在一個時段內最多送幾次
 const WINDOW_MS = 10 * 60 * 1000;
+const RESEND_AFTER_MS = 60 * 60 * 1000; // 同一個信箱一小時內最多寄一封確認信，免得有人拿表單灌爆別人的信箱
+const LINK_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 
 // 成功、重複訂閱、機器人都回同一個答案，外人分不出某個信箱有沒有訂過。
 const accepted = () => Response.json({ ok: true });
 const refused = (status, error) => Response.json({ ok: false, error }, { status });
 
 const trimmedText = (value) => (typeof value === "string" ? value.trim() : "");
-
-async function sha256Hex(value) {
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
-  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
 
 // 記下這個來源又送了一次，回傳這個時段內的累計次數。
 // 「時段過了就重算」只靠第一句：過期的計數先刪掉，所以留下來的一定還在時段內。
@@ -41,7 +42,31 @@ async function readLimitedBody(request) {
   return bytes.byteLength > MAX_BODY_BYTES ? null : new TextDecoder().decode(bytes);
 }
 
-export async function handleNewsletter(request, env, { now = Date.now } = {}) {
+// 寄確認信。一小時內寄過就不再寄。寄失敗會把「寄過」的紀錄退掉，讓讀者可以馬上重試。
+async function sendConfirmation(env, email, time, fetchApi) {
+  const token = randomToken();
+  const hash = await sha256Hex(token);
+  const claimed = await env.DB
+    .prepare(
+      `insert into confirmations (email, token_hash, sent_at, expires_at) values (?1, ?2, ?3, ?4)
+       on conflict (email) do update
+         set token_hash = excluded.token_hash, sent_at = excluded.sent_at, expires_at = excluded.expires_at, used_at = null
+         where confirmations.sent_at <= ?5
+       returning email`,
+    )
+    .bind(email, hash, time, time + LINK_LIFETIME_MS, time - RESEND_AFTER_MS)
+    .first();
+  if (!claimed) return;
+  try {
+    const confirmUrl = `${env.SITE_ORIGIN}/api/newsletter/confirm?token=${token}`;
+    await resendClient(env, fetchApi).sendEmail({ to: email, ...confirmationEmail({ confirmUrl }) }, `confirm/${hash}`);
+  } catch (error) {
+    await env.DB.prepare("update confirmations set sent_at = 0 where token_hash = ?1").bind(hash).run();
+    throw error;
+  }
+}
+
+export async function handleNewsletter(request, env, { now = Date.now, fetch: fetchApi = fetch } = {}) {
   if (request.method !== "POST") {
     return new Response(null, { status: 405, headers: { allow: "POST" } });
   }
@@ -79,9 +104,11 @@ export async function handleNewsletter(request, env, { now = Date.now } = {}) {
     await env.DB.prepare("insert into subscribers (email, source) values (?1, ?2) on conflict (email) do nothing")
       .bind(email, source)
       .run();
+    if (!sendingReady(env)) throw new Error("寄信服務還沒設定");
+    await sendConfirmation(env, email, now(), fetchApi);
     return accepted();
   } catch (error) {
     console.error("newsletter", error);
-    return refused(500, "目前無法保存訂閱，請稍後再試。");
+    return refused(500, "目前無法寄出確認信，請稍後再試。");
   }
 }

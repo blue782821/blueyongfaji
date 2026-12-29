@@ -18,8 +18,8 @@
     "slug": "notebooklm-lecture-notes",
     "level": "L1",
     "question": "如何用 NotebookLM 整理課堂錄音或厚重教材？",
-    "summary": "先把錄音或單章教材交給 NotebookLM，再用固定提示詞產出摘要、考題或分層筆記。",
-    "intro": "NotebookLM 適合處理你自己上傳的資料。公開案例裡，有人把長課堂錄音變成短指南，也有人把教材拆成單章再做筆記。共通點是：不要一次塞進過長的內容，並用產出的題目檢查自己是否真的理解。",
+    "summary": "先把錄音或單章教材交給 NotebookLM（現名 Gemini Notebook），再用固定提示詞產出摘要、考題或分層筆記。",
+    "intro": "NotebookLM（現名 Gemini Notebook）適合處理你自己上傳的資料。公開案例裡，有人把長課堂錄音變成短指南，也有人把教材拆成單章再做筆記。共通點是：不要一次塞進過長的內容，並用產出的題目檢查自己是否真的理解。",
     "caseIds": ["notebooklm-lecture-to-study-guide", "notebooklm-chapter-by-chapter-notes"],
     "steps": [
       "課堂內容先準備錄音；厚教材則先拆成一章一個檔案。",
@@ -301,13 +301,13 @@
     "slug": "notebooklm-appliance-manual-tech-support",
     "level": "L1",
     "question": "如何用 NotebookLM 整理家電和 3C 說明書，故障時直接問出解決辦法？",
-    "summary": "把家中裝置的官方 PDF 說明書、FAQ 和維修教學集中放進同一個 NotebookLM 筆記本；出狀況時只勾選那台機器的來源，直接用錯誤代碼或現象發問。",
+    "summary": "把家中裝置的官方 PDF 說明書、FAQ 和維修教學集中放進同一個 NotebookLM（現名 Gemini Notebook）筆記本；出狀況時只勾選那台機器的來源，直接用錯誤代碼或現象發問。",
     "intro": "紙本說明書很容易弄丟，半夜機器嗶嗶叫時再從頭搜尋型號也很耗時。公開案例的做法是先把常用裝置的說明資料收進同一個筆記本，故障時縮小來源範圍再提問，並在涉及安全風險時改找原廠。",
     "caseIds": [
       "notebooklm-home-tech-support-manuals"
     ],
     "steps": [
-      "在 NotebookLM 建立一個專門的筆記本，例如命名為『家裡家電與 3C 說明書』。",
+      "在 NotebookLM（現名 Gemini Notebook）建立一個專門的筆記本，例如命名為『家裡家電與 3C 說明書』。",
       "下載家中常用家電與 3C 設備的官方 PDF 說明書，上傳到這個筆記本。",
       "再補上官方 FAQ、可信的維修教學網站或實測排錯影片連結。",
       "某台設備出狀況時，先在左側來源清單只勾選那台機器的說明書與資料。",

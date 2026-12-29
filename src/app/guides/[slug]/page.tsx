@@ -129,7 +129,7 @@ export default async function GuidePage({ params }: Props) {
               variant="aside"
               heading="每週新手精選"
               body="一封白話整理，不推銷。"
-              note="目前先收集名單，正式開寄前會通知。"
+              note="送出後請到信箱按確認。之後每週一封，隨時可以退訂。"
             />
             <nav className="toc" aria-label="本頁內容">
               <h2>本頁目錄</h2>

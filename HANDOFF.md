@@ -74,10 +74,10 @@ npm run typecheck  # tsc --noEmit
 
 ### 2.2 圖片
 
-- `public/blue-avatar.jpg`：Blue 個人頭像（風格三電影感人像）
-- `public/blue-logo-b.png`：`B.` 字標
+- `public/blue-avatar.jpg`：Blue 個人頭像（插畫：扛著 L2 廣播攝影機，2026-12-26 Blue 選定）
+- `public/blue-logo-b.png`：小攝影機圖示（手機加到主畫面時用）
 - `public/favicon-b.png`、`public/favicon.svg`：favicon
-- `public/og.jpg`：社群分享圖（1200x630）
+- `public/og.jpg`：社群分享圖（1200x630）；換圖時把 `src/app/layout.tsx` 裡的 `?v=` 加一，社群平台才會抓新圖
 - `src/app/icon.png`、`src/app/apple-icon.png`：Next.js 自動產生的分頁圖示與 Apple 圖示
 
 文章本身沒有內嵌圖片，案例以文字為主。

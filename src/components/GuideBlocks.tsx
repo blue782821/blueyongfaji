@@ -4,7 +4,7 @@ import { OutboundLink } from "@/components/OutboundLink";
 import { PromptCopy } from "@/components/PromptCopy";
 import type { GuideBlock } from "@/lib/content";
 
-const HONEST_NOTE = "留下電子郵件即可加入名單，開寄後每週精選 1–2 個新手就能上手的真實 AI 用法。目前只收集名單，尚未寄出任何信件。";
+const HONEST_NOTE = "送出後請到信箱按確認。之後每週一封，隨時可以退訂。";
 
 export function GuideBlocks({ blocks, guideSlug }: { blocks: GuideBlock[]; guideSlug: string }) {
   return (

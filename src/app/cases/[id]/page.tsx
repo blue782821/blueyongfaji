@@ -22,6 +22,7 @@ import {
 } from "@/lib/content";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { SITE_NAME, absoluteUrl, categoryByName, siteUrl } from "@/lib/site";
+import { toolStyle } from "@/lib/visual";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -172,7 +173,7 @@ export default async function CasePage({ params }: Props) {
                 variant="inline"
                 heading="每週新手 AI 精選"
                 body="一封白話整理，不推銷、不洗版。"
-                note="目前先收集名單，正式開寄前會通知。"
+                note="送出後請到信箱按確認。之後每週一封，隨時可以退訂。"
               />
 
               {questions.length > 0 ? (
@@ -217,13 +218,13 @@ export default async function CasePage({ params }: Props) {
                     const tool = toolSlug ? getTool(toolSlug) : undefined;
                     if (tool) {
                       return (
-                        <Link className="chip" href={`/tools/${tool.slug}`} key={name}>
+                        <Link className="chip" href={`/tools/${tool.slug}`} key={name} style={toolStyle(name)}>
                           {name}
                         </Link>
                       );
                     }
                     return (
-                      <span className="chip" key={name}>
+                      <span className="chip" key={name} style={toolStyle(name)}>
                         {name}
                       </span>
                     );
@@ -239,7 +240,7 @@ export default async function CasePage({ params }: Props) {
                 variant="aside"
                 heading="每週新手精選"
                 body="一封白話整理，不推銷。"
-                note="目前先收集名單，正式開寄前會通知。"
+                note="送出後請到信箱按確認。之後每週一封，隨時可以退訂。"
               />
               <nav className="toc" aria-label="本頁內容">
                 <h2>本頁目錄</h2>
@@ -257,7 +258,7 @@ export default async function CasePage({ params }: Props) {
           <NewsletterForm
             source={`case:${item.id}`}
             variant="band"
-            note="目前先收集名單，正式開寄前會通知。"
+            note="送出後請到信箱按確認。之後每週一封，隨時可以退訂。"
           />
 
           <section className="section case-after">

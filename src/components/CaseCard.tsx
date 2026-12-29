@@ -4,9 +4,12 @@ import { LevelBadge } from "@/components/LevelBadge";
 import type { UseCase } from "@/lib/content";
 import { toolSlugForName } from "@/lib/content";
 import { categoryByName } from "@/lib/site";
-import { isWideMark, toolMark } from "@/lib/visual";
+import { isWideMark, toolMark, toolStyle } from "@/lib/visual";
 
-export function CaseCard({ item, compact = false }: { item: UseCase; compact?: boolean }) {
+/** 卡片會用到的欄位。清單只傳這些，網頁就不用夾帶每篇的步驟和提示詞。 */
+export type CaseCardItem = Pick<UseCase, "id" | "title" | "summary" | "category" | "tools" | "level">;
+
+export function CaseCard({ item, compact = false }: { item: CaseCardItem; compact?: boolean }) {
   const category = categoryByName(item.category);
   const slug = category?.slug ?? "";
   if (compact) {
@@ -32,7 +35,7 @@ export function CaseCard({ item, compact = false }: { item: UseCase; compact?: b
               const toolSlug = toolSlugForName(tool);
               const mark = toolSlug ? toolMark(toolSlug, tool) : tool.slice(0, 1);
               return (
-                <span className="chip" key={tool}>
+                <span className="chip" key={tool} style={toolStyle(tool)}>
                   <span className={`chip-mark${isWideMark(mark) ? " wide" : ""}`} aria-hidden="true">
                     {mark}
                   </span>
@@ -71,7 +74,7 @@ export function CaseCard({ item, compact = false }: { item: UseCase; compact?: b
           const toolSlug = toolSlugForName(tool);
           const mark = toolSlug ? toolMark(toolSlug, tool) : tool.slice(0, 1);
           return (
-            <span className="chip" key={tool}>
+            <span className="chip" key={tool} style={toolStyle(tool)}>
               <span className={`chip-mark${isWideMark(mark) ? " wide" : ""}`} aria-hidden="true">
                 {mark}
               </span>

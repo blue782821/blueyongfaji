@@ -72,7 +72,7 @@ export default function StartPage() {
             variant="home"
             heading="每週新手 AI 精選電子報"
             body="每週 1 封白話整理，不推銷、不洗版。"
-            note="目前先收集名單，正式開寄前會通知。"
+            note="送出後請到信箱按確認。之後每週一封，隨時可以退訂。"
           />
         </section>
 
