@@ -33,3 +33,19 @@ export function shortDate(date: string): string {
 export function newsDateLabel(date: string): string {
   return `${shortDate(date)}（${WEEKDAYS[new Date(`${date}T00:00:00Z`).getUTCDay()]}）`;
 }
+
+const words = new Intl.Segmenter("zh-TW", { granularity: "word" });
+
+/** 標題可以換行的地方：先照逗號分成幾句，每句再分成不能拆開的小段。兩個詞相連才能拆，標點、「GPT-5.2」「$20」「3 月」都不拆。 */
+export function titleParts(title: string): string[][] {
+  return title.split(/(?<=，)/).map((phrase) => {
+    const parts: string[] = [];
+    let canBreak = false;
+    for (const { segment, isWordLike } of words.segment(phrase)) {
+      if (canBreak && isWordLike) parts.push(segment);
+      else parts.push((parts.pop() ?? "") + segment);
+      canBreak = Boolean(isWordLike) && !/\d$/.test(segment);
+    }
+    return parts;
+  });
+}

@@ -145,7 +145,7 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 /* AI 快報：一則消息一條大力膠，從畫面左邊拉出來。膠帶的顏色和小畫在 components/news-tape.css */
 .hc-now { position: relative; overflow: clip; padding: 44px 0 40px; border-top: 2.5px solid var(--hc-ink); background: radial-gradient(#c9d0e4 1.3px, transparent 1.5px) 0 0 / 22px 22px, #fff; --hc-now-d: var(--hc-now-display), "Noto Sans TC Variable", "Noto Sans TC", sans-serif; --hc-now-edge: max(var(--hc-pad), calc((100vw - 1440px) / 2 + var(--hc-pad))); }
 .hc-now-head { margin-bottom: 30px; }
-.hc-now-head > div { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 26px; }
+.hc-now-head > div:first-child { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 26px; }
 .hc-now h2 { font-family: var(--hc-now-d); font-size: clamp(46px, 5.4vw, 76px); line-height: 1; }
 .hc-now-head time { font-weight: 900; font-size: 19px; }
 .hc-now-strip { position: relative; width: var(--w); margin-top: var(--gap, 20px); transform: rotate(var(--r)); transform-origin: 0 50%; }
@@ -157,6 +157,7 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 .hc-now-strip.s4 { --w: 78%; --r: -0.7deg; }
 .hc-now-strip:has(> .hc-now-roll) { --w: 80%; }
 .hc-now-strip > .tape { display: flex; align-items: center; gap: 26px; padding: 17px 64px 17px var(--hc-now-edge); }
+.hc-now-strip > .tape > div { min-width: 0; }
 .hc-now-strip.top > .tape { padding-block: 26px; }
 .hc-now-strip h3 { font-size: clamp(23px, 2.75vw, 40px); line-height: 1.28; font-weight: 900; }
 .hc-now-strip.top h3 { font-size: clamp(31px, 4.7vw, 68px); line-height: 1.18; color: #fff; }
@@ -176,14 +177,14 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 .hc-now-more a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 6px; }
 
 /* wait：還沒捲到，先看不見；go：拉出來（lib/strips.ts） */
-.hc-now [data-strip="wait"] > * { opacity: 0; }
+.hc-now [data-strip="wait"]:not(:focus-within) > * { opacity: 0; }
 .hc-now-strip[data-strip="go"] > * { animation: tape-pull 0.7s cubic-bezier(0.6, 0, 0.25, 1) backwards; }
 .hc-now-notes[data-strip="go"] :is(li, p) { animation: hc-up 0.4s ease-out backwards; }
 .hc-now-notes li:nth-child(2) { animation-delay: 0.1s; }
 .hc-now-notes li:nth-child(3) { animation-delay: 0.2s; }
 .hc-now-notes li:nth-child(4), .hc-now-notes[data-strip="go"] p { animation-delay: 0.3s; }
 @keyframes hc-up { from { opacity: 0; transform: translateY(16px); } }
-@media print { .hc-now [data-strip="wait"] > * { opacity: 1; } }
+@media print { .hc-now [data-strip="wait"]:not(:focus-within) > * { opacity: 1; } }
 
 /* 接著試這兩篇 */
 .hc-picks { background: var(--hc-ink); color: #fff; padding: clamp(52px, 6vw, 88px) 0; }
@@ -347,13 +348,14 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 @media (max-width: 860px) {
   .hc-now { padding-top: 26px; }
   .hc-now-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 0; }
-  .hc-now-head > div { padding-bottom: 24px; }
+  .hc-now-head > div:first-child { padding-bottom: 24px; }
   .hc-now-roll { display: none; }
   .hc-now-roll.small { display: block; position: static; flex: none; width: 104px; margin-bottom: -12px; }
   .hc-now-roll.small svg { position: static; display: block; width: 100%; transform: none; }
   .hc-now .hc-now-strip { --w: calc(100% + 8px); }
   .hc-now-strip > .tape { gap: 14px; padding: 14px 22px 14px var(--hc-pad); }
   .hc-now-strip .news-art { width: 76px; }
+  .hc-now-src { white-space: normal; }
   .hc-now-notes ul { grid-template-columns: minmax(0, 1fr); gap: 9px; padding-top: 24px; }
 }
 @media (max-width: 640px) {

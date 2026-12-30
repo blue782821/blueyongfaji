@@ -6,7 +6,7 @@
 
 .news-day { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 clamp(24px, 4vw, 56px); padding-bottom: 64px; scroll-margin-top: 84px; }
 .news-day > h2 { position: sticky; top: 96px; align-self: start; margin: 0; font-size: 1.6rem; line-height: 1.2; }
-.news-day > h2 a { display: block; padding: 12px 20px 13px; text-decoration: none; transform: rotate(-3deg); clip-path: var(--torn-both); }
+.news-day > h2 a { display: block; padding: 12px 20px 13px; color: #fff; text-decoration: none; transform: rotate(-3deg); clip-path: var(--torn-both); }
 .news-day > h2 a:hover { transform: rotate(0deg); }
 .news-day small { display: block; font-size: 1rem; font-weight: 700; }
 

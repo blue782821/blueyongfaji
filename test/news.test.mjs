@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { daysBetween, expiresAt, isFresh, newsDateLabel, taipeiDate } from "../src/lib/news.ts";
+import { daysBetween, expiresAt, isFresh, newsDateLabel, taipeiDate, titleParts } from "../src/lib/news.ts";
 
 // 台北時間 = UTC+8
 const taipei = (text) => new Date(`${text}+08:00`);
@@ -34,4 +34,25 @@ test("過期的時間點：第 4 天的台北半夜 12 點", () => {
 test("日期顯示：月／日加星期", () => {
   assert.equal(newsDateLabel("2026-12-30"), "12/30（三）");
   assert.equal(newsDateLabel("2027-01-03"), "1/3（日）");
+});
+
+test("標題換行：逗號後面先斷，詞不會被拆開，字一個都不少", () => {
+  const title = "Claude 桌面版停掉防詐測試，收集的資料會刪除";
+  const phrases = titleParts(title);
+  assert.equal(phrases.length, 2);
+  assert.equal(phrases.flat().join(""), title);
+  assert.ok(phrases[1].some((part) => part.includes("收集")), "「收集」要在同一段");
+});
+
+test("標題換行：產品名稱、價格、日期、引號不會斷在中間", () => {
+  for (const [title, together] of [
+    ["GPT-5.2 推出「深度研究」功能", ["GPT-5.2", "「深度"]],
+    ["ChatGPT 每月 $20 降價", ["$20"]],
+    ["免費試用到 12/30", ["12/30"]],
+    ["新方案 3月上線", ["3月"]],
+  ]) {
+    const parts = titleParts(title).flat();
+    assert.equal(parts.join(""), title);
+    for (const word of together) assert.ok(parts.some((part) => part.includes(word)), `「${word}」被拆開：${parts.join("|")}`);
+  }
 });
