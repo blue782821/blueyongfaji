@@ -13,9 +13,18 @@
 | `data/guides.json` | 指南 |
 | `data/tools.json` | 工具 |
 | `data/start-path.json` | 新手路徑 |
+| `data/news.json` | 最新消息，每天一筆，格式看 `README.md` |
 | `public/` 裡的圖片 | 配圖 |
 
 規則在 `README.md`。欄位缺漏、網址重複、連到不存在的項目，內容檢查會擋下來並告訴你哪一筆。
+
+### 最新消息可以自己合併
+
+只改 `data/news.json` 一個檔案的 PR，`npm run build` 全過之後 Grok 可以自己合併上線（Blue 2026-12-30 同意）
+
+- PR 裡多了任何其他檔案，就照其他 PR 的規則等 Blue
+- 政治、醫療、法律、投資題材，檢查會擋下來，先拿掉那一則，其他的照常更新，再把那一則貼到布告欄等 Blue 看
+- 檢查沒有認出來、但你覺得屬於這四類的，一樣要先問
 
 ## 版面與 SEO 區：要 Blue 核可，而且要過整站檢查
 
@@ -36,6 +45,7 @@
 | `scripts/`、`test/` | 自動檢查本身 |
 | `package.json`、`package-lock.json`、`.node-version`、`next.config.ts` | 建置指令和套件 |
 | `ZONES.md`、`docs/adr/`、`.github/` | 這份規則、決策紀錄、GitHub 的核可設定 |
+| `data/news-approved.json` | Blue 看過、同意上線的敏感題材消息代號，只有 Blue 可以加 |
 | `data/starter-pack.json` | 新手包的售價、購買連結、上架狀態。改了就等於開賣或改價 |
 
 這一區的改動要 Blue 本人核可才能進 `main`。需要改的時候，把想改的內容和理由寫給 Blue，不要自己推。

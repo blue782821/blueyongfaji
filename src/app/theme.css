@@ -240,3 +240,7 @@ ul.notes li::before { background: var(--ink); color: var(--yellow); }
   .level-filter { display: grid; grid-template-columns: 1fr 1fr; }
   .level-btn { padding: 0 8px; }
 }
+/* 選單有 6 項，小螢幕手機要縮一點才排得下 */
+@media (max-width: 380px) {
+  .nav a { font-size: 14px; padding-inline: 3px; }
+}

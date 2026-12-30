@@ -15,3 +15,5 @@
 # 版面與 SEO、新手包（售價、購買連結、上架狀態）：2026-12-25 起也要 Blue 核可。
 /src/                   @blue782821
 /data/starter-pack.json @blue782821
+# 最新消息：data/news.json 可以自己更新，但敏感題材的核可清單只有 Blue 能加。
+/data/news-approved.json @blue782821

@@ -74,6 +74,36 @@ function good() {
         affiliateUrl: null,
       },
     ],
+    today: "2026-12-30",
+    newsKinds: ["馬上可以試", "跟錢有關", "先知道就好"],
+    newsApproved: [],
+    news: [
+      {
+        date: "2026-12-30",
+        headline: {
+          id: "voice-camera",
+          company: "OpenAI",
+          title: "語音可以開鏡頭",
+          body: ["新的語音模式看得到鏡頭畫面", "iPhone 和 Android 都有"],
+          why: "修東西時直接拍給它看",
+          sourceName: "OpenAI 官網",
+          sourceUrl: "https://openai.com/index/voice-camera",
+          sourceDate: "2026-12-29",
+        },
+        briefs: [
+          {
+            id: "claude-double-usage",
+            company: "Anthropic",
+            kind: "跟錢有關",
+            title: "Claude 付費方案用量加倍",
+            why: "有大份的工作，趁這幾天丟給它做",
+            sourceName: "Anthropic 官網",
+            sourceUrl: "https://www.anthropic.com/news/double-usage",
+            sourceDate: "2026-12-28",
+          },
+        ],
+      },
+    ],
   };
 }
 
@@ -152,6 +182,50 @@ const BROKEN = [
   ],
 ];
 
+// 最新消息：Grok 每天自己更新、自己合併，所以這一段是唯一真的擋得住的關卡。
+const lead = (c) => c.news[0].headline;
+const brief = (c) => c.news[0].briefs[0];
+const anotherDay = (c, date, changes = {}) => c.news.push({ date, headline: { ...structuredClone(lead(c)), id: "older", title: "另一則", sourceUrl: "https://openai.com/older", sourceDate: date, ...changes }, briefs: [] });
+BROKEN.push(
+  ["快報日期不存在", (c) => (c.news[0].date = "2026-02-30"), ["data/news.json", "2026-02-30", "date"]],
+  ["快報日期是未來", (c) => ((c.today = "2026-12-29")), ["data/news.json", "2026-12-30", "date", "未來"]],
+  ["同一天寫了兩筆", (c) => anotherDay(c, "2026-12-30"), ["data/news.json", "2026-12-30", "重複"]],
+  ["快報沒有頭條", (c) => delete c.news[0].headline, ["data/news.json", "2026-12-30", "headline"]],
+  ["快訊不是清單", (c) => (c.news[0].briefs = "無"), ["data/news.json", "2026-12-30", "briefs"]],
+  ["快訊超過 5 則", (c) => (c.news[0].briefs = Array.from({ length: 6 }, (_, i) => ({ ...brief(c), id: `n${i}`, title: `第 ${i} 則`, sourceUrl: `https://a.com/${i}` }))), ["data/news.json", "2026-12-30", "briefs", "5"]],
+  ["快訊有一則是空的", (c) => c.news[0].briefs.push(null), ["data/news.json", "2026-12-30", "快訊第 2 則"]],
+  ["消息缺公司", (c) => delete brief(c).company, ["2026-12-30", "claude-double-usage", "company"]],
+  ["消息缺標題", (c) => (lead(c).title = " "), ["2026-12-30", "voice-camera", "title"]],
+  ["消息缺「跟你有什麼關係」", (c) => delete brief(c).why, ["claude-double-usage", "why"]],
+  ["消息缺來源名稱", (c) => delete brief(c).sourceName, ["claude-double-usage", "sourceName"]],
+  ["消息沒附原文網址", (c) => delete brief(c).sourceUrl, ["claude-double-usage", "sourceUrl"]],
+  ["原文網址不是 https", (c) => (brief(c).sourceUrl = "http://a.com/x"), ["claude-double-usage", "sourceUrl"]],
+  ["消息代號格式不對", (c) => (brief(c).id = "Claude 加倍"), ["Claude 加倍", "id"]],
+  ["快訊沒有分類", (c) => delete brief(c).kind, ["claude-double-usage", "kind"]],
+  ["快訊分類寫錯", (c) => (brief(c).kind = "很重要"), ["claude-double-usage", "kind", "很重要"]],
+  ["頭條沒有內文", (c) => delete lead(c).body, ["voice-camera", "body"]],
+  ["頭條內文超過 4 句", (c) => (lead(c).body = ["一", "二", "三", "四", "五"]), ["voice-camera", "body", "4"]],
+  ["原文日期比快報晚", (c) => (brief(c).sourceDate = "2026-12-31"), ["claude-double-usage", "sourceDate"]],
+  ["原文是 7 天以前的舊聞", (c) => (brief(c).sourceDate = "2026-12-22"), ["claude-double-usage", "sourceDate", "7"]],
+  ["消息代號跟別天重複", (c) => anotherDay(c, "2026-12-28", { id: "voice-camera" }), ["voice-camera", "id", "重複"]],
+  ["同一篇原文換個代號再放一次", (c) => anotherDay(c, "2026-12-29", { sourceUrl: lead(c).sourceUrl }), ["sourceUrl", "重複"]],
+  ["標題太長", (c) => (brief(c).title = "很".repeat(27)), ["claude-double-usage", "title", "26"]],
+  ["「跟你有什麼關係」太長", (c) => (brief(c).why = "很".repeat(41)), ["claude-double-usage", "why", "40"]],
+  ["頭條有一句太長", (c) => (lead(c).body[1] = "很".repeat(46)), ["voice-camera", "body", "45"]],
+  ["文字有句號", (c) => (brief(c).why = "趁這幾天用。"), ["claude-double-usage", "why", "。"]],
+  ["文字有分號", (c) => (lead(c).body[0] = "先開鏡頭；再說話"), ["voice-camera", "body", "；"]],
+  ["混進簡體字", (c) => (brief(c).title = "用量加倍，这几天有效"), ["claude-double-usage", "title", "这"]],
+  ["混進 Big5 裡也有的簡體字", (c) => (brief(c).title = "价格不變"), ["claude-double-usage", "title", "价"]],
+  ["相關案例不存在", (c) => (brief(c).caseIds = ["gone"]), ["claude-double-usage", "caseIds", "gone"]],
+  ["更正沒寫日期", (c) => (brief(c).correction = { text: "日期寫錯了" }), ["claude-double-usage", "更正", "date"]],
+  ["更正沒寫內容", (c) => (brief(c).correction = { date: "2026-12-30" }), ["claude-double-usage", "更正", "text"]],
+  ["敏感題材沒有 Blue 核可：醫療", (c) => (brief(c).title = "AI 幫醫師看 X 光"), ["claude-double-usage", "醫師", "Blue"]],
+  ["敏感題材沒有 Blue 核可：投資", (c) => (brief(c).why = "想買股票的人可以看"), ["claude-double-usage", "股票", "Blue"]],
+  ["敏感題材沒有 Blue 核可：法律", (c) => (lead(c).body[0] = "作家提告 OpenAI"), ["voice-camera", "提告", "Blue"]],
+  ["敏感題材沒有 Blue 核可：政治", (c) => (lead(c).title = "總統談 AI"), ["voice-camera", "總統", "Blue"]],
+  ["最新消息檔不是清單", (c) => (c.news = {}), ["data/news.json", "清單"]],
+);
+
 for (const [name, breakIt, mustMention] of BROKEN) {
   test(`擋下：${name}`, () => {
     const content = good();
@@ -161,6 +235,27 @@ for (const [name, breakIt, mustMention] of BROKEN) {
     for (const word of mustMention) assert.ok(issues[0].includes(word), `訊息要提到「${word}」，實際：${issues[0]}`);
   });
 }
+
+test("敏感題材有 Blue 核可就放行", () => {
+  const content = good();
+  brief(content).title = "AI 幫醫師看 X 光";
+  content.newsApproved = ["claude-double-usage"];
+  assert.deepEqual(checkContent(content), []);
+});
+
+test("還沒有任何消息、當天沒有快訊，都算合格（寧缺勿濫）", () => {
+  const content = good();
+  content.news[0].briefs = [];
+  assert.deepEqual(checkContent(content), []);
+  content.news = [];
+  assert.deepEqual(checkContent(content), []);
+});
+
+test("英文和數字算半個字，長一點的英文名稱不會被誤擋", () => {
+  const content = good();
+  brief(content).title = "Google 讓 Gemini 拒絕幫人破解加密，ChatGPT 也跟進";
+  assert.deepEqual(checkContent(content), []);
+});
 
 test("一次回報所有問題，不是遇到第一個就停", () => {
   const content = good();

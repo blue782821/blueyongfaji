@@ -59,6 +59,11 @@ function textOn(hex: string): string {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? "#0f1220" : "#ffffff";
 }
 
+// 最新消息的公司標籤：跟自家工具用同一個顏色。沒列出來的公司會自動分到一個固定的顏色。
+const COMPANY_TOOLS: Record<string, string> = { OpenAI: "ChatGPT", Google: "Gemini", Anthropic: "Claude", Microsoft: "GitHub Copilot" };
+
+export const companyStyle = (company: string): CSSProperties => toolStyle(COMPANY_TOOLS[company] ?? company);
+
 /** 工具標籤的顏色，放進 style；樣式裡用 --tool（底色）和 --tool-ink（字色）。 */
 export function toolStyle(name: string): CSSProperties {
   const key = name.replace(/（.*）$/, "");

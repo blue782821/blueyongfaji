@@ -16,6 +16,8 @@ export const CATEGORIES = [
 export const LEVEL_CODES = ["L1", "L2", "L3"] as const;
 export const DIFFICULTIES = ["入門", "進階", "高手"] as const;
 export const SOURCE_PLATFORMS = ["X", "Reddit"] as const;
+// 最新消息的快訊分成這三類，首頁照這個順序由上往下排。
+export const NEWS_KINDS = ["馬上可以試", "跟錢有關", "先知道就好"] as const;
 
 export type CategoryName = (typeof CATEGORIES)[number]["name"];
 

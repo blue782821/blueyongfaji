@@ -4,27 +4,43 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { simplifiedCharacters } from "./simplified.mjs";
+import { daysBetween, taipeiDate } from "../src/lib/news.ts";
 
 const DEFAULT_DATA_DIR = fileURLToPath(new URL("../data", import.meta.url));
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+// 最新消息的上限。字數：中文一個字算 1，英文、數字、空格算半個字。
+const NEWS_LIMITS = { briefs: 5, sentences: 4, sourceAgeDays: 7, title: 26, why: 40, sentence: 45, correction: 60 };
+// 出現這些字的消息，要 Blue 看過、把代號寫進 data/news-approved.json 才會上線。
+const SENSITIVE = [
+  ["政治", "總統 行政院 立法院 立委 政黨 選舉 候選人 公投 罷免 國會 參議員 眾議員 白宮 政府 民進黨 國民黨 民眾黨 共產黨 兩岸 統獨"],
+  ["醫療", "醫療 醫院 醫師 醫生 醫學 病人 患者 疾病 診斷 治療 症狀 藥物 用藥 處方 疫苗 癌 憂鬱症 手術 健康"],
+  ["法律", "法律 法院 法官 律師 訴訟 提告 告上 判決 判賠 違法 法案 法規 罰款 起訴 和解 侵權"],
+  ["投資", "投資 股票 股價 股市 理財 基金 加密貨幣 比特幣 虛擬貨幣 殖利率 募資 估值 IPO"],
+].map(([topic, words]) => ({ topic, words: words.split(" ") }));
+
 export async function loadContent(dataDir = DEFAULT_DATA_DIR) {
   // 允許值跟網站程式共用同一份（需要 Node 22.18 以上才能直接讀 .ts）
-  const { CATEGORIES, LEVEL_CODES, DIFFICULTIES, SOURCE_PLATFORMS } = await import("../src/lib/site.ts");
+  const { CATEGORIES, LEVEL_CODES, DIFFICULTIES, SOURCE_PLATFORMS, NEWS_KINDS } = await import("../src/lib/site.ts");
   const read = async (name) => JSON.parse(await readFile(join(dataDir, name), "utf8"));
-  const [cases, howtos, guides, tools, startPath] = await Promise.all(
-    ["cases.json", "howtos.json", "guides.json", "tools.json", "start-path.json"].map(read),
+  const [cases, howtos, guides, tools, startPath, news, newsApproved] = await Promise.all(
+    ["cases.json", "howtos.json", "guides.json", "tools.json", "start-path.json", "news.json", "news-approved.json"].map(read),
   );
   return {
     categories: CATEGORIES.map((category) => category.name),
     levels: [...LEVEL_CODES],
     difficulties: [...DIFFICULTIES],
     platforms: [...SOURCE_PLATFORMS],
+    newsKinds: [...NEWS_KINDS],
+    today: taipeiDate(new Date()),
     cases,
     howtos,
     guides,
     tools,
     startPath,
+    news,
+    newsApproved,
   };
 }
 
@@ -104,6 +120,102 @@ function eachItem(issues, file, items, keyField, checkItem) {
   });
 }
 
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const textWidth = (text) => [...text].reduce((sum, char) => sum + (char.codePointAt(0) < 0x2000 ? 0.5 : 1), 0);
+
+// 最新消息每天由 Grok 更新、自己合併，沒有人先看過，所以這裡擋得比其他檔案嚴。
+function checkNews(issues, content, missingCase) {
+  const file = "data/news.json";
+  if (!Array.isArray(content.news)) {
+    issues.push(`${file}：整個檔案要是清單（用 [ ] 包起來），每天一筆`);
+    return;
+  }
+  const approved = new Set(content.newsApproved);
+  const seenIds = new Set();
+  const seenSources = new Set();
+
+  const checkItem = (day, item, place, isHeadline) => {
+    const check = inspect(issues, file, item, `${day.date} › ${place}${isText(item.id) ? `（${item.id}）` : ""}`);
+    // 會顯示在網站上的文字：長度、標點、簡體字、敏感題材。每個欄位最多回報一個問題。
+    const wording = (field, value, limit) => {
+      if (!isText(value)) return;
+      const width = textWidth(value);
+      const mark = value.match(/[。；;]/);
+      const simplified = simplifiedCharacters(value);
+      if (width > limit) check.report(field, `太長，上限 ${limit} 個字，現在 ${width} 個（英文數字算半個字）`);
+      else if (mark) check.report(field, `不能有「${mark[0]}」，站上的文字不用句號和分號，改成逗號或拆成兩句`);
+      else if (simplified.length > 0) check.report(field, `有簡體字「${simplified.join("、")}」，請改成繁體`);
+      else if (!approved.has(item.id)) {
+        for (const { topic, words } of SENSITIVE) {
+          const word = words.find((entry) => value.includes(entry));
+          if (!word) continue;
+          check.report(field, `出現「${word}」，屬於${topic}題材，要 Blue 核可才能上線。先拿掉這一則，其他則可以照常更新`);
+          return;
+        }
+      }
+    };
+
+    check.slug("id");
+    check.texts(["company", "title", "why", "sourceName"]);
+    wording("company", item.company, 20);
+    wording("title", item.title, NEWS_LIMITS.title);
+    wording("why", item.why, NEWS_LIMITS.why);
+    wording("sourceName", item.sourceName, 20);
+    check.https("sourceUrl");
+    check.date("sourceDate");
+    if (isHeadline) {
+      const body = check.list("body");
+      if (body.length > NEWS_LIMITS.sentences) check.report("body", `最多 ${NEWS_LIMITS.sentences} 句，現在 ${body.length} 句`);
+      else body.forEach((sentence) => wording("body", sentence, NEWS_LIMITS.sentence));
+    } else {
+      check.oneOf("kind", content.newsKinds);
+    }
+
+    if (isRealDate(item.sourceDate) && isRealDate(day.date)) {
+      const age = daysBetween(item.sourceDate, day.date);
+      if (age < 0) check.report("sourceDate", `原文日期 ${item.sourceDate} 比快報日期還晚`);
+      else if (age > NEWS_LIMITS.sourceAgeDays) check.report("sourceDate", `原文是 ${age} 天前的，超過 ${NEWS_LIMITS.sourceAgeDays} 天就不算最新消息`);
+    }
+    if (isText(item.id)) {
+      if (seenIds.has(item.id)) check.report("id", "重複，這個代號已經用過了");
+      seenIds.add(item.id);
+    }
+    if (isText(item.sourceUrl)) {
+      const source = `${item.sourceUrl} ${item.sourceDate}`;
+      if (seenSources.has(source)) check.report("sourceUrl", "重複，同一篇原文已經放過了");
+      seenSources.add(source);
+    }
+    if (item.caseIds !== undefined) {
+      for (const caseId of check.list("caseIds", { allowEmpty: true })) {
+        if (missingCase(caseId)) check.report("caseIds", `指到不存在的案例「${caseId}」`);
+      }
+    }
+    if (item.correction !== undefined) {
+      const fix = inspect(issues, file, isObject(item.correction) ? item.correction : {}, `${day.date} › ${place}（${item.id}）› 更正`);
+      fix.date("date");
+      fix.texts(["text"]);
+      wording("correction", item.correction?.text, NEWS_LIMITS.correction);
+    }
+  };
+
+  eachItem(issues, file, content.news, "date", (check, day) => {
+    check.date("date");
+    if (isRealDate(day.date) && day.date > content.today) check.report("date", `是未來的日期，今天是 ${content.today}（台北時間）`);
+    if (isObject(day.headline)) checkItem(day, day.headline, "頭條", true);
+    else check.report("headline", "必填，每天要有 1 則頭條");
+    if (!Array.isArray(day.briefs)) {
+      check.report("briefs", "要是清單（用 [ ] 包起來），沒有快訊就寫 []");
+      return;
+    }
+    if (day.briefs.length > NEWS_LIMITS.briefs) check.report("briefs", `最多 ${NEWS_LIMITS.briefs} 則，現在 ${day.briefs.length} 則`);
+    day.briefs.forEach((item, index) => {
+      const place = `快訊第 ${index + 1} 則`;
+      if (isObject(item)) checkItem(day, item, place, false);
+      else check.report("briefs", `${place}是空的或格式不對`);
+    });
+  });
+}
+
 export function checkContent(content) {
   const issues = [];
   const caseIds = new Set(content.cases.map((item) => item?.id));
@@ -163,6 +275,8 @@ export function checkContent(content) {
     }
   });
 
+  checkNews(issues, content, missingCase);
+
   (content.startPath?.steps ?? []).forEach((step, index) => {
     for (const link of step?.links ?? []) {
       if (link?.caseId !== undefined && missingCase(link.caseId)) {
@@ -184,6 +298,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(1);
   }
   console.log(
-    `內容檢查通過：${content.cases.length} 篇案例、${content.howtos.length} 篇做法、${content.guides.length} 篇入門、${content.tools.length} 個工具`,
+    `內容檢查通過：${content.cases.length} 篇案例、${content.howtos.length} 篇做法、${content.guides.length} 篇入門、${content.tools.length} 個工具、${content.news.length} 天消息`,
   );
 }
