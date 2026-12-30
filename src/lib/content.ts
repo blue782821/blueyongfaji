@@ -5,7 +5,7 @@ import guidesJson from "../../data/guides.json";
 import startPathJson from "../../data/start-path.json";
 import newsJson from "../../data/news.json";
 import starterPackJson from "../../data/starter-pack.json";
-import { CATEGORIES, type CategoryName, type DIFFICULTIES, type LEVEL_CODES, type NEWS_KINDS, type SOURCE_PLATFORMS } from "./site";
+import { CATEGORIES, type CategoryName, type DIFFICULTIES, type LEVEL_CODES, type NEWS_ARTS, type NEWS_KINDS, type SOURCE_PLATFORMS } from "./site";
 
 export type ContentLevel = (typeof LEVEL_CODES)[number];
 
@@ -152,6 +152,7 @@ export type StartPath = {
 export type NewsBase = {
   id: string;
   company: string;
+  art: (typeof NEWS_ARTS)[number];
   title: string;
   why: string;
   sourceName: string;

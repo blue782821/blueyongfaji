@@ -4,6 +4,7 @@
     "headline": {
       "id": "claude-desktop-fraud-test-removed",
       "company": "Anthropic",
+      "art": "垃圾桶",
       "title": "Claude 桌面版停掉防詐測試，收集的資料會刪除",
       "body": [
         "12/15 到 12/27，不到 10% 的個人帳號在桌面版跑了這項測試",
@@ -20,6 +21,7 @@
         "id": "chatgpt-sound-generation",
         "company": "OpenAI",
         "kind": "馬上可以試",
+        "art": "喇叭",
         "title": "ChatGPT 打字就能做音效和配樂",
         "why": "影片缺雨聲、開門聲，打一句話就有，付費方案才能用",
         "sourceName": "OpenAI 更新紀錄",
@@ -30,6 +32,7 @@
         "id": "gemini-gems-become-skills",
         "company": "Google",
         "kind": "馬上可以試",
+        "art": "寶箱",
         "title": "Gemini 的 Gems 改成 Skills，免費也能用",
         "why": "做過的 Gem 會自動轉過去，有附檔案的先下載備份",
         "sourceName": "WIRED",
@@ -40,6 +43,7 @@
         "id": "gemini-refuses-breaking-encryption",
         "company": "Google",
         "kind": "先知道就好",
+        "art": "鎖頭",
         "title": "Google 讓 Gemini 拒絕幫人破解加密",
         "why": "網銀和密碼靠的就是這些加密，平常使用幾乎不受影響",
         "sourceName": "TechCrunch",

@@ -76,6 +76,7 @@ function good() {
     ],
     today: "2026-12-30",
     newsKinds: ["馬上可以試", "跟錢有關", "先知道就好"],
+    newsArts: ["手機", "錢幣", "鎖頭", "喇叭", "禮物", "火箭", "寶箱"],
     newsApproved: [],
     news: [
       {
@@ -83,6 +84,7 @@ function good() {
         headline: {
           id: "voice-camera",
           company: "OpenAI",
+          art: "手機",
           title: "語音可以開鏡頭",
           body: ["新的語音模式看得到鏡頭畫面", "iPhone 和 Android 都有"],
           why: "修東西時直接拍給它看",
@@ -95,6 +97,7 @@ function good() {
             id: "claude-double-usage",
             company: "Anthropic",
             kind: "跟錢有關",
+            art: "錢幣",
             title: "Claude 付費方案用量加倍",
             why: "有大份的工作，趁這幾天丟給它做",
             sourceName: "Anthropic 官網",
@@ -192,7 +195,7 @@ BROKEN.push(
   ["同一天寫了兩筆", (c) => anotherDay(c, "2026-12-30"), ["data/news.json", "2026-12-30", "重複"]],
   ["快報沒有頭條", (c) => delete c.news[0].headline, ["data/news.json", "2026-12-30", "headline"]],
   ["快訊不是清單", (c) => (c.news[0].briefs = "無"), ["data/news.json", "2026-12-30", "briefs"]],
-  ["快訊超過 5 則", (c) => (c.news[0].briefs = Array.from({ length: 6 }, (_, i) => ({ ...brief(c), id: `n${i}`, title: `第 ${i} 則`, sourceUrl: `https://a.com/${i}` }))), ["data/news.json", "2026-12-30", "briefs", "5"]],
+  ["快訊超過 5 則", (c) => (c.news[0].briefs = Array.from({ length: 6 }, (_, i) => ({ ...brief(c), art: c.newsArts[i + 1], id: `n${i}`, title: `第 ${i} 則`, sourceUrl: `https://a.com/${i}` }))), ["data/news.json", "2026-12-30", "briefs", "5"]],
   ["快訊有一則是空的", (c) => c.news[0].briefs.push(null), ["data/news.json", "2026-12-30", "快訊第 2 則"]],
   ["消息缺公司", (c) => delete brief(c).company, ["2026-12-30", "claude-double-usage", "company"]],
   ["消息缺標題", (c) => (lead(c).title = " "), ["2026-12-30", "voice-camera", "title"]],
@@ -203,6 +206,9 @@ BROKEN.push(
   ["消息代號格式不對", (c) => (brief(c).id = "Claude 加倍"), ["Claude 加倍", "id"]],
   ["快訊沒有分類", (c) => delete brief(c).kind, ["claude-double-usage", "kind"]],
   ["快訊分類寫錯", (c) => (brief(c).kind = "很重要"), ["claude-double-usage", "kind", "很重要"]],
+  ["消息沒有配圖", (c) => delete lead(c).art, ["voice-camera", "art"]],
+  ["配圖不在圖庫裡", (c) => (brief(c).art = "恐龍"), ["claude-double-usage", "art", "恐龍", "錢幣"]],
+  ["同一天有兩則用同一張配圖", (c) => (brief(c).art = "手機"), ["claude-double-usage", "art", "手機", "重複"]],
   ["頭條沒有內文", (c) => delete lead(c).body, ["voice-camera", "body"]],
   ["頭條內文超過 4 句", (c) => (lead(c).body = ["一", "二", "三", "四", "五"]), ["voice-camera", "body", "4"]],
   ["原文日期比快報晚", (c) => (brief(c).sourceDate = "2026-12-31"), ["claude-double-usage", "sourceDate"]],
@@ -272,7 +278,7 @@ test("還沒有任何消息、當天沒有快訊，都算合格（寧缺勿濫�
 test("同一個更新紀錄頁、同一天的兩個功能：網址加上各自的 #錨點就都能放", () => {
   const content = good();
   const page = "https://help.openai.com/release-notes";
-  const second = { ...structuredClone(brief(content)), id: "second", title: "另一個功能" };
+  const second = { ...structuredClone(brief(content)), id: "second", art: "鎖頭", title: "另一個功能" };
   content.news[0].briefs.push(second);
   brief(content).sourceUrl = page;
   second.sourceUrl = page;
@@ -280,6 +286,22 @@ test("同一個更新紀錄頁、同一天的兩個功能：網址加上各自�
   brief(content).sourceUrl = `${page}#a`;
   second.sourceUrl = `${page}#b`;
   assert.deepEqual(checkContent(content), []);
+});
+
+test("不同天可以用同一張配圖", () => {
+  const content = good();
+  anotherDay(content, "2026-12-29");
+  assert.deepEqual(checkContent(content), []);
+});
+
+test("每一張可以挑的配圖都真的有畫", async () => {
+  const { NEWS_ARTS } = await import("../src/lib/site.ts");
+  const drawings = await readFile(new URL("../src/components/NewsArt.tsx", import.meta.url), "utf8");
+  const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+  for (const name of NEWS_ARTS) {
+    assert.match(drawings, new RegExp(`^  ${name}: \\(`, "m"), `NewsArt.tsx 沒有「${name}」`);
+    assert.ok(readme.includes(`\`${name}\``), `README 的配圖對照表沒有「${name}」`);
+  }
 });
 
 test("台灣也會用的字和字尾相同的英文不會被誤擋", () => {

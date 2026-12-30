@@ -1,30 +1,34 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
+import { NewsArt, TapeRoll } from "@/components/NewsArt";
+import { NewsTitle } from "@/components/NewsTitle";
 import { OutboundLink } from "@/components/OutboundLink";
-import { getCase, newsDays, type NewsBase } from "@/lib/content";
+import { getCase, newsDays, type NewsBase, type NewsBrief, type NewsHeadline } from "@/lib/content";
 import { newsDateLabel, shortDate } from "@/lib/news";
 import { breadcrumbJsonLd, collectionJsonLd, pageMetadata } from "@/lib/seo";
-import { NEWS_KINDS } from "@/lib/site";
 import { companyStyle } from "@/lib/visual";
+import "@/components/news-tape.css";
 import "./news.css";
 
 const DESCRIPTION = "每天整理一般人用得到的 AI 最新消息，用白話說明發生什麼事、跟你有什麼關係，每則都附原文連結和日期";
 
 export const metadata = pageMetadata({ title: "AI 最新消息", description: DESCRIPTION, path: "/news" });
 
-// kind 是 null 代表頭條。
-function NewsItem({ item, kind, body = [] }: { item: NewsBase; kind: (typeof NEWS_KINDS)[number] | null; body?: string[] }) {
+function Tags({ item, label }: { item: NewsBase; label: string }) {
+  return (
+    <p className="news-tags">
+      <span className="news-kind">{label}</span>
+      <span className="news-co" style={companyStyle(item.company)}>
+        {item.company}
+      </span>
+    </p>
+  );
+}
+
+function Rest({ item }: { item: NewsBase }) {
   const related = (item.caseIds ?? []).flatMap((id) => getCase(id) ?? []);
   return (
-    <article className={kind ? "news-item" : "news-item lead"} id={`news-${item.id}`}>
-      <p className="news-tags">
-        <span className={kind ? `news-kind k${NEWS_KINDS.indexOf(kind)}` : "news-kind top"}>{kind ?? "頭條"}</span>
-        <span className="news-co" style={companyStyle(item.company)}>
-          {item.company}
-        </span>
-      </p>
-      <h3>{item.title}</h3>
-      {body.map((sentence) => <p key={sentence}>{sentence}</p>)}
+    <>
       <p className="news-why">
         <b>跟你有什麼關係</b>
         {item.why}
@@ -45,6 +49,41 @@ function NewsItem({ item, kind, body = [] }: { item: NewsBase; kind: (typeof NEW
           </Link>
         ))}
       </p>
+    </>
+  );
+}
+
+function Headline({ item }: { item: NewsHeadline }) {
+  return (
+    <article className="news-item lead" id={`news-${item.id}`}>
+      <div className="news-lead-strip tape tape-top">
+        <div>
+          <Tags item={item} label="頭條" />
+          <NewsTitle>{item.title}</NewsTitle>
+        </div>
+        <NewsArt name={item.art} />
+      </div>
+      <ul className="news-body">
+        {item.body.map((sentence) => (
+          <li key={sentence}>{sentence}</li>
+        ))}
+      </ul>
+      <Rest item={item} />
+    </article>
+  );
+}
+
+function Brief({ item, index }: { item: NewsBrief; index: number }) {
+  return (
+    <article className="news-item news-brief" id={`news-${item.id}`}>
+      <div className={`news-pic tape tape-${index}`}>
+        <NewsArt name={item.art} />
+      </div>
+      <div>
+        <Tags item={item} label={item.kind} />
+        <NewsTitle>{item.title}</NewsTitle>
+        <Rest item={item} />
+      </div>
     </article>
   );
 }
@@ -60,13 +99,16 @@ export default function NewsPage() {
           { name: "最新消息", path: "/news" },
         ])}
       />
-      <div className="page-hero">
+      <div className="page-hero news-hero">
         <div className="wrap">
           <p className="breadcrumbs">
             <Link href="/">首頁</Link> / 最新消息
           </p>
           <h1>最新消息</h1>
-          <p className="lede">挑一般人用得到的 AI 消息，用白話講，每則都附原文</p>
+        </div>
+        <div className="news-hero-strip">
+          <p className="tape tape-0">挑一般人用得到的 AI 消息，用白話講，每則都附原文</p>
+          <TapeRoll className="news-roll tape-0" />
         </div>
       </div>
       <div className="wrap page">
@@ -78,15 +120,15 @@ export default function NewsPage() {
         {newsDays.map((day) => (
           <section className="news-day" id={day.date} key={day.date} aria-labelledby={`t-${day.date}`}>
             <h2 id={`t-${day.date}`}>
-              <a href={`#${day.date}`}>
+              <a className="tape tape-ink" href={`#${day.date}`}>
                 <small>{day.date.slice(0, 4)}</small>
                 <time dateTime={day.date}>{newsDateLabel(day.date)}</time>
               </a>
             </h2>
             <div>
-              <NewsItem item={day.headline} kind={null} body={day.headline.body} />
-              {day.briefs.map((item) => (
-                <NewsItem item={item} kind={item.kind} key={item.id} />
+              <Headline item={day.headline} />
+              {day.briefs.map((item, index) => (
+                <Brief item={item} index={index} key={item.id} />
               ))}
             </div>
           </section>

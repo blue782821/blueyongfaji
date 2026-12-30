@@ -16,8 +16,29 @@ export const CATEGORIES = [
 export const LEVEL_CODES = ["L1", "L2", "L3"] as const;
 export const DIFFICULTIES = ["入門", "進階", "高手"] as const;
 export const SOURCE_PLATFORMS = ["X", "Reddit"] as const;
-// 最新消息的快訊分成這三類，首頁照這個順序由上往下排。
+// 最新消息的快訊分成這三類。
 export const NEWS_KINDS = ["馬上可以試", "跟錢有關", "先知道就好"] as const;
+// 最新消息的小畫只能從這裡挑，圖在 src/components/NewsArt.tsx。要加新的，兩邊一起加，README 的對照表也要補。
+export const NEWS_ARTS = [
+  "喇叭",
+  "麥克風",
+  "相框",
+  "場記板",
+  "文件",
+  "對話框",
+  "放大鏡",
+  "機器人",
+  "火箭",
+  "寶箱",
+  "禮物",
+  "錢幣",
+  "手機",
+  "電腦",
+  "月曆",
+  "鎖頭",
+  "警示燈",
+  "垃圾桶",
+] as const;
 
 export type CategoryName = (typeof CATEGORIES)[number]["name"];
 

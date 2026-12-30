@@ -26,7 +26,7 @@ const SENSITIVE = [
   patterns: words.split(" ").map((word) => (/^[A-Za-z]+$/.test(word) ? new RegExp(`(?<![a-z])${word}(?![a-z])`, "i") : new RegExp(word))),
 }));
 const DAY_FIELDS = ["date", "headline", "briefs"];
-const ITEM_FIELDS = ["id", "company", "title", "why", "sourceName", "sourceUrl", "sourceDate", "caseIds", "correction"];
+const ITEM_FIELDS = ["id", "company", "art", "title", "why", "sourceName", "sourceUrl", "sourceDate", "caseIds", "correction"];
 
 // 核可碼 = 代號 + 這一則所有文字的指紋。Blue 核可的是他看過的那段文字，內容一改，指紋就變，要重新核可。
 function approvalCode(item) {
@@ -36,7 +36,7 @@ function approvalCode(item) {
 
 export async function loadContent(dataDir = DEFAULT_DATA_DIR) {
   // 允許值跟網站程式共用同一份（需要 Node 22.18 以上才能直接讀 .ts）
-  const { CATEGORIES, LEVEL_CODES, DIFFICULTIES, SOURCE_PLATFORMS, NEWS_KINDS } = await import("../src/lib/site.ts");
+  const { CATEGORIES, LEVEL_CODES, DIFFICULTIES, SOURCE_PLATFORMS, NEWS_KINDS, NEWS_ARTS } = await import("../src/lib/site.ts");
   const read = async (name) => JSON.parse(await readFile(join(dataDir, name), "utf8"));
   const [cases, howtos, guides, tools, startPath, news, newsApproved] = await Promise.all(
     ["cases.json", "howtos.json", "guides.json", "tools.json", "start-path.json", "news.json", "news-approved.json"].map(read),
@@ -47,6 +47,7 @@ export async function loadContent(dataDir = DEFAULT_DATA_DIR) {
     difficulties: [...DIFFICULTIES],
     platforms: [...SOURCE_PLATFORMS],
     newsKinds: [...NEWS_KINDS],
+    newsArts: [...NEWS_ARTS],
     today: taipeiDate(new Date()),
     cases,
     howtos,
@@ -153,7 +154,7 @@ function checkNews(issues, content, missingCase) {
     for (const field of Object.keys(item)) if (!allowed.includes(field)) check.report(field, `不能有這個欄位，這裡只能寫 ${allowed.join("、")}`);
   };
 
-  const checkItem = (day, item, place, isHeadline) => {
+  const checkItem = (day, item, place, isHeadline, usedArts) => {
     const check = inspect(issues, file, item, `${day.date} › ${place}${isText(item.id) ? `（${item.id}）` : ""}`);
     // 會顯示在網站上的文字：長度、標點、簡體字、敏感題材。每個欄位最多回報一個問題。
     const wording = (field, value, limit) => {
@@ -183,6 +184,9 @@ function checkNews(issues, content, missingCase) {
     wording("sourceName", item.sourceName, 20);
     check.https("sourceUrl");
     check.date("sourceDate");
+    check.oneOf("art", content.newsArts);
+    if (isText(item.art) && usedArts.has(item.art)) check.report("art", `「${item.art}」重複，同一天的每一則要用不同的配圖`);
+    usedArts.add(item.art);
     if (isHeadline) {
       const body = check.list("body");
       if (body.length > NEWS_LIMITS.sentences) check.report("body", `最多 ${NEWS_LIMITS.sentences} 句，現在 ${body.length} 句`);
@@ -222,7 +226,8 @@ function checkNews(issues, content, missingCase) {
     noExtraFields(check, day, DAY_FIELDS);
     check.date("date");
     if (isRealDate(day.date) && day.date > content.today) check.report("date", `是未來的日期，今天是 ${content.today}（台北時間）`);
-    if (isObject(day.headline)) checkItem(day, day.headline, "頭條", true);
+    const usedArts = new Set();
+    if (isObject(day.headline)) checkItem(day, day.headline, "頭條", true, usedArts);
     else check.report("headline", "必填，每天要有 1 則頭條");
     if (!Array.isArray(day.briefs)) {
       check.report("briefs", "要是清單（用 [ ] 包起來），沒有快訊就寫 []");
@@ -231,7 +236,7 @@ function checkNews(issues, content, missingCase) {
     if (day.briefs.length > NEWS_LIMITS.briefs) check.report("briefs", `最多 ${NEWS_LIMITS.briefs} 則，現在 ${day.briefs.length} 則`);
     day.briefs.forEach((item, index) => {
       const place = `快訊第 ${index + 1} 則`;
-      if (isObject(item)) checkItem(day, item, place, false);
+      if (isObject(item)) checkItem(day, item, place, false, usedArts);
       else check.report("briefs", `${place}是空的或格式不對`);
     });
   });
