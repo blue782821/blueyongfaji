@@ -1013,5 +1013,85 @@
       "生活應用",
       "資料整理"
     ]
+  },
+  {
+    "id": "notebooklm-index-then-explain-sources",
+    "level": "L1",
+    "title": "用 NotebookLM 先替資料做主題索引，再逐題請它解釋，而不是一開始就叫它摘要",
+    "summary": "整理自 Reddit r/notebooklm：上傳逐字稿、零散筆記或多份重疊 PDF 後，先請 NotebookLM（現名 Gemini Notebook）只列出主題標題，再把這份索引放回提示或自訂指示，改用「解釋」而不是「摘要」，並一次只深入一個主題。",
+    "category": "學習與研究",
+    "tools": [
+      "NotebookLM"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "把檔案丟進 NotebookLM 後直接叫它摘要，作者認為會失去大量細節；摘要容易把內容壓得太短，讀起來只剩淺層概覽。",
+    "steps": [
+      "把錄音逐字稿、隨手筆記或多份主題重疊的 PDF 上傳到 NotebookLM（現名 Gemini Notebook）。若資料是已有目錄的書，作者說可以跳過後面的索引步驟。",
+      "先不要急著問正式問題。請它把現有來源整理成幾個主題，並且只輸出主題標題。作者後來補充的提示詞是：「Index the existing sources into several topics, providing only the topic titles」。",
+      "複製這份主題清單。可以貼到下一則對話提示，作者也建議把它貼進該筆記本對話的自訂指示或設定。",
+      "不要輸入 summarize（摘要）。改請它解釋索引裡的主題，讓回答盡量保留細節與脈絡，而不是只給淺層概覽。",
+      "若要更深入，一次只挑一個主題標題，請它從所有已上傳來源找出相關內容再解釋，而不是一次處理全部主題。",
+      "在自訂設定加入類似這句：「Take your time researching. Dive deep, do not rush, and be patient in your analysis and reading.」作者認為這樣寫，是在要求它做更長、更細的分析。",
+      "作者另外建議：送出提示前，先到對話設定選擇 Longer。他表示索引裡的主題標題越多，解釋就越需要深入搜尋來源。"
+    ],
+    "promptExample": "請先不要回答我的正式問題。把現有來源整理成幾個主題，只輸出主題標題。\n\n接著請解釋索引裡的主題，不要做摘要。若我指定其中一個標題，請從所有已上傳來源找出相關內容，再完整解釋該主題。\n\nTake your time researching. Dive deep, do not rush, and be patient in your analysis and reading.",
+    "tips": [
+      "作者說這套做法特別適合雜亂、非結構化的資料，例如錄音逐字稿、隨手筆記，或多份內容互相重疊的 PDF。",
+      "有人問混合來源（已有目錄的書，加上論文或文件）怎麼處理。作者回覆可以寫一段提示，要求不要使用那些既有目錄。",
+      "有讀者留言表示自己試過後，覺得前後差異不大，而且回答過度標註來源。產出仍應回到原文核對，不要只看 NotebookLM 的整理結果。",
+      "作者說明自訂設定的位置：用瀏覽器打開 NotebookLM 後，畫面會分成三區，對話設定圖示在對話區上方。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/Able_Orchid_3818",
+    "sourceUrl": "https://www.reddit.com/r/notebooklm/comments/1rse4wp/title_stop_asking_notebooklm_to_summarize_your/",
+    "sourceDate": "2026-03-13",
+    "publishedDate": "2026-12-30",
+    "tags": [
+      "NotebookLM",
+      "資料整理",
+      "學習與研究",
+      "提示詞",
+      "解釋而非摘要"
+    ]
+  },
+  {
+    "id": "chatgpt-compare-products-before-buying",
+    "level": "L1",
+    "title": "買貴的東西前，先讓 ChatGPT 問清楚需求，再比較三個選項並分開事實與推測",
+    "summary": "整理自 Reddit r/AiChatGPT 的購物比較提示詞：不要只問「哪個最好」，先給產品和預算，讓 ChatGPT 詢問用途、使用頻率和最在意的條件，再依可靠度、真正用得到的功能、長期持有成本、保固與維修、潛在缺點比較三個選項，最後自己再核對價格、規格與保固。",
+    "category": "生活應用",
+    "tools": [
+      "ChatGPT"
+    ],
+    "difficulty": "入門",
+    "timeSaved": null,
+    "problem": "規格看起來很像的商品很難比。若只問 ChatGPT「哪個最好」，比較容易得到籠統推薦，也不容易分辨哪些是已核對的事實、哪些只是估計或意見。",
+    "steps": [
+      "打開 ChatGPT 網頁或 App，先寫下你打算買的產品和預算，不要一開始就問「哪個最好」。",
+      "要求它先問你的需求、使用頻率，以及你最在意什麼，等你回答後再開始比較。",
+      "請它比較三個合適選項，比較項目包括：可靠度與預期使用年限、真正符合你需求的功能、保養與長期持有成本、保固與是否容易維修，以及潛在缺點。",
+      "要求它把已核對的事實，和估計或意見分開寫。如果沒有目前價格或可靠規格，請它直接說不知道，不要猜。",
+      "請它最後給一張簡單比較表，並說明哪個選項比較符合你的優先條件。",
+      "下單前，自己再核對價格、規格和保固細節。原文作者也是這樣做，沒有把 ChatGPT 的比較當成最後決定。"
+    ],
+    "promptExample": "我打算買【產品】，預算是【金額】。\n請先問我的需求、使用頻率，以及我最在意什麼，等我回答後再繼續。\n接著比較 3 個合適選項，比較項目包括：\n- 可靠度與預期使用年限\n- 真正符合我需求的功能\n- 保養與長期持有成本\n- 保固與是否容易維修\n- 潛在缺點\n請把已核對的事實，和估計或意見分開寫。如果沒有目前價格或可靠規格，請直接告訴我，不要猜。\n最後給一張簡單比較表，並說明哪個選項比較符合我的優先條件。",
+    "tips": [
+      "原文作者喜歡這個做法，是因為它會先問問題再推薦，也比較容易看出哪些說法沒有依據。",
+      "同一串討論裡，有人提醒筆電一定要核對完整型號，因為同一型號的不同版本規格可能差很多。原作者也補充：無法從目前來源核對的規格或價格，應標成尚未核實，不要猜。",
+      "另一位留言者建議把保養、相容性或訂閱費這類隱藏成本寫進提示詞。原作者同意購買價格只是一部分，並建議比較 2 到 3 年的總持有成本。"
+    ],
+    "sourcePlatform": "Reddit",
+    "sourceAuthor": "u/HeadAggravating9931",
+    "sourceUrl": "https://www.reddit.com/r/AiChatGPT/comments/1y5ztgh/before_buying_anything_expensive_try_this_chatgpt/",
+    "sourceDate": "2026-11-26",
+    "publishedDate": "2026-12-30",
+    "tags": [
+      "ChatGPT",
+      "購物比較",
+      "生活應用",
+      "提示詞",
+      "規格核對"
+    ]
   }
 ]
