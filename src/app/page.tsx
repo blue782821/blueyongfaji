@@ -5,9 +5,10 @@ import { GuideHomeTitle, HOME_COPY } from "@/components/GuideCard";
 import { HomeLibrary } from "@/components/HomeLibrary";
 import { CategoryIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
+import { NewsHome } from "@/components/NewsHome";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { StartPath } from "@/components/StartPath";
-import { cases, categoryCounts, getCase, guides, howtos, latestCases, startPath, tools } from "@/lib/content";
+import { cases, categoryCounts, getCase, guides, howtos, latestCases, newsDays, startPath, tools } from "@/lib/content";
 import { pageMetadata, websiteJsonLd } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/site";
 import { isWideMark, toolMark, toolStyle } from "@/lib/visual";
@@ -125,6 +126,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {newsDays[0] && <NewsHome day={newsDays[0]} />}
 
       <section className="hc-picks" aria-labelledby="hc-picks-title">
         <div className="hc-wrap">

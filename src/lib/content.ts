@@ -3,8 +3,9 @@ import toolsJson from "../../data/tools.json";
 import howtosJson from "../../data/howtos.json";
 import guidesJson from "../../data/guides.json";
 import startPathJson from "../../data/start-path.json";
+import newsJson from "../../data/news.json";
 import starterPackJson from "../../data/starter-pack.json";
-import { CATEGORIES, type CategoryName, type DIFFICULTIES, type LEVEL_CODES, type SOURCE_PLATFORMS } from "./site";
+import { CATEGORIES, type CategoryName, type DIFFICULTIES, type LEVEL_CODES, type NEWS_ARTS, type NEWS_KINDS, type SOURCE_PLATFORMS } from "./site";
 
 export type ContentLevel = (typeof LEVEL_CODES)[number];
 
@@ -148,6 +149,22 @@ export type StartPath = {
   };
 };
 
+export type NewsBase = {
+  id: string;
+  company: string;
+  art: (typeof NEWS_ARTS)[number];
+  title: string;
+  why: string;
+  sourceName: string;
+  sourceUrl: string;
+  sourceDate: string;
+  caseIds?: string[];
+  correction?: { date: string; text: string };
+};
+export type NewsHeadline = NewsBase & { body: string[] };
+export type NewsBrief = NewsBase & { kind: (typeof NEWS_KINDS)[number] };
+export type NewsDay = { date: string; headline: NewsHeadline; briefs: NewsBrief[] };
+
 const TOOL_ALIASES: Record<string, string> = {
   ChatGPT: "chatgpt",
   Claude: "claude",
@@ -168,6 +185,8 @@ export const tools = toolsJson as Tool[];
 export const howtos = howtosJson as HowTo[];
 export const guides = guidesJson as Guide[];
 export const startPath = startPathJson as StartPath;
+// 新的在前面，資料檔裡怎麼排都沒關係。
+export const newsDays = (newsJson as NewsDay[]).toSorted((a, b) => b.date.localeCompare(a.date));
 
 export type StarterPackPlacement = "start" | "why-use-ai" | "choose-first-ai" | "newsletter";
 

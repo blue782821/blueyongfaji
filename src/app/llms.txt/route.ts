@@ -23,6 +23,7 @@ export async function GET() {
     `- 首頁: ${absoluteUrl("/")}`,
     `- 如何開始: ${absoluteUrl("/start")}`,
     ...guides.map((guide) => `- ${guide.title}: ${absoluteUrl(`/guides/${guide.slug}`)}`),
+    `- 最新消息（每天的 AI 快報，附原文）: ${absoluteUrl("/news")}`,
     `- 最新案例: ${absoluteUrl("/new")}`,
     `- 分類: ${absoluteUrl("/category")}`,
     `- 工具: ${absoluteUrl("/tools")}`,

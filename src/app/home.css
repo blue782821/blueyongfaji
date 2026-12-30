@@ -142,6 +142,50 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
 .hc-head h2 { font-size: clamp(36px, 4.6vw, 66px); line-height: 1.15; }
 .hc-head > p { font-size: 17px; max-width: 26em; }
 
+/* AI 快報：一則消息一條大力膠，從畫面左邊拉出來。膠帶的顏色和小畫在 components/news-tape.css */
+.hc-now { position: relative; overflow: clip; padding: 44px 0 40px; border-top: 2.5px solid var(--hc-ink); background: radial-gradient(#c9d0e4 1.3px, transparent 1.5px) 0 0 / 22px 22px, #fff; --hc-now-d: var(--hc-now-display), "Noto Sans TC Variable", "Noto Sans TC", sans-serif; --hc-now-edge: max(var(--hc-pad), calc((100vw - 1440px) / 2 + var(--hc-pad))); }
+.hc-now-head { margin-bottom: 30px; }
+.hc-now-head > div:first-child { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 26px; }
+.hc-now h2 { font-family: var(--hc-now-d); font-size: clamp(46px, 5.4vw, 76px); line-height: 1; }
+.hc-now-head time { font-weight: 900; font-size: 19px; }
+.hc-now-strip { position: relative; width: var(--w); margin-top: var(--gap, 20px); transform: rotate(var(--r)); transform-origin: 0 50%; }
+.hc-now-strip.top { --w: 97%; --r: -1.3deg; }
+.hc-now-strip.s0 { --w: 82%; --r: -1.1deg; --gap: 34px; }
+.hc-now-strip.s1 { --w: 94%; --r: 0.9deg; --gap: 16px; }
+.hc-now-strip.s2 { --w: 80%; --r: -0.8deg; }
+.hc-now-strip.s3 { --w: 92%; --r: 0.8deg; --gap: 16px; }
+.hc-now-strip.s4 { --w: 78%; --r: -0.7deg; }
+.hc-now-strip:has(> .hc-now-roll) { --w: 80%; }
+.hc-now-strip > .tape { display: flex; align-items: center; gap: 26px; padding: 17px 64px 17px var(--hc-now-edge); }
+.hc-now-strip > .tape > div { min-width: 0; }
+.hc-now-strip.top > .tape { padding-block: 26px; }
+.hc-now-strip h3 { font-size: clamp(23px, 2.75vw, 40px); line-height: 1.28; font-weight: 900; }
+.hc-now-strip.top h3 { font-size: clamp(31px, 4.7vw, 68px); line-height: 1.18; color: #fff; }
+.hc-now-strip p { font-size: 17px; font-weight: 600; line-height: 1.5; }
+.hc-now-strip .news-art { flex: none; width: 112px; }
+.hc-now .hc-now-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 3px; }
+.hc-now-kind { font: 900 16px/1 var(--hc-now-d); padding: 6px 9px; background: #fff; border: 2.5px solid var(--hc-ink); border-radius: 6px; }
+.hc-now-src { display: inline-block; padding: 6px 0; font-weight: 700; font-size: 15px; line-height: 1.6; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; white-space: nowrap; }
+.hc-now-src:hover, .hc-now-more a:hover { background: var(--hc-ink); color: #fff; }
+.hc-now-notes ul { list-style: none; margin: 0; padding: 30px 0 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 30px; }
+.hc-now-notes li { font-size: 17px; border-top: 4px solid var(--hc-ink); padding-top: 10px; text-wrap: pretty; }
+.hc-now-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; }
+.hc-now-foot b { font-size: 19px; background: var(--hc-yellow); padding: 5px 12px; }
+.hc .hc-now-fix { width: fit-content; margin: 8px 0 4px; padding: 4px 12px; background: #fff; border: 2.5px solid var(--hc-ink); font-size: 16px; font-weight: 700; line-height: 1.5; }
+.hc-now-roll.small { display: none; }
+.hc-now-more { position: relative; margin-top: 44px; font-weight: 700; font-size: 17px; }
+.hc-now-more a { display: inline-block; padding: 6px 0; text-decoration: underline; text-underline-offset: 6px; }
+
+/* wait：還沒捲到，先看不見；go：拉出來（lib/strips.ts） */
+.hc-now [data-strip="wait"]:not(:focus-within) > * { opacity: 0; }
+.hc-now-strip[data-strip="go"] > * { animation: tape-pull 0.7s cubic-bezier(0.6, 0, 0.25, 1) backwards; }
+.hc-now-notes[data-strip="go"] :is(li, p) { animation: hc-up 0.4s ease-out backwards; }
+.hc-now-notes li:nth-child(2) { animation-delay: 0.1s; }
+.hc-now-notes li:nth-child(3) { animation-delay: 0.2s; }
+.hc-now-notes li:nth-child(4), .hc-now-notes[data-strip="go"] p { animation-delay: 0.3s; }
+@keyframes hc-up { from { opacity: 0; transform: translateY(16px); } }
+@media print { .hc-now [data-strip="wait"]:not(:focus-within) > * { opacity: 1; } }
+
 /* 接著試這兩篇 */
 .hc-picks { background: var(--hc-ink); color: #fff; padding: clamp(52px, 6vw, 88px) 0; }
 .hc-covers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
@@ -298,6 +342,22 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
   .hc-pass em { right: 18px; top: 18px; }
   .hc .library-cases { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 861px) and (max-width: 1200px) {
+  .hc-now-notes ul:has(li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hc-now { padding-top: 26px; }
+  .hc-now-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 0; }
+  .hc-now-head > div:first-child { padding-bottom: 24px; }
+  .hc-now-roll { display: none; }
+  .hc-now-roll.small { display: block; position: static; flex: none; width: 104px; margin-bottom: -12px; }
+  .hc-now-roll.small svg { position: static; display: block; width: 100%; transform: none; }
+  .hc-now .hc-now-strip { --w: calc(100% + 8px); }
+  .hc-now-strip > .tape { gap: 14px; padding: 14px 22px 14px var(--hc-pad); }
+  .hc-now-strip .news-art { width: 76px; }
+  .hc-now-src { white-space: normal; }
+  .hc-now-notes ul { grid-template-columns: minmax(0, 1fr); gap: 9px; padding-top: 24px; }
+}
 @media (max-width: 640px) {
   body:has(.hc) .header-inner { flex-direction: column; align-items: stretch; gap: 0; padding-block: 8px 4px; }
   body:has(.hc) .nav { justify-content: space-between; gap: 0; width: 100%; }
@@ -319,6 +379,9 @@ body:has(.hc) .site-footer { background: #0f1220; margin-top: 0; }
   .hc .hc-cat:nth-child(n + 3) { border-top: 2.5px solid var(--hc-ink); }
   .hc-cat svg.i { width: 46px; height: 46px; margin-bottom: 16px; }
   .hc-tools { gap: 0 16px; }
+}
+@media (max-width: 380px) {
+  body:has(.hc) .nav a { font-size: 14px; padding-inline: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hc *, .hc *::before, .hc *::after { animation: none !important; transition: none !important; }
