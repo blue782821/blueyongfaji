@@ -45,7 +45,7 @@
 | `scripts/`、`test/` | 自動檢查本身 |
 | `package.json`、`package-lock.json`、`.node-version`、`next.config.ts` | 建置指令和套件 |
 | `ZONES.md`、`docs/adr/`、`.github/` | 這份規則、決策紀錄、GitHub 的核可設定 |
-| `data/news-approved.json` | Blue 看過、同意上線的敏感題材消息代號，只有 Blue 可以加 |
+| `data/news-approved.json` | Blue 看過、同意上線的敏感題材消息，寫檢查訊息裡的核可碼，只有 Blue 可以加，內容改過就要重新核可 |
 | `data/starter-pack.json` | 新手包的售價、購買連結、上架狀態。改了就等於開賣或改價 |
 
 這一區的改動要 Blue 本人核可才能進 `main`。需要改的時候，把想改的內容和理由寫給 Blue，不要自己推。

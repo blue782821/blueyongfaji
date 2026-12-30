@@ -1,6 +1,7 @@
 // 內容檢查：文章資料寫壞時，在上線前擋下來，並說清楚是哪個檔案、哪一筆、哪個欄位。
 // checkContent() 是純函式，回傳問題清單；空陣列代表全部合格。
 // 當指令跑（npm run build 的第一步）：node scripts/content-check.mjs [資料夾，預設 data/]
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,13 +13,26 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // 最新消息的上限。字數：中文一個字算 1，英文、數字、空格算半個字。
 const NEWS_LIMITS = { briefs: 5, sentences: 4, sourceAgeDays: 7, title: 26, why: 40, sentence: 45, correction: 60 };
-// 出現這些字的消息，要 Blue 看過、把代號寫進 data/news-approved.json 才會上線。
+// 出現這些字的消息，要 Blue 看過、把核可碼寫進 data/news-approved.json 才會上線。
+// 這份清單不可能列完，沒列到但屬於這四類的，一樣要先問 Blue（寫在 ZONES.md）。
 const SENSITIVE = [
-  ["政治", "總統 行政院 立法院 立委 政黨 選舉 候選人 公投 罷免 國會 參議員 眾議員 白宮 政府 民進黨 國民黨 民眾黨 共產黨 兩岸 統獨"],
-  ["醫療", "醫療 醫院 醫師 醫生 醫學 病人 患者 疾病 診斷 治療 症狀 藥物 用藥 處方 疫苗 癌 憂鬱症 手術 健康"],
-  ["法律", "法律 法院 法官 律師 訴訟 提告 告上 判決 判賠 違法 法案 法規 罰款 起訴 和解 侵權"],
-  ["投資", "投資 股票 股價 股市 理財 基金 加密貨幣 比特幣 虛擬貨幣 殖利率 募資 估值 IPO"],
-].map(([topic, words]) => ({ topic, words: words.split(" ") }));
+  ["政治", "總統 總理 首相 部長 行政院 立法院 立委 政黨 選舉 選票 候選人 公投 罷免 國會 參議員 眾議員 議員 白宮 政府 官員 行政命令 執政 在野 外交 制裁 關稅 國防 軍方 軍事 戰爭 民進黨 國民黨 民眾黨 共產黨 兩岸 統獨 川普 拜登 習近平 賴清德 Trump Biden"],
+  ["醫療", "醫 藥 癌 症 疫苗 病人 病患 患者 疾病 生病 看病 診斷 治療 手術 健康 健保 心理諮商 自殺 FDA"],
+  ["法律", "法律 法院 法官 法庭 法案 法規 立法 修法 違法 律師 訴訟 起訴 上訴 勝訴 敗訴 官司 提告 控告 被告(?!知) 原告(?!訴) 判決 判賠 判刑 檢方 檢察 罰款 開罰 罰金 和解(?!決|釋|答|析) 侵權 禁令"],
+  ["投資", "投資 股 理財 基金 債券 期貨 匯率 加密貨幣 比特幣 以太幣 虛擬貨幣 穩定幣 殖利率 募資 融資 估值 市值 財報 IPO ETF"],
+].map(([topic, words]) => ({
+  topic,
+  // 英文要整個字才算（Netflix 裡面有 etf），不分大小寫；(?!知) 是「後面接這個字就不算」，避免誤擋「被告知」
+  patterns: words.split(" ").map((word) => (/^[A-Za-z]+$/.test(word) ? new RegExp(`(?<![a-z])${word}(?![a-z])`, "i") : new RegExp(word))),
+}));
+const DAY_FIELDS = ["date", "headline", "briefs"];
+const ITEM_FIELDS = ["id", "company", "title", "why", "sourceName", "sourceUrl", "sourceDate", "caseIds", "correction"];
+
+// 核可碼 = 代號 + 這一則所有文字的指紋。Blue 核可的是他看過的那段文字，內容一改，指紋就變，要重新核可。
+function approvalCode(item) {
+  const text = JSON.stringify([item.company, item.title, item.body, item.why, item.sourceName, item.correction?.text]);
+  return `${item.id}@${createHash("sha256").update(text).digest("hex").slice(0, 12)}`;
+}
 
 export async function loadContent(dataDir = DEFAULT_DATA_DIR) {
   // 允許值跟網站程式共用同一份（需要 Node 22.18 以上才能直接讀 .ts）
@@ -134,6 +148,11 @@ function checkNews(issues, content, missingCase) {
   const seenIds = new Set();
   const seenSources = new Set();
 
+  // 不認得的欄位一律擋：不然寫在裡面的文字沒有人檢查，欄位名稱打錯也不會有人發現。
+  const noExtraFields = (check, item, allowed) => {
+    for (const field of Object.keys(item)) if (!allowed.includes(field)) check.report(field, `不能有這個欄位，這裡只能寫 ${allowed.join("、")}`);
+  };
+
   const checkItem = (day, item, place, isHeadline) => {
     const check = inspect(issues, file, item, `${day.date} › ${place}${isText(item.id) ? `（${item.id}）` : ""}`);
     // 會顯示在網站上的文字：長度、標點、簡體字、敏感題材。每個欄位最多回報一個問題。
@@ -145,16 +164,17 @@ function checkNews(issues, content, missingCase) {
       if (width > limit) check.report(field, `太長，上限 ${limit} 個字，現在 ${width} 個（英文數字算半個字）`);
       else if (mark) check.report(field, `不能有「${mark[0]}」，站上的文字不用句號和分號，改成逗號或拆成兩句`);
       else if (simplified.length > 0) check.report(field, `有簡體字「${simplified.join("、")}」，請改成繁體`);
-      else if (!approved.has(item.id)) {
-        for (const { topic, words } of SENSITIVE) {
-          const word = words.find((entry) => value.includes(entry));
-          if (!word) continue;
-          check.report(field, `出現「${word}」，屬於${topic}題材，要 Blue 核可才能上線。先拿掉這一則，其他則可以照常更新`);
+      else if (!approved.has(approvalCode(item))) {
+        for (const { topic, patterns } of SENSITIVE) {
+          const found = patterns.map((pattern) => value.match(pattern)?.[0]).find(Boolean);
+          if (!found) continue;
+          check.report(field, `出現「${found}」，屬於${topic}題材，要 Blue 核可才能上線（核可碼 ${approvalCode(item)}）。先拿掉這一則，其他則可以照常更新`);
           return;
         }
       }
     };
 
+    noExtraFields(check, item, [...ITEM_FIELDS, isHeadline ? "body" : "kind"]);
     check.slug("id");
     check.texts(["company", "title", "why", "sourceName"]);
     wording("company", item.company, 20);
@@ -182,7 +202,7 @@ function checkNews(issues, content, missingCase) {
     }
     if (isText(item.sourceUrl)) {
       const source = `${item.sourceUrl} ${item.sourceDate}`;
-      if (seenSources.has(source)) check.report("sourceUrl", "重複，同一篇原文已經放過了");
+      if (seenSources.has(source)) check.report("sourceUrl", "重複，同一篇原文已經放過了。如果是同一頁裡的另一個消息，網址後面加上那一段的 #錨點");
       seenSources.add(source);
     }
     if (item.caseIds !== undefined) {
@@ -199,6 +219,7 @@ function checkNews(issues, content, missingCase) {
   };
 
   eachItem(issues, file, content.news, "date", (check, day) => {
+    noExtraFields(check, day, DAY_FIELDS);
     check.date("date");
     if (isRealDate(day.date) && day.date > content.today) check.report("date", `是未來的日期，今天是 ${content.today}（台北時間）`);
     if (isObject(day.headline)) checkItem(day, day.headline, "頭條", true);

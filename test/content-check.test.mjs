@@ -219,10 +219,19 @@ BROKEN.push(
   ["相關案例不存在", (c) => (brief(c).caseIds = ["gone"]), ["claude-double-usage", "caseIds", "gone"]],
   ["更正沒寫日期", (c) => (brief(c).correction = { text: "日期寫錯了" }), ["claude-double-usage", "更正", "date"]],
   ["更正沒寫內容", (c) => (brief(c).correction = { date: "2026-12-30" }), ["claude-double-usage", "更正", "text"]],
-  ["敏感題材沒有 Blue 核可：醫療", (c) => (brief(c).title = "AI 幫醫師看 X 光"), ["claude-double-usage", "醫師", "Blue"]],
-  ["敏感題材沒有 Blue 核可：投資", (c) => (brief(c).why = "想買股票的人可以看"), ["claude-double-usage", "股票", "Blue"]],
+  ["敏感題材沒有 Blue 核可：醫療", (c) => (brief(c).title = "AI 幫醫師看 X 光"), ["claude-double-usage", "醫", "Blue"]],
+  ["敏感題材沒有 Blue 核可：投資", (c) => (brief(c).why = "想買股票的人可以看"), ["claude-double-usage", "股", "Blue"]],
   ["敏感題材沒有 Blue 核可：法律", (c) => (lead(c).body[0] = "作家提告 OpenAI"), ["voice-camera", "提告", "Blue"]],
   ["敏感題材沒有 Blue 核可：政治", (c) => (lead(c).title = "總統談 AI"), ["voice-camera", "總統", "Blue"]],
+  ["快訊偷帶頭條才有的內文", (c) => (brief(c).body = ["總統簽署新法案。"]), ["claude-double-usage", "body"]],
+  ["欄位名稱打錯", (c) => (brief(c).corection = { date: "2026-12-30", text: "寫錯了" }), ["claude-double-usage", "corection"]],
+  ["當天那一筆有不認得的欄位", (c) => (c.news[0].note = "給 Blue 看"), ["2026-12-30", "note"]],
+  ["敏感題材：人名", (c) => (brief(c).title = "川普談 AI"), ["claude-double-usage", "川普", "Blue"]],
+  ["敏感題材：法律的其他說法", (c) => (brief(c).title = "作家控告 OpenAI"), ["claude-double-usage", "控告", "Blue"]],
+  ["敏感題材：英文縮寫不分大小寫", (c) => (brief(c).title = "OpenAI 準備 ipo"), ["claude-double-usage", "ipo", "Blue"]],
+  ["敏感題材：醫療的英文機關", (c) => (brief(c).title = "FDA 開放 AI 手錶"), ["claude-double-usage", "FDA", "Blue"]],
+  ["簡體字：么、听", (c) => (brief(c).title = "用 AI 听歌"), ["claude-double-usage", "title", "听"]],
+  ["簡體字：要看前後文的字", (c) => (brief(c).title = "更新以后更快"), ["claude-double-usage", "title", "以后"]],
   ["最新消息檔不是清單", (c) => (c.news = {}), ["data/news.json", "清單"]],
 );
 
@@ -239,8 +248,17 @@ for (const [name, breakIt, mustMention] of BROKEN) {
 test("敏感題材有 Blue 核可就放行", () => {
   const content = good();
   brief(content).title = "AI 幫醫師看 X 光";
-  content.newsApproved = ["claude-double-usage"];
+  const [issue] = checkContent(content);
+  const code = issue.match(/claude-double-usage@[0-9a-f]{12}/)?.[0];
+  assert.ok(code, `訊息要附上核可碼，實際：${issue}`);
+  content.newsApproved = [code];
   assert.deepEqual(checkContent(content), []);
+  // 核可的是「這段文字」，不是這個代號：內容一改就要重新核可
+  brief(content).why = "醫院已經在用，你也可以用";
+  assert.equal(checkContent(content).length, 2);
+  // 只寫代號不算數
+  content.newsApproved = ["claude-double-usage"];
+  assert.equal(checkContent(content).length, 2);
 });
 
 test("還沒有任何消息、當天沒有快訊，都算合格（寧缺勿濫）", () => {
@@ -249,6 +267,27 @@ test("還沒有任何消息、當天沒有快訊，都算合格（寧缺勿濫�
   assert.deepEqual(checkContent(content), []);
   content.news = [];
   assert.deepEqual(checkContent(content), []);
+});
+
+test("同一個更新紀錄頁、同一天的兩個功能：網址加上各自的 #錨點就都能放", () => {
+  const content = good();
+  const page = "https://help.openai.com/release-notes";
+  const second = { ...structuredClone(brief(content)), id: "second", title: "另一個功能" };
+  content.news[0].briefs.push(second);
+  brief(content).sourceUrl = page;
+  second.sourceUrl = page;
+  assert.match(checkContent(content).join(), /#錨點/);
+  brief(content).sourceUrl = `${page}#a`;
+  second.sourceUrl = `${page}#b`;
+  assert.deepEqual(checkContent(content), []);
+});
+
+test("台灣也會用的字和字尾相同的英文不會被誤擋", () => {
+  for (const title of ["周杰倫的茶几離這裡 3 公里", "天后的風采，若干干擾", "Netflix 用 AI 做字幕", "這裡告訴你怎麼用", "公告上線時會被告知", "了解和解決問題"]) {
+    const content = good();
+    brief(content).title = title;
+    assert.deepEqual(checkContent(content), [], title);
+  }
 });
 
 test("英文和數字算半個字，長一點的英文名稱不會被誤擋", () => {

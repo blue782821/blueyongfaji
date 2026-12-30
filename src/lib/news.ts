@@ -14,8 +14,13 @@ export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY);
 }
 
+/** 首頁快報收起來的時間點：滿 3 天之後的台北半夜 12 點。 */
+export function expiresAt(date: string): number {
+  return Date.parse(`${date}T00:00:00+08:00`) + (FRESH_DAYS + 1) * DAY;
+}
+
 export function isFresh(date: string, now: Date): boolean {
-  return daysBetween(date, taipeiDate(now)) <= FRESH_DAYS;
+  return now.getTime() < expiresAt(date);
 }
 
 /** 2026-12-30 → 12/30 */

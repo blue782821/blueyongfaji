@@ -149,7 +149,7 @@ export type StartPath = {
   };
 };
 
-type NewsBase = {
+export type NewsBase = {
   id: string;
   company: string;
   title: string;

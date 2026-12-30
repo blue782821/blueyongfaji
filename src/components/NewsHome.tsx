@@ -2,15 +2,15 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import { NewsFresh } from "@/components/NewsFresh";
 import { OutboundLink } from "@/components/OutboundLink";
-import type { NewsBrief, NewsDay, NewsHeadline } from "@/lib/content";
-import { newsDateLabel, shortDate } from "@/lib/news";
+import type { NewsBase, NewsDay } from "@/lib/content";
+import { expiresAt, newsDateLabel, shortDate } from "@/lib/news";
 import { NEWS_KINDS } from "@/lib/site";
 import { companyStyle } from "@/lib/visual";
 
 // 只含「AI 快報」和三個分類名稱用到的字。改了這些字要重新產生字型檔，不然新的字會用內文字型顯示。
 const title = localFont({ src: "../app/fonts/chiron-goround-news.woff2", weight: "900", variable: "--hc-now-display" });
 
-function Foot({ item }: { item: NewsHeadline | NewsBrief }) {
+function Foot({ item }: { item: NewsBase }) {
   return (
     <>
       <span className="hc-now-why">{item.why}</span>
@@ -31,7 +31,9 @@ export function NewsHome({ day }: { day: NewsDay }) {
   const kinds = NEWS_KINDS.map((kind, index) => ({ kind, index, items: briefs.filter((item) => item.kind === kind) })).filter(({ items }) => items.length > 0);
   return (
     <NewsFresh date={day.date}>
-      <section className={`hc-now ${title.variable}`} aria-labelledby="hc-now-title">
+      <section className={`hc-now ${title.variable}`} aria-labelledby="hc-now-title" suppressHydrationWarning>
+        {/* 過期的快報在畫出來之前就先藏起來，不會閃一下才消失 */}
+        <script dangerouslySetInnerHTML={{ __html: `if(Date.now()>=${expiresAt(day.date)})document.currentScript.parentElement.hidden=true` }} />
         <div className="hc-wrap">
           <div className="hc-now-grid">
             <div className="hc-now-lead">

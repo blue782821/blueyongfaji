@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { OutboundLink } from "@/components/OutboundLink";
-import { getCase, newsDays, type NewsBrief, type NewsHeadline } from "@/lib/content";
+import { getCase, newsDays, type NewsBase } from "@/lib/content";
 import { newsDateLabel, shortDate } from "@/lib/news";
 import { breadcrumbJsonLd, collectionJsonLd, pageMetadata } from "@/lib/seo";
 import { NEWS_KINDS } from "@/lib/site";
@@ -12,19 +12,19 @@ const DESCRIPTION = "每天整理一般人用得到的 AI 最新消息，用白�
 
 export const metadata = pageMetadata({ title: "AI 最新消息", description: DESCRIPTION, path: "/news" });
 
-function NewsItem({ item }: { item: NewsHeadline | NewsBrief }) {
-  const isHeadline = "body" in item;
+// kind 是 null 代表頭條。
+function NewsItem({ item, kind, body = [] }: { item: NewsBase; kind: (typeof NEWS_KINDS)[number] | null; body?: string[] }) {
   const related = (item.caseIds ?? []).flatMap((id) => getCase(id) ?? []);
   return (
-    <article className={isHeadline ? "news-item lead" : "news-item"} id={`news-${item.id}`}>
+    <article className={kind ? "news-item" : "news-item lead"} id={`news-${item.id}`}>
       <p className="news-tags">
-        <span className={isHeadline ? "news-kind top" : `news-kind k${NEWS_KINDS.indexOf(item.kind)}`}>{isHeadline ? "頭條" : item.kind}</span>
+        <span className={kind ? `news-kind k${NEWS_KINDS.indexOf(kind)}` : "news-kind top"}>{kind ?? "頭條"}</span>
         <span className="news-co" style={companyStyle(item.company)}>
           {item.company}
         </span>
       </p>
       <h3>{item.title}</h3>
-      {isHeadline && item.body.map((sentence) => <p key={sentence}>{sentence}</p>)}
+      {body.map((sentence) => <p key={sentence}>{sentence}</p>)}
       <p className="news-why">
         <b>跟你有什麼關係</b>
         {item.why}
@@ -84,9 +84,9 @@ export default function NewsPage() {
               </a>
             </h2>
             <div>
-              <NewsItem item={day.headline} />
+              <NewsItem item={day.headline} kind={null} body={day.headline.body} />
               {day.briefs.map((item) => (
-                <NewsItem item={item} key={item.id} />
+                <NewsItem item={item} kind={item.kind} key={item.id} />
               ))}
             </div>
           </section>
