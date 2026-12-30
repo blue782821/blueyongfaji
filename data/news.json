@@ -1,5 +1,48 @@
 [
   {
+    "date": "2026-12-31",
+    "headline": {
+      "id": "copilot-sign-in-before-dec-31",
+      "company": "Microsoft",
+      "art": "月曆",
+      "title": "Copilot 舊對話要在 12/31 前登入新版才保得住",
+      "body": [
+        "用個人帳號使用 Microsoft Copilot 的人，要在 12 月 31 日前登入新版 Copilot",
+        "Microsoft 說期限前沒搬過去的舊內容，之後就不能再搬",
+        "到 copilot.com 用原本的方式登入，當初用 Google 或 Apple 帳號的要選一樣的",
+        "新版 Copilot 一樣可以免費聊天、做圖和上傳檔案，但有用量限制"
+      ],
+      "why": "有重要的 Copilot 對話，今天登入一次，舊對話才會跟著搬到新版",
+      "sourceName": "i10X News",
+      "sourceUrl": "https://i10x.ai/news/microsoft-copilot-chat-history-december-31-deadline",
+      "sourceDate": "2026-12-30"
+    },
+    "briefs": [
+      {
+        "id": "gemini-helium-for-everyone",
+        "company": "Google",
+        "kind": "馬上可以試",
+        "art": "火箭",
+        "title": "Gemini App 換上新模型 Helium，免費也能用",
+        "why": "在 Gemini App 選「自動」就會用到，Google 說比上一代更快、成本更低",
+        "sourceName": "Google 官方部落格",
+        "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+        "sourceDate": "2026-12-29"
+      },
+      {
+        "id": "gemini-4-code-copied-by-attacker",
+        "company": "Google",
+        "kind": "先知道就好",
+        "art": "警示燈",
+        "title": "Google 說 Gemini 4 的程式碼被駭客複製走",
+        "why": "Google 說沒有發現用戶資料被存取，產品照常運作",
+        "sourceName": "Google 官方部落格",
+        "sourceUrl": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "sourceDate": "2026-12-29"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "headline": {
       "id": "claude-desktop-fraud-test-removed",
