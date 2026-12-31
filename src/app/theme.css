@@ -244,3 +244,34 @@ ul.notes li::before { background: var(--ink); color: var(--yellow); }
 @media (max-width: 380px) {
   .nav a { font-size: 14px; padding-inline: 3px; }
 }
+
+/* 文章最上面的 40 秒快速版：黃底粗框，跟下面整篇的做法分開，提示詞有自己的複製鈕 */
+.quick-start {
+  background: #fff8d6;
+  border: var(--edge);
+  border-radius: 16px;
+  padding: 1.2rem 1.4rem 1.3rem;
+  margin: 0 0 2.2rem;
+}
+.quick-start .quick-tag {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.15rem 0.65rem;
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+.quick-start h2 { margin: 0 0 0.6rem; font-size: 1.35rem; line-height: 1.45; }
+.quick-start h2::before { display: none; }
+.quick-start .quick-intro { margin: 0 0 1rem; line-height: 1.85; }
+.quick-start .prompt-box { margin: 0 0 1rem; }
+.quick-start .prompt-box h2 { font-size: 1.05rem; }
+.quick-reminders h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+.quick-reminders ul { margin: 0; padding-left: 1.2rem; line-height: 1.8; }
+.quick-reminders li + li { margin-top: 0.3rem; }
+@media (max-width: 640px) {
+  .quick-start { padding: 1rem 1rem 1.1rem; }
+  .quick-start h2 { font-size: 1.2rem; }
+}

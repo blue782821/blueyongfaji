@@ -8,6 +8,7 @@ import { LevelBadge } from "@/components/LevelBadge";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { OutboundLink } from "@/components/OutboundLink";
 import { PromptCopy } from "@/components/PromptCopy";
+import { QuickStart } from "@/components/QuickStart";
 import { SponsorSlot } from "@/components/SponsorSlot";
 import {
   cases,
@@ -82,6 +83,7 @@ export default async function CasePage({ params }: Props) {
   };
 
   const toc = [
+    ...(item.quickStart ? [{ href: "#quick", label: "40 秒快速版" }] : []),
     { href: "#problem", label: "遇到的問題" },
     { href: "#steps", label: "他們怎麼做" },
     ...(item.promptExample ? [{ href: "#prompt", label: "可以先試的提示詞" }] : []),
@@ -131,6 +133,8 @@ export default async function CasePage({ params }: Props) {
           <div className="case-layout">
             <div className="case-body">
               {affiliate ? <p className="note">本文含聯盟連結。若你透過這些連結購買，本站可能獲得分潤。</p> : null}
+
+              {item.quickStart ? <QuickStart quick={item.quickStart} /> : null}
 
               <section className="section-problem" id="problem">
                 <h2>
