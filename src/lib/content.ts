@@ -59,6 +59,13 @@ export type UseCase = {
   problem: string;
   steps: string[];
   promptExample?: string;
+  /** 放在文章最上面的快速版：自己的標題、說明、提示詞（有獨立的複製鈕）和提醒 */
+  quickStart?: {
+    title: string;
+    intro: string;
+    prompt: string;
+    reminders: string[];
+  };
   tips: string[];
   sourcePlatform: (typeof SOURCE_PLATFORMS)[number];
   sourceAuthor: string;

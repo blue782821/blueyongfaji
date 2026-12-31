@@ -247,7 +247,7 @@ export function checkContent(content) {
   const caseIds = new Set(content.cases.map((item) => item?.id));
   const missingCase = (caseId) => !caseIds.has(caseId);
 
-  eachItem(issues, "data/cases.json", content.cases, "id", (check) => {
+  eachItem(issues, "data/cases.json", content.cases, "id", (check, item) => {
     check.slug("id");
     check.texts(["title", "summary", "problem", "sourceAuthor"]);
     check.oneOf("category", content.categories);
@@ -261,6 +261,16 @@ export function checkContent(content) {
     check.list("tools", { allowEmpty: true });
     check.list("tips", { allowEmpty: true });
     check.list("tags", { allowEmpty: true });
+    if (item.quickStart !== undefined) {
+      const quick = item.quickStart;
+      if (!isObject(quick)) check.report("quickStart", "要是 { title, intro, prompt, reminders } 的格式");
+      else {
+        for (const field of ["title", "intro", "prompt"]) {
+          if (!isText(quick[field])) check.report(`quickStart.${field}`, "必填，要是有內容的文字");
+        }
+        if (!Array.isArray(quick.reminders) || !quick.reminders.every(isText)) check.report("quickStart.reminders", "要是文字清單，沒有提醒就寫 []");
+      }
+    }
   });
 
   eachItem(issues, "data/howtos.json", content.howtos, "slug", (check) => {
