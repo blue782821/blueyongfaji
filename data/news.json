@@ -1,5 +1,48 @@
 [
   {
+    "date": "2027-01-01",
+    "headline": {
+      "id": "codex-app-git-diffs-sent-with-analytics-off",
+      "company": "OpenAI",
+      "art": "鎖頭",
+      "title": "OpenAI 承認 Codex App 關掉分析仍會上傳程式碼變更",
+      "body": [
+        "Codex App 從 6 月起有個錯誤，關掉分析後仍會把程式碼的變更內容傳到 OpenAI 伺服器",
+        "OpenAI 說 Codex 誤傳的程式碼變更沒有被處理，正在刪除，之後也查不到傳過哪些內容",
+        "OpenAI 已關掉 Codex App 上傳程式碼變更的功能，伺服器端也改成直接丟棄",
+        "OpenAI 說會檢查 Codex 還有沒有其他類似問題，並公開分析功能開著時會收集哪些資料"
+      ],
+      "why": "有用 Codex App 寫程式的話，6 月以來的程式碼變更可能被傳上去過",
+      "sourceName": "OpenAI 的 Tibo（X 貼文）",
+      "sourceUrl": "https://x.com/thsottiaux/status/2138705110570336332",
+      "sourceDate": "2026-12-31"
+    },
+    "briefs": [
+      {
+        "id": "perplexity-free-deepseek-ergo-coding-until-jan-31",
+        "company": "Perplexity",
+        "kind": "跟錢有關",
+        "art": "禮物",
+        "title": "Perplexity 寫程式用 DeepSeek 免費到 1/31",
+        "why": "付費方案在 Mac、Windows App 選 DeepSeek V4.1 Flash 或 Amazon Ergo 就不另計費",
+        "sourceName": "Perplexity 官方 X",
+        "sourceUrl": "https://x.com/perplexity_ai/status/2137306673471742213",
+        "sourceDate": "2026-12-27"
+      },
+      {
+        "id": "grok-5-beta-select-users",
+        "company": "SpaceXSI",
+        "kind": "先知道就好",
+        "art": "火箭",
+        "title": "Grok 5 推出測試版，先開放部分用戶",
+        "why": "官方說主攻寫程式和工程，想試要先申請加入測試",
+        "sourceName": "SpaceXSI 官方網站",
+        "sourceUrl": "https://spacexsi.com/news/grok-5",
+        "sourceDate": "2026-12-31"
+      }
+    ]
+  },
+  {
     "date": "2026-12-31",
     "headline": {
       "id": "copilot-sign-in-before-dec-31",
