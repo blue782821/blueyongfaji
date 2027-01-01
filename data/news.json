@@ -1,5 +1,37 @@
 [
   {
+    "date": "2027-01-02",
+    "headline": {
+      "id": "claude-chat-titles-sent-to-sift",
+      "company": "Anthropic",
+      "art": "鎖頭",
+      "title": "Claude 誤把對話標題傳給防詐廠商 Sift",
+      "body": [
+        "Anthropic 說 Claude 不小心把對話、專案和 Artifact 的標題傳給防詐廠商 Sift",
+        "Claude 網頁版和桌面版所有方案都受影響，時間從 2024 年 6 月到 2026 年 12 月",
+        "完整的 Claude 對話內容沒有傳出去，Sift 也保證不拿這些標題訓練模型",
+        "手機版 Claude App 請更新到 1.260709 以上，網頁版重新整理、桌面版重開"
+      ],
+      "why": "對話標題有時會直接引用你打的字，用 Claude 的人記得更新和重開",
+      "sourceName": "Claude 說明中心",
+      "sourceUrl": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "sourceDate": "2027-01-01"
+    },
+    "briefs": [
+      {
+        "id": "codex-cloud-iphone-app-preview",
+        "company": "OpenAI",
+        "kind": "馬上可以試",
+        "art": "手機",
+        "title": "Codex Cloud 在 iPhone 上就能做 App 並即時預覽",
+        "why": "不用設定 Xcode，描述想要的 App 就能邊看預覽邊修改",
+        "sourceName": "OpenAI Developers 官方 X",
+        "sourceUrl": "https://x.com/OpenAIDevs/status/2137619257206976604",
+        "sourceDate": "2026-12-28"
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "headline": {
       "id": "codex-app-git-diffs-sent-with-analytics-off",
