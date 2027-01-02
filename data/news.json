@@ -7,15 +7,19 @@
       "art": "鎖頭",
       "title": "Claude 誤把對話標題傳給防詐廠商 Sift",
       "body": [
-        "Anthropic 說 Claude 不小心把對話、專案和 Artifact 的標題傳給防詐廠商 Sift",
-        "Claude 網頁版和桌面版所有方案都受影響，時間從 2024 年 6 月到 2026 年 12 月",
-        "完整的 Claude 對話內容沒有傳出去，Sift 也保證不拿這些標題訓練模型",
+        "Claude 誤把對話、專案和 Artifact 標題傳給 Sift，完整對話沒有傳出",
+        "Claude 也把網頁網址誤傳給防詐廠商 Sift，網址裡可能含有連結預先填好的提示詞",
+        "少數開了 Claude 手機 App 位置權限的人，裝置位置可能被 Sift 收集",
         "手機版 Claude App 請更新到 1.260709 以上，網頁版重新整理、桌面版重開"
       ],
       "why": "對話標題有時會直接引用你打的字，用 Claude 的人記得更新和重開",
       "sourceName": "Claude 說明中心",
       "sourceUrl": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
-      "sourceDate": "2027-01-01"
+      "sourceDate": "2027-01-01",
+      "correction": {
+        "date": "2027-01-02",
+        "text": "原本漏寫網頁網址和少數情況下的手機位置資料，現已補上這兩類資料"
+      }
     },
     "briefs": [
       {
